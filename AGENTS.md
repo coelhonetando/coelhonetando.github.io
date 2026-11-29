@@ -1,0 +1,3 @@
+# Instruções para agentes de IA
+
+Antes de produzir conteúdo, leia DIRETRIZES_EDITORIAIS.md, IDENTIDADE_VISUAL.md, FLUXO_EDITORIAL.md e GOOGLE_DRIVE.md. Siga o padrão aprovado sem alterações não autorizadas. Pesquise fontes reais, verifique fatos e datas, preserve fotografias originais e créditos. Não invente notícias, imagens documentais, fontes ou aprovações. Entregue arte final PNG 1080×1350, legenda e referências. Se faltar logotipo original, template aprovado ou fonte verificável, sinalize o bloqueio. Não publique nem altere permissões sem autorização. Nunca exponha credenciais no repositório público.
