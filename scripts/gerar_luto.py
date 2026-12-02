@@ -1,9 +1,15 @@
 """Variante de luto do template oficial. Composição sem geração de imagens."""
-import argparse
+import argparse, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 def gerar(template, foto, fonte, texto, credito, saida):
+    # A mensagem é editorial: acolher a família e reconhecer a pessoa sem inventar vínculos.
+    texto=' '.join(texto.split()).strip()
+    texto=re.sub(r'^(?:🤍|🖤)\s*', '', texto)
+    texto=re.sub(r'^(?:ADEUS|LUTO|NOTA DE PESAR)\s*:\s*', '', texto, flags=re.IGNORECASE)
+    if not texto: raise ValueError('Escreva uma mensagem de acolhimento à família e aos amigos.')
+    texto='NOTA DE PESAR: '+texto
     canvas=Image.new('RGB',(1080,1350),'black')
     ref=Image.open(template).convert('RGB').resize((1080,1080),Image.Resampling.LANCZOS)
     # Logo original, recortada do template; não redesenhada nem recolorida.
@@ -53,4 +59,5 @@ def gerar(template, foto, fonte, texto, credito, saida):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for key in ('template','foto','fonte','texto','credito','saida'):p.add_argument('--'+key,required=True)
+    p.epilog='Escreva com compaixão: reconheça a perda, valorize a trajetória somente com dados confirmados e ofereça solidariedade à família. Evite despedida seca, clichês, minimizar a dor ou promessas religiosas. O prefixo NOTA DE PESAR é automático.'
     a=p.parse_args();gerar(a.template,a.foto,a.fonte,a.texto,a.credito,a.saida)
