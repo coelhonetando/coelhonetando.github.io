@@ -3,5 +3,36 @@
   "height": 1350,
   "reference_required": true,
   "layout": null,
-  "notes": "Preencher layout com coordenadas medidas no template aprovado. Não usar valores presumidos."
+  "notes": "Estrutura aprovada; layout em pixels 1080×1350 pendente de calibração. Gerador permanece bloqueado.",
+  "approved_alignment": {
+    "header": "logo_left",
+    "body": "aligned_with_profile_name",
+    "image": "near_full_width_below_text",
+    "credit": "aligned_with_image_left",
+    "font": "Arial Regular",
+    "authorized_fallback": "Arimo Regular",
+    "prefixes": [
+      "🚨 ATENÇÃO:",
+      "👀 CURIOSIDADE:",
+      "😂 HUMOR:",
+      "🥹 NOSTALGIA:",
+      "📰 NOTÍCIA:",
+      "🎬 ENTRETENIMENTO:",
+      "☀️ BOM DIA:"
+    ],
+    "reference_preview": {
+      "width": 360,
+      "height": 360,
+      "logo_center": [
+        29,
+        32
+      ],
+      "logo_radius": 22,
+      "text_x": 57,
+      "image_x": 5,
+      "image_width": 350,
+      "image_radius": 10,
+      "credit_x": 5
+    }
+  }
 }
