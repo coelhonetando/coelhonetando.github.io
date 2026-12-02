@@ -9,7 +9,7 @@ O template aprovado é uma estrutura fixa, não uma inspiração. Antes de produ
 - Fundo branco; logo CN original; somente COELHONETANDO em negrito.
 - Texto em Arial Regular, sem negrito, preservando tamanho, proporções e espaçamentos do modelo.
 - Imagem predominante com cantos arredondados conforme o modelo; créditos discretos em cinza abaixo.
-- Texto, imagem e créditos na mesma margem esquerda. Não acrescentar faixas, ícones, slogans, sombras ou decorações ausentes no modelo.
+- Nome e texto na mesma coluna à direita da logo; foto e créditos na mesma margem esquerda. Não acrescentar faixas, ícones, slogans, sombras ou decorações ausentes no modelo.
 - Substituir somente texto, mídia e créditos. Preservar os pixels dos elementos fixos e da fotografia original, salvo redimensionamento necessário sem distorção.
 - Usar composição determinística (HTML/CSS ou Python/Pillow) com template reutilizável e parâmetros fixos. Não usar geração de imagens para reconstruir o layout, logotipo ou fotografias documentais. Se uma ferramenta não permitir preservar o modelo, não a utilizar para montar a arte.
 - Não inventar medidas oficiais: extrair do template aprovado. Não substituir fonte ou logo sem autorização.
@@ -24,3 +24,7 @@ Entregar PNG 1080×1350 (salvo formato diferente explicitamente solicitado), leg
 ### Arquitetura recomendada
 
 Separar conteúdo variável (texto, imagem e crédito) de layout fixo. Manter, quando implementados e aprovados, templates/post.html, templates/post.css, templates/config.json e scripts/gerar_post.py. Manter ativos originais no Drive com as permissões existentes; não copiar arquivos privados para o repositório público sem autorização. A existência desta recomendação não significa que esses arquivos já estejam implementados.
+
+## Alinhamento editorial aprovado em 02/12/2026
+
+Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos arredondados; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1350 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
