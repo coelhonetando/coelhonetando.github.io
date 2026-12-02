@@ -7,7 +7,13 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("template","config","imagem","fonte","texto","credito","saida"):
         p.add_argument("--"+name, required=True)
+    p.add_argument('--musica', help='Título da faixa escolhida para o assunto')
+    p.add_argument('--artista', help='Artista da faixa')
+    p.add_argument('--justificativa-musical', help='Relação concreta da música com a publicação')
     a = p.parse_args()
+    musical = (a.musica, a.artista, a.justificativa_musical)
+    if any(v is not None for v in musical) and not all(v and v.strip() for v in musical):
+        p.error('Informe música, artista e justificativa musical juntos.')
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
     layout = cfg.get("layout")
     if not layout:
@@ -51,6 +57,10 @@ def main():
     text_block("text",a.texto)
     text_block("credit",a.credito)
     canvas.save(a.saida,format="PNG")
+    if all(musical):
+        print(json.dumps({"musica": a.musica, "artista": a.artista, "justificativa": a.justificativa_musical}, ensure_ascii=False))
+    else:
+        print("Curadoria musical pendente: selecionar faixa coerente com o assunto conforme AGENTS.md.")
 
 if __name__=="__main__":
     main()
