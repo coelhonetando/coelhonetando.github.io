@@ -28,3 +28,7 @@ Separar conteúdo variável (texto, imagem e crédito) de layout fixo. Manter, q
 ## Alinhamento editorial aprovado em 02/12/2026
 
 Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos arredondados; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1350 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
+
+## Quebra automática de texto
+
+O texto principal deve ser um único parágrafo contínuo, incluindo emoji, classificação e descrição. Normalizar espaços e quebras manuais; preencher cada linha até a próxima palavra não caber na largura disponível. Alinhar à esquerda, sem justificar, sem Enter manual e sem reduzir a fonte para encaixar. Créditos podem manter linhas separadas.
