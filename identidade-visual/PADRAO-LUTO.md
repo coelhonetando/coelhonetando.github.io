@@ -17,9 +17,10 @@ Variante solicitada pelo responsável em 02/12/2026. Usar em homenagens de despe
 - Nome e demais dados devem vir do material enviado ou de confirmação confiável. Não inventar idade, datas, causa da morte, profissão, velório ou sepultamento.
 - Escrever com compaixão, amor e acolhimento. Reconhecer a perda com delicadeza, valorizar a trajetória apenas com fatos confirmados e oferecer um abraço de solidariedade aos familiares e amigos.
 - Usar NOTA DE PESAR: como prefixo. Evitar ADEUS: como abertura isolada ou despedida seca. Não minimizar a dor com frases como “seja forte” ou “tudo acontece por um motivo”; não presumir sentimentos, intimidade ou crenças da família.
-- Preferir frases naturais como “Recebemos com tristeza a notícia da partida de…”, “À família e aos amigos, nosso abraço e nossos sinceros sentimentos”. Adaptar à história real, sem repetir mecanicamente ou inventar qualidades.
+- Preferir frases naturais como “Recebemos com tristeza a notícia do falecimento de…”, “À família e aos amigos, nosso abraço e nossos sinceros sentimentos”. Adaptar à história real, sem repetir mecanicamente ou inventar qualidades.
 - Não usar chamadas de engajamento, humor ou sensacionalismo.
-- Informar a procedência real da foto e da informação; se autoria não foi informada, registrar isso sem presumir autorização ou vínculo com a família.
+- Registrar a procedência real da foto e da informação na apuração e no material de apoio, sem presumir autorização ou vínculo com a família. Não exibir na arte de luto rodapés técnicos como “enviada pelo leitor”, “autoria não informada” ou identificação de quem encaminhou o comunicado. Respeitar créditos obrigatórios de eventual licença ao selecionar a mídia.
+- Usar “falecimento”; evitar “partida” e “adeus” no texto. Manter compaixão, carinho e solidariedade aos familiares e amigos.
 - Recomendar ausência de música; sem hashtags promocionais nem incentivo de alcance. Entregar legenda sóbria e arquivo final; não publicar automaticamente.
 - Não enviar retratos e dados pessoais ao repositório público apenas para documentar o padrão. O gerador recebe a foto localmente.
 
