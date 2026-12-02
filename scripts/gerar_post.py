@@ -21,7 +21,7 @@ def main():
         x,y,w,h = b["box"]
         font = ImageFont.truetype(a.fonte,b["font_size"])
         lines=[]
-        for paragraph in value.splitlines():
+        for paragraph in ([' '.join(value.split())] if key == 'text' else value.splitlines()):
             line=""
             for word in paragraph.split():
                 candidate=(line+" "+word).strip()
