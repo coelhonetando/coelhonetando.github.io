@@ -32,3 +32,7 @@ Este padrão substitui a regra anterior de margem esquerda única. Logo original
 ## Quebra automática de texto
 
 O texto principal deve ser um único parágrafo contínuo, incluindo emoji, classificação e descrição. Normalizar espaços e quebras manuais; preencher cada linha até a próxima palavra não caber na largura disponível. Alinhar à esquerda, sem justificar, sem Enter manual e sem reduzir a fonte para encaixar. Créditos podem manter linhas separadas.
+
+## Curadoria musical obrigatória
+
+Escolher uma música específica para cada publicação, com título, artista e justificativa breve que relacione letra, clima, ritmo ou significado ao assunto concreto. Priorizar músicas jovens, modernas, agradáveis e áudios em alta quando a tendência puder ser verificada. Não repetir automaticamente músicas nem escolher apenas por popularidade. Para humor, buscar áudio que combine com a piada; para nostalgia, memória e época; para ciência e curiosidades, descoberta, natureza ou aventura; para notícias delicadas, respeitar o tom e preferir instrumental ou ausência de música quando adequado. Verificar letra e contexto, inclusive traduções quando necessário; evitar palavrões, conteúdo sexual explícito, drogas, violência glorificada, discriminação e mensagens inadequadas. Não afirmar que um áudio está em alta ou disponível no Instagram sem confirmação. Se não houver faixa adequada verificável, indicar a limitação e sugerir instrumental apropriado. A música é recomendação na entrega, não texto sobre a arte. Não incorporar áudio sem autorização.
