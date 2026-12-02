@@ -1,3 +1,26 @@
 # Instruções para agentes de IA
 
 Antes de produzir conteúdo, leia DIRETRIZES_EDITORIAIS.md, IDENTIDADE_VISUAL.md, FLUXO_EDITORIAL.md e GOOGLE_DRIVE.md. Siga o padrão aprovado sem alterações não autorizadas. Pesquise fontes reais, verifique fatos e datas, preserve fotografias originais e créditos. Não invente notícias, imagens documentais, fontes ou aprovações. Entregue arte final PNG 1080×1350, legenda e referências. Se faltar logotipo original, template aprovado ou fonte verificável, sinalize o bloqueio. Não publique nem altere permissões sem autorização. Nunca exponha credenciais no repositório público.
+
+## Protocolo obrigatório de produção visual
+
+O template aprovado é uma estrutura fixa, não uma inspiração. Antes de produzir, recupere o arquivo original do template e os ativos oficiais no Drive indicado em GOOGLE_DRIVE.md. Não redesenhe, modernize ou improvise.
+
+- Fundo branco; logo CN original; somente COELHONETANDO em negrito.
+- Texto em Arial Regular, sem negrito, preservando tamanho, proporções e espaçamentos do modelo.
+- Imagem predominante com cantos arredondados conforme o modelo; créditos discretos em cinza abaixo.
+- Texto, imagem e créditos na mesma margem esquerda. Não acrescentar faixas, ícones, slogans, sombras ou decorações ausentes no modelo.
+- Substituir somente texto, mídia e créditos. Preservar os pixels dos elementos fixos e da fotografia original, salvo redimensionamento necessário sem distorção.
+- Usar composição determinística (HTML/CSS ou Python/Pillow) com template reutilizável e parâmetros fixos. Não usar geração de imagens para reconstruir o layout, logotipo ou fotografias documentais. Se uma ferramenta não permitir preservar o modelo, não a utilizar para montar a arte.
+- Não inventar medidas oficiais: extrair do template aprovado. Não substituir fonte ou logo sem autorização.
+- Para memes, priorizar humor cotidiano, jovem e saudável; verificar origem e direitos da mídia, sem apresentar ilustração como registro real.
+
+### Validação antes da entrega
+
+Comparar a arte com o original: logo, fonte, peso, tamanho, margens, alinhamento, espaçamento, proporções, integridade da mídia, créditos e resolução. Corrigir divergências antes de entregar. Se o template, fonte, mídia ou ativos necessários não estiverem acessíveis, informar o bloqueio em vez de improvisar. Não declarar aprovação sem confirmação humana.
+
+Entregar PNG 1080×1350 (salvo formato diferente explicitamente solicitado), legenda, hashtags, fontes/créditos, sugestão de música e horário de publicação. Não publicar automaticamente.
+
+### Arquitetura recomendada
+
+Separar conteúdo variável (texto, imagem e crédito) de layout fixo. Manter, quando implementados e aprovados, templates/post.html, templates/post.css, templates/config.json e scripts/gerar_post.py. Manter ativos originais no Drive com as permissões existentes; não copiar arquivos privados para o repositório público sem autorização. A existência desta recomendação não significa que esses arquivos já estejam implementados.
