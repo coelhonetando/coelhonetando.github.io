@@ -9,6 +9,8 @@ def gerar(template, foto, fonte, texto, credito, saida):
     texto=re.sub(r'^(?:🤍|🖤)\s*', '', texto)
     texto=re.sub(r'^(?:ADEUS|LUTO|NOTA DE PESAR)\s*:\s*', '', texto, flags=re.IGNORECASE)
     if not texto: raise ValueError('Escreva uma mensagem de acolhimento à família e aos amigos.')
+    if re.search(r'\bpartida\b', texto, re.IGNORECASE):
+        raise ValueError('Use falecimento em vez de partida na nota de pesar.')
     texto='NOTA DE PESAR: '+texto
     canvas=Image.new('RGB',(1080,1350),'black')
     ref=Image.open(template).convert('RGB').resize((1080,1080),Image.Resampling.LANCZOS)
@@ -58,6 +60,7 @@ def gerar(template, foto, fonte, texto, credito, saida):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    for key in ('template','foto','fonte','texto','credito','saida'):p.add_argument('--'+key,required=True)
+    for key in ('template','foto','fonte','texto','saida'):p.add_argument('--'+key,required=True)
+    p.add_argument('--credito', default='', help='Opcional. Por padrão, a arte de luto não exibe rodapé técnico; registrar fontes na apuração.')
     p.epilog='Escreva com compaixão: reconheça a perda, valorize a trajetória somente com dados confirmados e ofereça solidariedade à família. Evite despedida seca, clichês, minimizar a dor ou promessas religiosas. O prefixo NOTA DE PESAR é automático.'
     a=p.parse_args();gerar(a.template,a.foto,a.fonte,a.texto,a.credito,a.saida)
