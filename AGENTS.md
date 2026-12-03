@@ -52,3 +52,7 @@ A borda esquerda externa da logo CN, a borda esquerda da fotografia e o início 
 ## Variante com duas fotos
 
 Seguir identidade-visual/PADRAO-DUAS-FOTOS.md. Preservar o template original, dividir a área de mídia em duas colunas iguais e identificar separadamente as fontes e imagens ilustrativas. Preferir enquadramento integral quando houver grupos de pessoas, sem distorção. A variante não substitui o padrão de foto única.
+
+## Aproveitamento da área útil
+
+Na variante de duas fotos, maximizar a área de mídia entre o último texto e os créditos. Reduzir espaços verticais vazios e usar intervalo entre fotos de aproximadamente 1% da largura útil. Manter margens externas simétricas e alinhadas à logo e aos créditos. Evitar barras brancas internas: preferir recorte proporcional cuidadoso ou ajustar a proporção e largura relativa dos painéis quando necessário, sem cortar rostos, pessoas ou elementos essenciais. As duas imagens devem preencher a altura disponível, sem distorção. Não reduzir a fonte aprovada para ganhar espaço; encurtar a chamada se necessário. Créditos legíveis, próximos às imagens, sem grandes vazios no rodapé. Validar a composição final visualmente. Esta regra permite larguras diferentes quando isso melhorar o enquadramento e prevalece sobre a exigência anterior de colunas iguais.
