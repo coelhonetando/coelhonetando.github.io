@@ -29,3 +29,7 @@ O texto principal deve ser um único parágrafo contínuo, incluindo emoji, clas
 ## Medidas finais aprovadas
 
 Respiro externo de 12 px no topo e nas laterais, com margem inferior equivalente. Manter 10 px livres entre o nome COELHONETANDO e a primeira linha da chamada, incluindo emoji. Nome e chamada alinhados na mesma coluna. Fotos grandes com cantos retos e margens simétricas. Validar visualmente cada arte. Estas medidas prevalecem sobre versões anteriores.
+
+## Cabeçalho adaptável para chamadas longas
+
+Manter a fonte e o tamanho aprovados mesmo em chamadas longas. Quebrar automaticamente o texto contínuo na largura útil da coluna à direita da logo, permitindo quatro linhas ou mais quando necessário. Calcular a altura do cabeçalho pelo conteúdo real; manter 10 px livres entre nome e chamada e 12 px de respiro externo. Posicionar a fotografia abaixo do cabeçalho, adaptando sua altura ao espaço restante sem distorção, sobreposição ou cortes de texto. Preservar formato 1080 × 1080, cantos retos e créditos legíveis. Se a chamada comprometer a área fotográfica, editar o texto sem perder informação essencial, em vez de reduzir a fonte. Validar visualmente chamadas curtas e longas.
