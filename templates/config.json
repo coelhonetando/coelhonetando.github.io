@@ -1,9 +1,9 @@
 {
   "width": 1080,
-  "height": 1350,
+  "height": 1080,
   "reference_required": true,
   "layout": null,
-  "notes": "Estrutura aprovada; layout em pixels 1080×1350 pendente de calibração. Gerador permanece bloqueado.",
+  "notes": "Formato quadrado obrigatório 1:1; layout pendente de calibração no original.",
   "approved_alignment": {
     "header": "logo_left",
     "body": "aligned_with_profile_name",
