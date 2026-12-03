@@ -72,3 +72,7 @@ Sempre incluir @coelhonetando na legenda e pesquisar os perfis oficiais no Insta
 ## Humor natural e memes compartilháveis
 
 Escrever memes em português brasileiro coloquial, como uma conversa espontânea entre amigos. Priorizar situações reais e reconhecíveis do cotidiano, especialmente entre jovens, com regionalidade quando natural. Usar frases curtas, ritmo de fala e uma única piada clara; não impor números exagerados, gírias artificiais, clichês, explicações da piada, chamadas genéricas para marcar amigos ou excesso de emojis. A legenda deve complementar, não repetir a arte. Escolher mídia cujo gesto ou situação realmente combine com a piada, verificar origem e creditar perfis originais confirmados. Revisar se uma pessoa realmente falaria daquela maneira antes de entregar. Buscar potencial de compartilhamento sem prometer números de curtidas nem inventar tendências.
+
+## Imagens de memes
+
+Priorizar imagens de reação e memes reconhecíveis que já circulam na internet, em vez de fotografias genéricas de banco de imagens. Escolher a reação que completa a piada naturalmente, com texto coloquial curto e sem explicação. Preservar a mídia original, identificar origem e perfil quando verificável, conferir direitos de reutilização e não inventar créditos. Usar o template oficial em montagem programática.
