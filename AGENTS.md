@@ -92,3 +92,7 @@ Manter 10 px de espaço vertical livre entre a borda inferior visível do nome C
 ## Cabeçalho adaptável para chamadas longas
 
 Manter a fonte e o tamanho aprovados mesmo em chamadas longas. Quebrar automaticamente o texto contínuo na largura útil da coluna à direita da logo, permitindo quatro linhas ou mais quando necessário. Calcular a altura do cabeçalho pelo conteúdo real; manter 10 px livres entre nome e chamada e 12 px de respiro externo. Posicionar a fotografia abaixo do cabeçalho, adaptando sua altura ao espaço restante sem distorção, sobreposição ou cortes de texto. Preservar formato 1080 × 1080, cantos retos e créditos legíveis. Se a chamada comprometer a área fotográfica, editar o texto sem perder informação essencial, em vez de reduzir a fonte. Validar visualmente chamadas curtas e longas.
+
+## Revisão de espaçamentos — 02/12/2026
+
+Aumentar discretamente o respiro externo de 12 para 16 px, o espaço livre entre nome COELHONETANDO e chamada de 10 para 15 px e a separação entre chamada e fotografia para 18 px, no formato 1080 × 1080. Margens laterais simétricas; logo, foto e créditos alinhados. Preservar fonte, marca, fotografia original e cabeçalho adaptável. Estas medidas substituem as anteriores e devem ser validadas visualmente antes da entrega.
