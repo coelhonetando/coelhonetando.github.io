@@ -68,3 +68,7 @@ Preferir cerca de 30 a 45 palavras quando a pauta justificar, sem mínimo obriga
 ## Perfis do Instagram nas legendas
 
 Sempre incluir @coelhonetando na legenda e pesquisar os perfis oficiais no Instagram das fontes, autores, pessoas e instituições diretamente relacionadas à pauta. Incluir os @ verificados junto aos créditos e às menções pertinentes; sugerir colaboração quando apropriado. Nunca inventar arrobas nem marcar perfis homônimos sem confirmação. Se não localizar um perfil, informar a limitação e manter o nome e a fonte verificável.
+
+## Humor natural e memes compartilháveis
+
+Escrever memes em português brasileiro coloquial, como uma conversa espontânea entre amigos. Priorizar situações reais e reconhecíveis do cotidiano, especialmente entre jovens, com regionalidade quando natural. Usar frases curtas, ritmo de fala e uma única piada clara; não impor números exagerados, gírias artificiais, clichês, explicações da piada, chamadas genéricas para marcar amigos ou excesso de emojis. A legenda deve complementar, não repetir a arte. Escolher mídia cujo gesto ou situação realmente combine com a piada, verificar origem e creditar perfis originais confirmados. Revisar se uma pessoa realmente falaria daquela maneira antes de entregar. Buscar potencial de compartilhamento sem prometer números de curtidas nem inventar tendências.
