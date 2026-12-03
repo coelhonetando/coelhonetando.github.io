@@ -44,3 +44,7 @@ Para homenagens de despedida e notas de pesar, seguir [identidade-visual/PADRAO-
 ## Legibilidade — ajuste solicitado em 02/12/2026
 
 Aumentar o tamanho-base do texto principal em 18% e dos créditos em 10%, com entrelinhas proporcionais. Usar Arial Regular ou Arimo Regular, texto #111111 e créditos #444444 sobre fundo branco. Preservar logo, foto, margens e peso regular. Quebrar linhas automaticamente; se não couber, encurtar o texto, nunca sobrepor elementos. Esta regra substitui orientações anteriores conflitantes sobre tamanho e contraste. Usar o template original do GitHub ou a [cópia enviada pelo responsável no Drive](https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view) se o GitHub estiver indisponível.
+
+## Alinhamento das margens — revisão de 02/12/2026
+
+A borda esquerda externa da logo CN, a borda esquerda da fotografia e o início dos créditos e fonte no rodapé devem compartilhar exatamente a mesma coordenada horizontal. A margem direita da fotografia deve ser simétrica à esquerda. Manter o texto principal na coluna à direita da logo. Validar visualmente e por coordenadas antes de entregar. Esta regra prevalece sobre margens anteriores conflitantes; calibrar a configuração a partir do original, sem redesenhar a marca.
