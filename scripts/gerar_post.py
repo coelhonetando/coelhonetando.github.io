@@ -10,7 +10,11 @@ def main():
     p.add_argument('--musica', help='Título da faixa escolhida para o assunto')
     p.add_argument('--artista', help='Artista da faixa')
     p.add_argument('--justificativa-musical', help='Relação concreta da música com a publicação')
+    p.add_argument('--imagem2', help='Segunda fotografia')
+    p.add_argument('--fracao-esquerda', type=float, default=0.30)
     a = p.parse_args()
+    if a.imagem2 and not 0.2 <= a.fracao_esquerda <= 0.8:
+        p.error('Fração esquerda deve estar entre 0.2 e 0.8')
     musical = (a.musica, a.artista, a.justificativa_musical)
     if any(v is not None for v in musical) and not all(v and v.strip() for v in musical):
         p.error('Informe música, artista e justificativa musical juntos.')
@@ -54,7 +58,19 @@ def main():
     mask=Image.new("L",(w,h))
     ImageDraw.Draw(mask).rounded_rectangle((0,0,w-1,h-1),radius=layout["image"]["radius"],fill=255)
     draw.rectangle((x,y,x+w-1,y+h-1),fill="white")
-    canvas.paste(photo,(x,y),mask)
+    if not a.imagem2:
+        canvas.paste(photo,(x,y),mask)
+    else:
+        gap=max(1,round(w*0.01))
+        w1=round((w-gap)*a.fracao_esquerda)
+        w2=w-gap-w1
+        for source, px, pw in [(a.imagem,x,w1),(a.imagem2,x+w1+gap,w2)]:
+            original=ImageOps.exif_transpose(Image.open(source)).convert('RGB')
+            panel=ImageOps.fit(original,(pw,h),method=Image.Resampling.LANCZOS)
+            pm=Image.new('L',(pw,h))
+            ImageDraw.Draw(pm).rounded_rectangle((0,0,pw-1,h-1),radius=layout['image']['radius'],fill=255)
+            canvas.paste(panel,(px,y),pm)
+        print('Validar recortes e rostos visualmente antes de publicar.')
     text_block("text",a.texto)
     text_block("credit",a.credito)
     canvas.save(a.saida,format="PNG")
