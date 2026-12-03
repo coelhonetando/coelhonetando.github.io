@@ -48,3 +48,7 @@ Aumentar o tamanho-base do texto principal em 18% e dos créditos em 10%, com en
 ## Alinhamento das margens — revisão de 02/12/2026
 
 A borda esquerda externa da logo CN, a borda esquerda da fotografia e o início dos créditos e fonte no rodapé devem compartilhar exatamente a mesma coordenada horizontal. A margem direita da fotografia deve ser simétrica à esquerda. Manter o texto principal na coluna à direita da logo. Validar visualmente e por coordenadas antes de entregar. Esta regra prevalece sobre margens anteriores conflitantes; calibrar a configuração a partir do original, sem redesenhar a marca.
+
+## Variante com duas fotos
+
+Seguir identidade-visual/PADRAO-DUAS-FOTOS.md. Preservar o template original, dividir a área de mídia em duas colunas iguais e identificar separadamente as fontes e imagens ilustrativas. Preferir enquadramento integral quando houver grupos de pessoas, sem distorção. A variante não substitui o padrão de foto única.
