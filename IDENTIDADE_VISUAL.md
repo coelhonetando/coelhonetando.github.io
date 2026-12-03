@@ -8,7 +8,7 @@ Referência: publicação de nostalgia aprovada, com linguagem editorial inspira
 - Fotografia predominante, real e original, na melhor resolução disponível.
 - Crédito e fonte original discretos abaixo.
 - Sem faixas exageradas, aparência de panfleto ou mudanças de layout sem autorização.
-- Entrega: PNG nítido, 1080×1350 px (4:5), arquivo final, não print ou prévia.
+- Entrega: PNG nítido, 1080×1080 px (1:1), arquivo final, não print ou prévia.
 
 Não recriar fotografias documentais com IA. Não inventar créditos. Usar somente logotipo original e template aprovado; se ausentes, pedir identificação do material. Não definir novos códigos de cor, medidas ou fontes oficiais sem aprovação.
 
@@ -20,8 +20,12 @@ Arquivo original: [Logotipo Coelhonetando em destaque.png](https://drive.google.
 
 ## Alinhamento editorial aprovado em 02/12/2026
 
-Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos arredondados; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1350 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
+Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos retos; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1080 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
 
 ## Quebra automática de texto
 
 O texto principal deve ser um único parágrafo contínuo, incluindo emoji, classificação e descrição. Normalizar espaços e quebras manuais; preencher cada linha até a próxima palavra não caber na largura disponível. Alinhar à esquerda, sem justificar, sem Enter manual e sem reduzir a fonte para encaixar. Créditos podem manter linhas separadas.
+
+## Medidas finais aprovadas
+
+Respiro externo de 12 px no topo e nas laterais, com margem inferior equivalente. Manter 10 px livres entre o nome COELHONETANDO e a primeira linha da chamada, incluindo emoji. Nome e chamada alinhados na mesma coluna. Fotos grandes com cantos retos e margens simétricas. Validar visualmente cada arte. Estas medidas prevalecem sobre versões anteriores.
