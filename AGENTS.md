@@ -1,6 +1,6 @@
 # Instruções para agentes de IA
 
-Antes de produzir conteúdo, leia DIRETRIZES_EDITORIAIS.md, IDENTIDADE_VISUAL.md, FLUXO_EDITORIAL.md e GOOGLE_DRIVE.md. Siga o padrão aprovado sem alterações não autorizadas. Pesquise fontes reais, verifique fatos e datas, preserve fotografias originais e créditos. Não invente notícias, imagens documentais, fontes ou aprovações. Entregue arte final PNG 1080×1350, legenda e referências. Se faltar logotipo original, template aprovado ou fonte verificável, sinalize o bloqueio. Não publique nem altere permissões sem autorização. Nunca exponha credenciais no repositório público.
+Antes de produzir conteúdo, leia DIRETRIZES_EDITORIAIS.md, IDENTIDADE_VISUAL.md, FLUXO_EDITORIAL.md e GOOGLE_DRIVE.md. Siga o padrão aprovado sem alterações não autorizadas. Pesquise fontes reais, verifique fatos e datas, preserve fotografias originais e créditos. Não invente notícias, imagens documentais, fontes ou aprovações. Entregue arte final PNG 1080×1080, legenda e referências. Se faltar logotipo original, template aprovado ou fonte verificável, sinalize o bloqueio. Não publique nem altere permissões sem autorização. Nunca exponha credenciais no repositório público.
 
 ## Protocolo obrigatório de produção visual
 
@@ -19,7 +19,7 @@ O template aprovado é uma estrutura fixa, não uma inspiração. Antes de produ
 
 Comparar a arte com o original: logo, fonte, peso, tamanho, margens, alinhamento, espaçamento, proporções, integridade da mídia, créditos e resolução. Corrigir divergências antes de entregar. Se o template, fonte, mídia ou ativos necessários não estiverem acessíveis, informar o bloqueio em vez de improvisar. Não declarar aprovação sem confirmação humana.
 
-Entregar PNG 1080×1350 (salvo formato diferente explicitamente solicitado), legenda, hashtags, fontes/créditos, sugestão de música e horário de publicação. Não publicar automaticamente.
+Entregar PNG 1080×1080 (salvo formato diferente explicitamente solicitado), legenda, hashtags, fontes/créditos, sugestão de música e horário de publicação. Não publicar automaticamente.
 
 ### Arquitetura recomendada
 
@@ -27,7 +27,7 @@ Separar conteúdo variável (texto, imagem e crédito) de layout fixo. Manter, q
 
 ## Alinhamento editorial aprovado em 02/12/2026
 
-Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos arredondados; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1350 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
+Este padrão substitui a regra anterior de margem esquerda única. Logo original à esquerda; nome COELHONETANDO em negrito e texto regular começam na mesma coluna à direita da logo. Foto abaixo, ocupando praticamente toda a largura, com cantos arredondados; créditos cinza alinhados à borda esquerda da foto. Fundo branco, sem decoração adicional. Arial Regular ou Arimo Regular (alternativa autorizada). Sempre iniciar o texto com emoji e classificação em maiúsculas seguida de dois-pontos, no mesmo peso regular do corpo: 🚨 ATENÇÃO: (informação importante), 👀 CURIOSIDADE:, 😂 HUMOR:, 🥹 NOSTALGIA:, 📰 NOTÍCIA:, 🎬 ENTRETENIMENTO:, ☀️ BOM DIA:. Escolher conforme o assunto, sem sensacionalismo. A prévia quadrada aprovada define a estrutura visual; manter entrega padrão 1080×1080 salvo solicitação de outro formato. Medidas finais em pixels e renderização com ativos originais ainda precisam de calibração e teste; não declarar o gerador pronto antes disso.
 
 ## Quebra automática de texto
 
@@ -56,3 +56,7 @@ Seguir identidade-visual/PADRAO-DUAS-FOTOS.md. Preservar o template original, di
 ## Aproveitamento da área útil
 
 Na variante de duas fotos, maximizar a área de mídia entre o último texto e os créditos. Reduzir espaços verticais vazios e usar intervalo entre fotos de aproximadamente 1% da largura útil. Manter margens externas simétricas e alinhadas à logo e aos créditos. Evitar barras brancas internas: preferir recorte proporcional cuidadoso ou ajustar a proporção e largura relativa dos painéis quando necessário, sem cortar rostos, pessoas ou elementos essenciais. As duas imagens devem preencher a altura disponível, sem distorção. Não reduzir a fonte aprovada para ganhar espaço; encurtar a chamada se necessário. Créditos legíveis, próximos às imagens, sem grandes vazios no rodapé. Validar a composição final visualmente. Esta regra permite larguras diferentes quando isso melhorar o enquadramento e prevalece sobre a exigência anterior de colunas iguais.
+
+## Formato quadrado obrigatório
+
+Todas as artes de feed, com uma ou duas fotos, devem usar 1080 × 1080 pixels (1:1), inclusive a variante de duas fotos. Não usar formato retangular para eliminar vazios. Ajustar a composição dentro do quadrado, com imagens predominantes, intervalo estreito, créditos legíveis e sem distorcer ou cortar pessoas. Preservar a identidade própria do Coelhonetando. Esta regra prevalece sobre formatos anteriores.
