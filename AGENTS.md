@@ -40,3 +40,7 @@ Escolher uma música específica para cada publicação, com título, artista e 
 ## Variante de luto solicitada em 02/12/2026
 
 Para homenagens de despedida e notas de pesar, seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md) e usar `scripts/gerar_luto.py`. Nesta variante, fundo preto, nome e texto brancos, créditos cinza, logo original em suas cores, foto real preservada e linguagem sóbria. O prefixo é coração branco seguido de NOTA DE PESAR:. Escrever com compaixão, amor e acolhimento: reconhecer a perda, valorizar apenas a trajetória confirmada e oferecer solidariedade à família e aos amigos. Evitar despedidas secas como ADEUS:, minimizar a dor, presumir intimidade ou inventar qualidades. Não acrescentar símbolos ou mensagens religiosas. As demais publicações mantêm o padrão branco. Esta variante foi solicitada pelo responsável; artes específicas continuam sujeitas à revisão humana.
+
+## Legibilidade — ajuste solicitado em 02/12/2026
+
+Aumentar o tamanho-base do texto principal em 18% e dos créditos em 10%, com entrelinhas proporcionais. Usar Arial Regular ou Arimo Regular, texto #111111 e créditos #444444 sobre fundo branco. Preservar logo, foto, margens e peso regular. Quebrar linhas automaticamente; se não couber, encurtar o texto, nunca sobrepor elementos. Esta regra substitui orientações anteriores conflitantes sobre tamanho e contraste. Usar o template original do GitHub ou a [cópia enviada pelo responsável no Drive](https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view) se o GitHub estiver indisponível.
