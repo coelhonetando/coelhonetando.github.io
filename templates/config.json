@@ -3,7 +3,7 @@
   "height": 1080,
   "reference_required": true,
   "layout": null,
-  "notes": "Formato quadrado obrigatório 1:1; layout pendente de calibração no original.",
+  "notes": "Gerador editorial dinâmico implementado; testes de execução e validação visual pendentes.",
   "approved_alignment": {
     "header": "logo_left",
     "body": "aligned_with_profile_name",
@@ -31,8 +31,13 @@
       "text_x": 57,
       "image_x": 5,
       "image_width": 350,
-      "image_radius": 10,
+      "image_radius": 0,
       "credit_x": 5
-    }
+    },
+    "outer_margin_px": 12,
+    "name_title_gap_px": 10,
+    "dynamic_header": true,
+    "body_font_px": 40,
+    "credit_font_px": 22
   }
 }
