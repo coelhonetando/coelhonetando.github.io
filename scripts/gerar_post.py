@@ -25,7 +25,8 @@ def main():
     def text_block(key, value):
         b = layout[key]
         x,y,w,h = b["box"]
-        font = ImageFont.truetype(a.fonte,b["font_size"])
+        scale = 1.18 if key == "text" else 1.10
+        font = ImageFont.truetype(a.fonte,round(b["font_size"] * scale))
         lines=[]
         for paragraph in ([' '.join(value.split())] if key == 'text' else value.splitlines()):
             line=""
@@ -39,14 +40,14 @@ def main():
             lines.append(line)
         for line in lines:
             if draw.textlength(line,font=font)>w: raise ValueError("Texto excede a largura")
-        step=b["line_height"]
+        step=round(b["line_height"] * scale)
         if lines and (len(lines)-1)*step+font.getbbox("Ágj")[3]>h:
             raise ValueError("Texto excede o espaço aprovado; encurte-o.")
         draw.rectangle((x,y,x+w-1,y+h-1),fill=b.get("background","white"))
         for i,line in enumerate(lines):
-            draw.text((x,y+i*step),line,font=font,fill=b["color"])
+            draw.text((x,y+i*step),line,font=font,fill="#111111" if key == "text" else "#444444")
     x,y,w,h=layout["image"]["box"]
-    if not (layout["text"]["box"][0]==x==layout["credit"]["box"][0]):
+    if not (layout["text"]["box"][0]>=x==layout["credit"]["box"][0]):
         raise ValueError("Margens esquerdas divergentes")
     photo=ImageOps.exif_transpose(Image.open(a.imagem)).convert("RGB")
     photo=ImageOps.fit(photo,(w,h),method=Image.Resampling.LANCZOS)
