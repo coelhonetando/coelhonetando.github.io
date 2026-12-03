@@ -64,3 +64,7 @@ Todas as artes de feed, com uma ou duas fotos, devem usar 1080 × 1080 pixels (1
 ## Texto informativo sem poluição visual
 
 Preferir cerca de 30 a 45 palavras quando a pauta justificar, sem mínimo obrigatório. Usar um parágrafo contínuo com fato principal e contexto relevante (local, participantes ou finalidade), sem redundância. Manter fonte e entrelinha aprovadas. Expandir a área textual somente quando necessário, em até 8% da altura da arte, preservando pelo menos 50% da altura para a mídia quando houver expansão. Se não couber, resumir e transferir detalhes à legenda. Não sobrepor elementos nem criar blocos decorativos. Aplicar a uma ou duas fotos; validar visualmente antes de entregar.
+
+## Perfis do Instagram nas legendas
+
+Sempre incluir @coelhonetando na legenda e pesquisar os perfis oficiais no Instagram das fontes, autores, pessoas e instituições diretamente relacionadas à pauta. Incluir os @ verificados junto aos créditos e às menções pertinentes; sugerir colaboração quando apropriado. Nunca inventar arrobas nem marcar perfis homônimos sem confirmação. Se não localizar um perfil, informar a limitação e manter o nome e a fonte verificável.
