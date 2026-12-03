@@ -60,3 +60,7 @@ Na variante de duas fotos, maximizar a área de mídia entre o último texto e o
 ## Formato quadrado obrigatório
 
 Todas as artes de feed, com uma ou duas fotos, devem usar 1080 × 1080 pixels (1:1), inclusive a variante de duas fotos. Não usar formato retangular para eliminar vazios. Ajustar a composição dentro do quadrado, com imagens predominantes, intervalo estreito, créditos legíveis e sem distorcer ou cortar pessoas. Preservar a identidade própria do Coelhonetando. Esta regra prevalece sobre formatos anteriores.
+
+## Texto informativo sem poluição visual
+
+Preferir cerca de 30 a 45 palavras quando a pauta justificar, sem mínimo obrigatório. Usar um parágrafo contínuo com fato principal e contexto relevante (local, participantes ou finalidade), sem redundância. Manter fonte e entrelinha aprovadas. Expandir a área textual somente quando necessário, em até 8% da altura da arte, preservando pelo menos 50% da altura para a mídia quando houver expansão. Se não couber, resumir e transferir detalhes à legenda. Não sobrepor elementos nem criar blocos decorativos. Aplicar a uma ou duas fotos; validar visualmente antes de entregar.
