@@ -84,3 +84,7 @@ Em todas as publicações, iniciar o texto da arte com um emoji pertinente ao as
 ## Padrão editorial aprovado — respiro externo
 
 Formato 1080 × 1080. Cabeçalho compacto com logo original à esquerda e nome e texto contínuo à direita, emoji colorido inicial. Aplicar respiro externo de 12 px no topo e nas laterais (e margem inferior equivalente), sem encostar elementos nas bordas. Fotos grandes abaixo do cabeçalho, cantos retos e margens simétricas. Este padrão prevalece sobre orientações anteriores de margens de 41 px. Validar visualmente antes de entregar.
+
+## Espaçamento entre nome e chamada
+
+Manter 10 px de espaço vertical livre entre a borda inferior visível do nome COELHONETANDO e a borda superior da primeira linha da chamada (incluindo emoji), no formato 1080 × 1080. Preservar o alinhamento horizontal e o respiro externo de 12 px. Não confundir o espaço livre com a altura da linha.
