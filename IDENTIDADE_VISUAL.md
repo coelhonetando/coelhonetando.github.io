@@ -43,3 +43,8 @@ Toda chamada deve começar com um emoji colorido pertinente e classificação ed
 ## Respiro vertical obrigatório — 04/12/2026
 
 No formato 1080 × 1080, manter no mínimo 24 px livres entre o nome COELHONETANDO e a chamada (incluindo emoji), e 28 px livres entre o último pixel visível da chamada ou logo e a fotografia. Margens externas mínimas de 20 px. Medir os espaços pelos limites visíveis dos elementos, não pela linha de base. Aplicar a uma ou duas fotos, sem reduzir a fonte; resumir chamadas longas quando necessário. Validar o PNG visualmente. Esta regra substitui os espaçamentos anteriores.
+
+
+## Tipografia e proporções — revisão aprovada em 04/12/2026
+
+Para artes brancas quadradas de 1080 × 1080, usar Arial Bold 44 px no nome COELHONETANDO e Arial Regular 42 px na chamada, com entrelinha de 56 px. Arimo nos pesos equivalentes é alternativa somente quando Arial não estiver disponível. Texto #111111, fundo #FFFFFF. Margem externa simétrica de 10 px e intervalo de 10 px entre fotos; cabeçalho compacto, nome e chamada na mesma coluna à direita da logo original. Manter emoji colorido, créditos discretos, fotos predominantes com cantos retos e quebra automática. A referência visual da Choquei orienta as proporções, não a marca. Esta revisão substitui as medidas conflitantes anteriores, inclusive margens de 20 px e respiros verticais mínimos de 24/28 px; usar separação visual suficiente sem sobreposição. Os tamanhos são estimativas visuais autorizadas, sujeitos a validação de renderização. Preservar o arquivo original do template e a identidade própria; não aplicar à variante de luto sem autorização.
