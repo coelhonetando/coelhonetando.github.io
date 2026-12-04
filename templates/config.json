@@ -18,7 +18,8 @@
       "🥹 NOSTALGIA:",
       "📰 NOTÍCIA:",
       "🎬 ENTRETENIMENTO:",
-      "☀️ BOM DIA:"
+      "☀️ BOM DIA:",
+      "🚜 ATENÇÃO:"
     ],
     "reference_preview": {
       "width": 360,
@@ -34,11 +35,11 @@
       "image_radius": 0,
       "credit_x": 5
     },
-    "outer_margin_px": 16,
-    "name_title_gap_px": 15,
+    "outer_margin_px": 20,
+    "name_title_gap_px": 24,
     "dynamic_header": true,
     "body_font_px": 40,
     "credit_font_px": 22,
-    "title_image_gap_px": 18
+    "title_image_gap_px": 28
   }
 }
