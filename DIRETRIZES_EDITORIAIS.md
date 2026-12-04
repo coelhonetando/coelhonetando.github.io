@@ -14,6 +14,11 @@ Escolher uma música específica para cada publicação, com título, artista e 
 
 Antes de propor ou produzir memes, consultar publicações recentes de @choquei_cn, @coelhoneto_news e @coelhonetomidia no Instagram, além de outros perfis locais pertinentes. Registrar referências e datas quando acessíveis; se o acesso estiver bloqueado, usar prints fornecidos pelo responsável e informar a limitação, sem inventar tendências ou métricas. Identificar assuntos, formatos e situações do cotidiano, nunca copiar piadas, textos, artes ou vídeos dos concorrentes. Criar uma abordagem própria, com humor espontâneo de Coelho Neto, Maranhão, considerando costumes, lugares, acontecimentos e linguagem dos jovens locais, sem estereótipos nem gírias forçadas. Preferir uma frase curta que alguém realmente diria em conversa. Verificar direitos e créditos da mídia. Evitar temas políticos, religiosos, ofensivos ou polêmicos. Revisar originalidade, naturalidade e identificação local antes de montar no template oficial; não prometer curtidas.
 
+## Verificação obrigatória de direitos de mídia — 04/12/2026
+
+Antes de baixar, recortar, editar, republicar ou incorporar qualquer vídeo, meme, fotografia, áudio ou outro conteúdo de terceiros, verificar a origem da mídia, autoria, direito autoral, direito de imagem, licença ou autorização de reutilização e eventuais controvérsias, notificações, reivindicações ou disputas judiciais relacionadas ao uso. O fato de uma mídia ser viral, antiga, pública, estar no Instagram, TikTok, YouTube ou circular como meme não significa autorização para reutilização pelo @coelhonetando. Crédito ao autor não substitui licença ou autorização quando ela for necessária. Decisão judicial favorável a uma das partes em um caso específico também não deve ser tratada automaticamente como licença geral para terceiros.
+
+Quando houver dúvida jurídica relevante, histórico de disputa sobre imagem/autoria ou ausência de base segura para reutilização, não baixar nem republicar o conteúdo; preferir mídia própria, licenciada, autorizada ou outra alternativa de menor risco. Se houver interesse editorial excepcional, sinalizar o risco ao responsável e aguardar decisão expressa antes de qualquer uso. Aplicar esta verificação especialmente a vídeos virais e memes com pessoas identificáveis.
 
 ## Hashtags obrigatórias — 04/12/2026
 
