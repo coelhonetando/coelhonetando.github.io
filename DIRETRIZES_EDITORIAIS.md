@@ -13,3 +13,8 @@ Escolher uma música específica para cada publicação, com título, artista e 
 ## Pesquisa local obrigatória para memes — 03/12/2026
 
 Antes de propor ou produzir memes, consultar publicações recentes de @choquei_cn, @coelhoneto_news e @coelhonetomidia no Instagram, além de outros perfis locais pertinentes. Registrar referências e datas quando acessíveis; se o acesso estiver bloqueado, usar prints fornecidos pelo responsável e informar a limitação, sem inventar tendências ou métricas. Identificar assuntos, formatos e situações do cotidiano, nunca copiar piadas, textos, artes ou vídeos dos concorrentes. Criar uma abordagem própria, com humor espontâneo de Coelho Neto, Maranhão, considerando costumes, lugares, acontecimentos e linguagem dos jovens locais, sem estereótipos nem gírias forçadas. Preferir uma frase curta que alguém realmente diria em conversa. Verificar direitos e créditos da mídia. Evitar temas políticos, religiosos, ofensivos ou polêmicos. Revisar originalidade, naturalidade e identificação local antes de montar no template oficial; não prometer curtidas.
+
+
+## Hashtags obrigatórias — 04/12/2026
+
+Toda legenda de publicação (foto, vídeo, meme ou notícia) deve terminar com exatamente cinco hashtags distintas e pertinentes. Priorizar #Coelhonetando, #CoelhoNeto, #Maranhão e duas específicas da pauta, adaptando as cinco ao contexto quando necessário. Não acrescentar hashtags no corpo, na arte ou em comentários como forma de ultrapassar o limite. Validar a contagem total antes da entrega. Menções @ não contam como hashtags.
