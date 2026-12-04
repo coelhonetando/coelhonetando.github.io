@@ -27,7 +27,7 @@ def main():
     # Extrair apenas os elementos originais do template de referência.
     ref = original.resize((1248,1248), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB",(W,H),"white")
-    m=cfg["approved_alignment"]["outer_margin_px"]
+    m=max(20,cfg["approved_alignment"]["outer_margin_px"])
     logo=ref.crop((46,41,196,189)).resize((126,124),Image.Resampling.LANCZOS)
     name=ref.crop((220,77,646,116)).resize((360,33),Image.Resampling.LANCZOS)
     tx=m+148
@@ -70,14 +70,15 @@ def main():
         return rows
     indent=tile.width+8
     rows=wrap(rest,font,W-m-tx,indent)
-    y=m+4+33+cfg["approved_alignment"]["name_title_gap_px"]
+    y=m+4+33+max(24,cfg["approved_alignment"]["name_title_gap_px"])
     step=50
     for i,line in enumerate(rows):
         draw.text((tx+(indent if i==0 else 0),y+i*step),line,font=font,fill="#111111",anchor="lt")
     canvas.paste(tile,(tx,y),tile)
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
-    iy=max(m+124,y+(len(rows)-1)*step+max(40,font.getbbox(rows[-1])[3]))+cfg["approved_alignment"]["title_image_gap_px"]
+    last_bottom = max(draw.textbbox((tx+(indent if i==0 else 0),y+i*step),line,font=font,anchor="lt")[3] for i,line in enumerate(rows))
+    iy=max(m+124,last_bottom,y+tile.height)+max(28,cfg["approved_alignment"]["title_image_gap_px"])
     h=credit_y-10-iy
     w=W-2*m
     if h<round(H*.50):
