@@ -35,12 +35,15 @@
       "image_radius": 0,
       "credit_x": 5
     },
-    "outer_margin_px": 20,
-    "name_title_gap_px": 24,
+    "outer_margin_px": 10,
+    "name_title_gap_px": 10,
     "dynamic_header": true,
-    "body_font_px": 40,
+    "body_font_px": 42,
     "credit_font_px": 22,
-    "title_image_gap_px": 28
+    "title_image_gap_px": 10,
+    "name_font_px": 44,
+    "line_height_px": 56,
+    "panel_gap_px": 10
   },
   "hashtag_count": 5
 }
