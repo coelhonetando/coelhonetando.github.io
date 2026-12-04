@@ -110,3 +110,8 @@ Toda chamada deve começar com um emoji colorido pertinente e classificação ed
 ## Respiro vertical obrigatório — 04/12/2026
 
 No formato 1080 × 1080, manter no mínimo 24 px livres entre o nome COELHONETANDO e a chamada (incluindo emoji), e 28 px livres entre o último pixel visível da chamada ou logo e a fotografia. Margens externas mínimas de 20 px. Medir os espaços pelos limites visíveis dos elementos, não pela linha de base. Aplicar a uma ou duas fotos, sem reduzir a fonte; resumir chamadas longas quando necessário. Validar o PNG visualmente. Esta regra substitui os espaçamentos anteriores.
+
+
+## Hashtags obrigatórias — 04/12/2026
+
+Toda legenda de publicação (foto, vídeo, meme ou notícia) deve terminar com exatamente cinco hashtags distintas e pertinentes. Priorizar #Coelhonetando, #CoelhoNeto, #Maranhão e duas específicas da pauta, adaptando as cinco ao contexto quando necessário. Não acrescentar hashtags no corpo, na arte ou em comentários como forma de ultrapassar o limite. Validar a contagem total antes da entrega. Menções @ não contam como hashtags.
