@@ -38,3 +38,8 @@ Manter a fonte e o tamanho aprovados mesmo em chamadas longas. Quebrar automatic
 ## Revisão obrigatória de emoji e respiro — 04/12/2026
 
 Toda chamada deve começar com um emoji colorido pertinente e classificação editorial (ex.: 🚨 ATENÇÃO:, 📰 NOTÍCIA:, 👀 CURIOSIDADE:). O emoji deve aparecer efetivamente no PNG, não apenas na legenda; usar fonte de emoji compatível ou composição de glifo colorido. No quadrado 1080 × 1080, adotar margem externa mínima de 20 px em ambos os lados, topo e rodapé, simétrica; nenhum texto, logo, foto ou crédito pode encostar nas bordas. Manter 15 px livres entre nome e chamada e 18 px entre chamada e foto. Logo, foto e créditos alinhados à mesma margem esquerda; texto na coluna à direita da logo com margem direita mínima de 20 px. Preservar template, fonte, foto real e proporções; ajustar quebra automática sem comprimir o texto. Antes de entregar, verificar visualmente o PNG e medir as margens; ausência de emoji ou elementos colados às bordas impede a entrega. Esta revisão prevalece sobre medidas anteriores conflitantes.
+
+
+## Respiro vertical obrigatório — 04/12/2026
+
+No formato 1080 × 1080, manter no mínimo 24 px livres entre o nome COELHONETANDO e a chamada (incluindo emoji), e 28 px livres entre o último pixel visível da chamada ou logo e a fotografia. Margens externas mínimas de 20 px. Medir os espaços pelos limites visíveis dos elementos, não pela linha de base. Aplicar a uma ou duas fotos, sem reduzir a fonte; resumir chamadas longas quando necessário. Validar o PNG visualmente. Esta regra substitui os espaçamentos anteriores.
