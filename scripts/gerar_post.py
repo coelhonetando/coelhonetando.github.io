@@ -7,12 +7,13 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("template","config","imagem","fonte","texto","credito","saida"):
         p.add_argument("--"+name, required=True)
+    p.add_argument("--fonte-negrito", required=True, help="Arial Bold ou Arimo Bold")
     p.add_argument('--musica', help='Título da faixa escolhida para o assunto')
     p.add_argument('--artista', help='Artista da faixa')
     p.add_argument('--justificativa-musical', help='Relação concreta da música com a publicação')
     p.add_argument('--fonte-emoji', default=os.environ.get('EMOJI_FONT', '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'))
     p.add_argument('--imagem2', help='Segunda fotografia')
-    p.add_argument('--fracao-esquerda', type=float, default=0.30)
+    p.add_argument('--fracao-esquerda', type=float, default=0.50)
     p.add_argument('--legenda', required=True, help='Legenda completa com exatamente cinco hashtags distintas no final')
     a = p.parse_args()
     if a.imagem2 and not 0.2 <= a.fracao_esquerda <= 0.8:
@@ -33,15 +34,18 @@ def main():
     # Extrair apenas os elementos originais do template de referência.
     ref = original.resize((1248,1248), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB",(W,H),"white")
-    m=max(20,cfg["approved_alignment"]["outer_margin_px"])
+    layout=cfg["approved_alignment"]
+    m=layout["outer_margin_px"]
     logo=ref.crop((46,41,196,189)).resize((126,124),Image.Resampling.LANCZOS)
-    name=ref.crop((220,77,646,116)).resize((360,33),Image.Resampling.LANCZOS)
+    name_font=ImageFont.truetype(a.fonte_negrito,layout["name_font_px"])
     tx=m+148
     canvas.paste(logo,(m,m))
-    canvas.paste(name,(tx,m+4))
+
     draw=ImageDraw.Draw(canvas)
-    font=ImageFont.truetype(a.fonte,40)
-    cf=ImageFont.truetype(a.fonte,22)
+    draw.text((tx,m+4),"COELHONETANDO",font=name_font,fill="#111111",anchor="lt")
+    name_bottom=draw.textbbox((tx,m+4),"COELHONETANDO",font=name_font,anchor="lt")[3]
+    font=ImageFont.truetype(a.fonte,layout["body_font_px"])
+    cf=ImageFont.truetype(a.fonte,layout["credit_font_px"])
     value=" ".join(a.texto.split())
     prefixes=cfg["approved_alignment"]["prefixes"]
     prefix=next((v for v in prefixes if value.startswith(v)),None)
@@ -56,7 +60,7 @@ def main():
     if not bounds:
         p.error("Emoji não renderizado.")
     tile=tile.crop(bounds)
-    tile.thumbnail((40,40),Image.Resampling.LANCZOS)
+    tile.thumbnail((layout["body_font_px"],layout["body_font_px"]),Image.Resampling.LANCZOS)
     def wrap(value,font,width,first_indent=0):
         rows=[]
         line=""
@@ -76,20 +80,20 @@ def main():
         return rows
     indent=tile.width+8
     rows=wrap(rest,font,W-m-tx,indent)
-    y=m+4+33+max(24,cfg["approved_alignment"]["name_title_gap_px"])
-    step=50
+    y=name_bottom+layout["name_title_gap_px"]
+    step=layout["line_height_px"]
     for i,line in enumerate(rows):
         draw.text((tx+(indent if i==0 else 0),y+i*step),line,font=font,fill="#111111",anchor="lt")
     canvas.paste(tile,(tx,y),tile)
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
     last_bottom = max(draw.textbbox((tx+(indent if i==0 else 0),y+i*step),line,font=font,anchor="lt")[3] for i,line in enumerate(rows))
-    iy=max(m+124,last_bottom,y+tile.height)+max(28,cfg["approved_alignment"]["title_image_gap_px"])
+    iy=max(m+124,last_bottom,y+tile.height)+layout["title_image_gap_px"]
     h=credit_y-10-iy
     w=W-2*m
     if h<round(H*.50):
         p.error("Chamada longa demais: resuma sem reduzir a fonte.")
-    gap=8
+    gap=layout["panel_gap_px"]
     panels=[(a.imagem,m,w)]
     if a.imagem2:
         w1=round((w-gap)*a.fracao_esquerda)
