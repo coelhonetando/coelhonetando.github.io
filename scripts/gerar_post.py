@@ -1,5 +1,5 @@
 """Composição determinística sobre um template original, sem IA."""
-import argparse, json, copy, os
+import argparse, json, copy, os, re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -13,6 +13,7 @@ def main():
     p.add_argument('--fonte-emoji', default=os.environ.get('EMOJI_FONT', '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'))
     p.add_argument('--imagem2', help='Segunda fotografia')
     p.add_argument('--fracao-esquerda', type=float, default=0.30)
+    p.add_argument('--legenda', required=True, help='Legenda completa com exatamente cinco hashtags distintas no final')
     a = p.parse_args()
     if a.imagem2 and not 0.2 <= a.fracao_esquerda <= 0.8:
         p.error('Fração esquerda deve estar entre 0.2 e 0.8')
@@ -20,6 +21,11 @@ def main():
     if any(v is not None for v in musical) and not all(v and v.strip() for v in musical):
         p.error('Informe música, artista e justificativa musical juntos.')
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
+    tags = re.findall(r"(?<!\w)#\w+", a.legenda)
+    count = cfg.get("hashtag_count", 5)
+    tail = " ".join(a.legenda.strip().split()[-count:])
+    if len(tags) != count or len({t.casefold() for t in tags}) != count or tail != " ".join(tags):
+        p.error(f"A legenda deve terminar com exatamente {count} hashtags distintas, sem hashtags adicionais.")
     original = Image.open(a.template).convert("RGB")
     W,H = cfg["width"],cfg["height"]
     if (W,H)!=(1080,1080):
@@ -94,6 +100,7 @@ def main():
     for i,line in enumerate(credit_rows):
         draw.text((m,credit_y+i*26),line,font=cf,fill="#444444",anchor="lt")
     canvas.save(a.saida,format="PNG")
+    Path(a.saida).with_suffix(".legenda.txt").write_text(a.legenda.strip()+"\n", encoding="utf-8")
     print("Validação visual obrigatória: emoji, alinhamento, recortes e créditos.")
     if all(musical):
         print(json.dumps({"musica": a.musica, "artista": a.artista, "justificativa": a.justificativa_musical}, ensure_ascii=False))
