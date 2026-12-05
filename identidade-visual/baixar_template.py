@@ -1,0 +1,67 @@
+"""Recupera o template original sem expor bytes ou Base64."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import tempfile
+import urllib.request
+from PIL import Image
+
+URLS = (
+    "https://raw.githubusercontent.com/coelhonetando/coelhonetando.github.io/main/identidade-visual/TEMPLATE_OFICIAL.png",
+    "https://drive.google.com/uc?export=download&id=16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN",
+)
+LIMIT = 20 * 1024 * 1024
+
+def validate(path):
+    if path.stat().st_size > LIMIT:
+        raise ValueError("Arquivo excede limite")
+    with Image.open(path) as im:
+        if im.format != "PNG":
+            raise ValueError("Arquivo não é PNG")
+        im.verify()
+    with Image.open(path) as im:
+        im.load()
+        return im.size
+
+def acquire(path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        try:
+            validate(path)
+            return path
+        except (OSError, ValueError, SyntaxError):
+            pass
+    for url in URLS:
+        tmp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+                tmp = Path(out.name)
+                req = urllib.request.Request(url, headers={"User-Agent": "Coelhonetando/1.0"})
+                with urllib.request.urlopen(req, timeout=20) as response:
+                    total = 0
+                    while True:
+                        chunk = response.read(65536)
+                        if not chunk:
+                            break
+                        total += len(chunk)
+                        if total > LIMIT:
+                            raise ValueError("Arquivo excede limite")
+                        out.write(chunk)
+            validate(tmp)
+            os.replace(tmp, path)
+            return path
+        except (OSError, ValueError, SyntaxError):
+            pass
+        finally:
+            if tmp is not None:
+                tmp.unlink(missing_ok=True)
+    raise SystemExit("Falha na recuperação binária. Não usar Base64 nem recriar template.")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=Path("cache/TEMPLATE_OFICIAL.png"))
+    args = parser.parse_args()
+    path = acquire(args.output)
+    print(f"OK: {path} | {path.stat().st_size} bytes | {validate(path)} | SHA256: {hashlib.sha256(path.read_bytes()).hexdigest()}")
