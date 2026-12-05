@@ -34,3 +34,13 @@ Por autorização do responsável, substituir Arial como fonte principal por Twi
 - Verificar formato real, dimensões e integridade com Pillow; se necessário, converter para PNG sem redimensionar ou alterar pixels. A cópia do Drive ainda precisa ser comparada à versão atual do GitHub; não presumir equivalência. Se houver divergência ou não for possível confirmar a versão, identificar a saída como teste, não como arte final aprovada.
 - Manter a revisão tipográfica prioritária acima. Se Chirp, Helvetica Neue e Arial não estiverem disponíveis, Arimo Regular/Bold pode ser usada exclusivamente como alternativa de teste, com substituição declarada; aprovação visual necessária antes de torná-la padrão.
 - Validar logo, texto, emoji, margens, entrelinhas, créditos, dimensões e imagens antes da entrega. Se a recuperação ou validação falhar, informar o impedimento, sem recriar o template.
+
+## Protocolo obrigatório de economia de contexto
+
+- Ler este Markdown apenas uma vez por execução. Não recuperar histórico completo nem repetir instruções na resposta.
+- Nunca solicitar o PNG em Base64 pelo conector GitHub para montagem. Consultar somente metadados ou hash quando disponíveis; usar download binário direto ou materialização da cópia oficial no Drive indicada acima.
+- Nunca imprimir bytes, Base64, dumps de imagens ou vídeos, nem respostas integrais de ferramentas contendo binários. Retornar apenas caminho local, tamanho, dimensões, hash e estado da validação.
+- Reutilizar o arquivo local já verificado durante a execução; não baixar novamente a cada tentativa. Limitar tentativas a uma por origem e informar falhas sem loops.
+- Não recuperar arquivos não relacionados à publicação. Processar fotos e vídeos diretamente como arquivos, sem serialização textual.
+- Preservar resolução e identidade visual. Se não houver transferência binária disponível, interromper e solicitar o PNG original como anexo. Não improvisar.
+- Este protocolo prevalece sobre qualquer instrução anterior que implique recuperar o PNG como texto. A redução do contexto não garante a eliminação de limites da plataforma.
