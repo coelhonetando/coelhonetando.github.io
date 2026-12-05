@@ -52,3 +52,7 @@ O GitHub é a única fonte normativa; instruções antigas no Drive não se apli
 
 ## Referência visual prioritária — Choquei / Twitter (X)
 Reproduzir a linguagem editorial compacta da referência aprovada, preservando a marca Coelhonetando. Preferir Twitter Chirp Regular 400 no texto e Chirp Bold 700 no nome, quando disponíveis legalmente; alternativas Helvetica Neue e Arial, nessa ordem. Não afirmar que a fonte da Choquei foi identificada com certeza. Texto #0F1419 sobre branco #FFFFFF, emoji contextual colorido no início, alinhamento à esquerda, entrelinhas compactas, cabeçalho discreto, fotos predominantes e separação branca fina. Preservar logo, margens e proporções do TEMPLATE_OFICIAL.png; não recriar. Conferir visualmente contra a referência antes de entregar; não inventar medidas ainda não aferidas.
+
+
+## Recuperação em ambientes sem DNS
+Se download HTTP falhar, localizar na Biblioteca do ChatGPT o arquivo `TEMPLATE_OFICIAL_DRIVE.png` (cópia já disponível), materializar como raw_file e usar o caminho retornado. Teste realizado: PNG 1536×1536, 2205196 bytes, SHA256 79edc29979683bf03e8e13bf18c95ca1fe9deafc6d81551f6faae11bd90f4434. Validar hash antes de reutilizar esta cópia. Não presumir equivalência com a versão atual do GitHub sem comparar hashes. Nunca imprimir Base64.
