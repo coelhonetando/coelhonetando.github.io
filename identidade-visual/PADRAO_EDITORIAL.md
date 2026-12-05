@@ -72,3 +72,7 @@ Prevalece sobre orientações visuais anteriores conflitantes. Referência: últ
 
 ## Destaque editorial obrigatório
 Iniciar o texto com emoji colorido contextual, espaço, palavra ou expressão editorial em MAIÚSCULAS e dois-pontos, seguida de espaço e texto natural. Manter mesmo peso regular, tamanho e cor do corpo, sem negrito adicional. Exemplos: 🚨 AGORA: (última hora real), ⚠️ ATENÇÃO: (alerta relevante), 🥹 EMOCIONANTE: (história comovente), 💛 ESPECIAL: (história inspiradora), 📢 INFORMAÇÃO: (comunicado), 👀 CURIOSIDADE: (fato curioso), 😂 VIRAL: (humor viral). Escolher conforme o fato, sem sensacionalismo ou falsa urgência. Recalcular quebra de linhas e altura do cabeçalho incluindo o destaque.
+
+
+## Checklist permanente de execução — teste de 05/12/2026
+Consultar este arquivo uma única vez por publicação; GitHub é fonte normativa única. Recuperar template em binário ou materializar cópia da Biblioteca com hash validado, sem Base64 no contexto. Aplicar padrão final e destaque editorial obrigatório acima, com Inter quando Chirp indisponível. Preservar fotos reais, logo, fundo branco, cantos retos e margens estreitas; ajustar cabeçalho dinamicamente. Entregar PNG de alta qualidade, legenda, hashtags, fonte original, créditos, perfis públicos apropriados e verificáveis, música e horário. Validar visualmente antes de entregar. O teste de formatura com destaque EMOCIONANTE foi concluído sem estouro de contexto; equivalência da cópia com o PNG atual do GitHub ainda não confirmada. Não substituir template físico sem validação.
