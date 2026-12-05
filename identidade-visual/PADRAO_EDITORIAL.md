@@ -60,3 +60,7 @@ Se download HTTP falhar, localizar na Biblioteca do ChatGPT o arquivo `TEMPLATE_
 
 ## Entrega editorial completa obrigatória
 Entregar arte final, legenda pronta para Instagram, hashtags, link direto da fonte original, créditos das fotos/vídeos, perfis públicos oficiais ou de autores que estejam explicitamente divulgados na fonte, música adequada e horário sugerido. Não inventar @, não rastrear perfis pessoais de menores ou familiares privados; quando não houver perfil autorizado e verificável, informar isso e priorizar a instituição responsável. Distinguir data do fato e da publicação.
+
+
+## Correção de proporções — referência Choquei de 05/12/2026
+Comparação visual do print quadrado de aproximadamente 709 px: logo ~74 px (10,4% da largura), início do texto x~100 (14,1%), nome no topo y~10 (1,4%), texto regular ~26 px (3,7% da largura), entrelinha ~33 px (4,7%), margens laterais das fotos ~7 px (1%), divisor ~7 px (1%). Fotos com cantos retos. Cabeçalho de duas linhas de texto ocupa ~16% da altura; ajustar dinamicamente para mais linhas, sem espaço vazio excessivo. Emoji colorido com altura próxima à linha de texto, não glifo monocromático. Créditos discretos. Em 1536 px, referências aproximadas: logo 160 px, texto 56 px, entrelinha 71 px, margem/divisor 15 px. São estimativas do print, não medidas da fonte original. A revisão do template físico precisa ser aprovada antes de substituir o original; não declarar conformidade enquanto houver divergência.
