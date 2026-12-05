@@ -7,7 +7,7 @@
 
 ## Regras visuais
 - Fundo branco; cabeçalho compacto; logotipo original proporcional à esquerda; COELHONETANDO em negrito.
-- Texto corrido, alinhado à esquerda, fonte sem serifa regular semelhante à referência, cor preta ou cinza-escuro conforme a amostra. Não inventar família, peso, tamanho, cor hexadecimal ou coordenadas.
+- Texto corrido, alinhado à esquerda, fonte Arial Regular (400), com Arial Bold (700) para o nome do portal; preto #000000 sobre branco #FFFFFF. Arial é a substituta escolhida por semelhança visual e disponibilidade, não uma identificação confirmada da fonte da Choquei. Preservar coordenadas e dimensões do template original.
 - Emoji contextual no início do texto, coerente com a notícia; evitar emojis alarmistas ou decorativos.
 - Entrelinhas compactas, margens uniformes, sem espaços vazios excessivos.
 - Fotografias reais predominantes; quando duas imagens, separação branca fina. Não apresentar imagens ilustrativas como reais.
@@ -16,7 +16,7 @@
 
 ## Montagem e validação
 - Usar montagem programática, não gerar uma imitação do template por IA.
-- Antes de fixar parâmetros de renderização, obter e inspecionar o print original da Choquei e uma publicação aprovada do Coelhonetando. Medir margens, coordenadas, entrelinhas, cores e dimensões; identificar a fonte ou solicitar aprovação de substituta. Esses valores ainda não foram aferidos.
+- Antes de fixar parâmetros de renderização, obter e inspecionar o print original da Choquei e uma publicação aprovada do Coelhonetando. Medir margens, coordenadas, entrelinhas, cores e dimensões; usar Arial como substituta autorizada em 05/12/2026. As medidas exatas ainda precisam ser aferidas.
 - Não publicar como arte validada enquanto a configuração visual exata não estiver aferida e testada.
 - Conferir visualmente cada saída contra a referência; entregar arte, legenda, hashtags, fontes, créditos, música adequada e horário sugerido.
 
