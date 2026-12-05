@@ -44,3 +44,7 @@ Por autorização do responsável, substituir Arial como fonte principal por Twi
 - Não recuperar arquivos não relacionados à publicação. Processar fotos e vídeos diretamente como arquivos, sem serialização textual.
 - Preservar resolução e identidade visual. Se não houver transferência binária disponível, interromper e solicitar o PNG original como anexo. Não improvisar.
 - Este protocolo prevalece sobre qualquer instrução anterior que implique recuperar o PNG como texto. A redução do contexto não garante a eliminação de limites da plataforma.
+
+
+## Fonte única e execução binária
+O GitHub é a única fonte normativa; instruções antigas no Drive não se aplicam. Drive serve apenas para ativos. Execute `python identidade-visual/baixar_template.py` (requer Pillow) antes da montagem. Use o caminho retornado, sem buscar PNG pelo conector GitHub. Se falhar, interrompa; nunca converta para Base64 no contexto. O script valida PNG, limita tamanho e tenta cada origem uma vez. O hash informado é diagnóstico, não prova de equivalência entre origens.
