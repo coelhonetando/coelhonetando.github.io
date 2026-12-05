@@ -56,3 +56,7 @@ Reproduzir a linguagem editorial compacta da referência aprovada, preservando a
 
 ## Recuperação em ambientes sem DNS
 Se download HTTP falhar, localizar na Biblioteca do ChatGPT o arquivo `TEMPLATE_OFICIAL_DRIVE.png` (cópia já disponível), materializar como raw_file e usar o caminho retornado. Teste realizado: PNG 1536×1536, 2205196 bytes, SHA256 79edc29979683bf03e8e13bf18c95ca1fe9deafc6d81551f6faae11bd90f4434. Validar hash antes de reutilizar esta cópia. Não presumir equivalência com a versão atual do GitHub sem comparar hashes. Nunca imprimir Base64.
+
+
+## Entrega editorial completa obrigatória
+Entregar arte final, legenda pronta para Instagram, hashtags, link direto da fonte original, créditos das fotos/vídeos, perfis públicos oficiais ou de autores que estejam explicitamente divulgados na fonte, música adequada e horário sugerido. Não inventar @, não rastrear perfis pessoais de menores ou familiares privados; quando não houver perfil autorizado e verificável, informar isso e priorizar a instituição responsável. Distinguir data do fato e da publicação.
