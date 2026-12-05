@@ -68,3 +68,7 @@ Comparação visual do print quadrado de aproximadamente 709 px: logo ~74 px (10
 
 ## Padrão final aprovado em 05/12/2026
 Prevalece sobre orientações visuais anteriores conflitantes. Referência: última revisão da publicação da formatura em Teresina. Em canvas quadrado de 1536 px: logo original com diâmetro aproximado de 160 px, início do texto x=215 px, fonte regular 56 px, entrelinha 71–72 px, emoji colorido com altura visual alvo de 67 px e pequeno espaço após ele. Nome em negrito proporcional, texto #0F1419, fundo branco, margens e divisor das fotos 15 px, cantos retos, créditos discretos. Preferir Chirp quando disponível legalmente; Inter Regular/Bold é a alternativa aprovada nesta revisão. Montagem programática com fotos originais, sem IA generativa, sem selo artificial. Cabeçalho ajustado ao número de linhas. Medidas são referências aproximadas, não identificação exata da fonte Choquei.
+
+
+## Destaque editorial obrigatório
+Iniciar o texto com emoji colorido contextual, espaço, palavra ou expressão editorial em MAIÚSCULAS e dois-pontos, seguida de espaço e texto natural. Manter mesmo peso regular, tamanho e cor do corpo, sem negrito adicional. Exemplos: 🚨 AGORA: (última hora real), ⚠️ ATENÇÃO: (alerta relevante), 🥹 EMOCIONANTE: (história comovente), 💛 ESPECIAL: (história inspiradora), 📢 INFORMAÇÃO: (comunicado), 👀 CURIOSIDADE: (fato curioso), 😂 VIRAL: (humor viral). Escolher conforme o fato, sem sensacionalismo ou falsa urgência. Recalcular quebra de linhas e altura do cabeçalho incluindo o destaque.
