@@ -26,3 +26,11 @@ Priorizar fatos verificáveis, curiosidades e humor local; evitar política, rel
 ## Revisão tipográfica prioritária — 05/12/2026
 
 Por autorização do responsável, substituir Arial como fonte principal por Twitter Chirp Regular (400) na chamada e Twitter Chirp Bold (700) no nome COELHONETANDO. Cor #0F1419 sobre #FFFFFF. A escolha é uma hipótese visual baseada no print da Choquei, não identificação comprovada. Usar arquivos tipográficos reais obtidos licitamente; se indisponíveis, testar Helvetica Neue e depois Arial, informar a substituição e validar visualmente antes da entrega. Emoji colorido contextual no início da chamada. Preservar logo, template original, dimensões e demais elementos fixos; não alterar variante de luto. Esta revisão prevalece sobre regras tipográficas anteriores. Consultar primeiro identidade-visual/PADRAO_EDITORIAL.md e identidade-visual/TEMPLATE_OFICIAL.png; fallback Google Drive. A renderização ainda precisa ser testada.
+
+## Recuperação binária e execução — 05/12/2026
+
+- Ler este documento pelo conector GitHub antes de cada montagem. Não inserir o Base64 do PNG no contexto da conversa.
+- Se o download binário direto do GitHub falhar, localizar no Google Drive: `COELHONETANDO/01 - Identidade visual/Templates aprovados/TEMPLATE_OFICIAL.png` (https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view). Transferir o arquivo original diretamente ao ambiente de montagem usando a materialização de arquivos, sem copiar Base64 para a conversa. Esse caminho foi testado com sucesso em 05/12/2026.
+- Verificar formato real, dimensões e integridade com Pillow; se necessário, converter para PNG sem redimensionar ou alterar pixels. A cópia do Drive ainda precisa ser comparada à versão atual do GitHub; não presumir equivalência. Se houver divergência ou não for possível confirmar a versão, identificar a saída como teste, não como arte final aprovada.
+- Manter a revisão tipográfica prioritária acima. Se Chirp, Helvetica Neue e Arial não estiverem disponíveis, Arimo Regular/Bold pode ser usada exclusivamente como alternativa de teste, com substituição declarada; aprovação visual necessária antes de torná-la padrão.
+- Validar logo, texto, emoji, margens, entrelinhas, créditos, dimensões e imagens antes da entrega. Se a recuperação ou validação falhar, informar o impedimento, sem recriar o template.
