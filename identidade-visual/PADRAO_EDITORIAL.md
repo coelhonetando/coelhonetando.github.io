@@ -22,3 +22,7 @@
 
 ## Conteúdo
 Priorizar fatos verificáveis, curiosidades e humor local; evitar política, religião, sensacionalismo e temas polêmicos. Linguagem natural e humana.
+
+## Revisão tipográfica prioritária — 05/12/2026
+
+Por autorização do responsável, substituir Arial como fonte principal por Twitter Chirp Regular (400) na chamada e Twitter Chirp Bold (700) no nome COELHONETANDO. Cor #0F1419 sobre #FFFFFF. A escolha é uma hipótese visual baseada no print da Choquei, não identificação comprovada. Usar arquivos tipográficos reais obtidos licitamente; se indisponíveis, testar Helvetica Neue e depois Arial, informar a substituição e validar visualmente antes da entrega. Emoji colorido contextual no início da chamada. Preservar logo, template original, dimensões e demais elementos fixos; não alterar variante de luto. Esta revisão prevalece sobre regras tipográficas anteriores. Consultar primeiro identidade-visual/PADRAO_EDITORIAL.md e identidade-visual/TEMPLATE_OFICIAL.png; fallback Google Drive. A renderização ainda precisa ser testada.
