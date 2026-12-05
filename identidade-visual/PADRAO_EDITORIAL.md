@@ -76,3 +76,7 @@ Iniciar o texto com emoji colorido contextual, espaço, palavra ou expressão ed
 
 ## Checklist permanente de execução — teste de 05/12/2026
 Consultar este arquivo uma única vez por publicação; GitHub é fonte normativa única. Recuperar template em binário ou materializar cópia da Biblioteca com hash validado, sem Base64 no contexto. Aplicar padrão final e destaque editorial obrigatório acima, com Inter quando Chirp indisponível. Preservar fotos reais, logo, fundo branco, cantos retos e margens estreitas; ajustar cabeçalho dinamicamente. Entregar PNG de alta qualidade, legenda, hashtags, fonte original, créditos, perfis públicos apropriados e verificáveis, música e horário. Validar visualmente antes de entregar. O teste de formatura com destaque EMOCIONANTE foi concluído sem estouro de contexto; equivalência da cópia com o PNG atual do GitHub ainda não confirmada. Não substituir template físico sem validação.
+
+
+## Recuperação confirmada novamente — 05/12/2026
+Localizar TEMPLATE_OFICIAL_DRIVE.png na Biblioteca, obter seu identificador atual e materializar como raw_file. Localizar não basta: executar a transferência e verificar o caminho retornado com Pillow e SHA256. Teste confirmado: PNG 1536×1536, 2205196 bytes, SHA256 79edc29979683bf03e8e13bf18c95ca1fe9deafc6d81551f6faae11bd90f4434. Após validação, prosseguir com montagem e inspeção visual, sem encerrar apenas com a localização do arquivo. Para carrossel, produzir arquivos individuais uniformes. Equivalência com a versão atual do GitHub ainda não confirmada; identificar como teste se não confirmada.
