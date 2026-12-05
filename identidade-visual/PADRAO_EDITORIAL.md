@@ -48,3 +48,7 @@ Por autorização do responsável, substituir Arial como fonte principal por Twi
 
 ## Fonte única e execução binária
 O GitHub é a única fonte normativa; instruções antigas no Drive não se aplicam. Drive serve apenas para ativos. Execute `python identidade-visual/baixar_template.py` (requer Pillow) antes da montagem. Use o caminho retornado, sem buscar PNG pelo conector GitHub. Se falhar, interrompa; nunca converta para Base64 no contexto. O script valida PNG, limita tamanho e tenta cada origem uma vez. O hash informado é diagnóstico, não prova de equivalência entre origens.
+
+
+## Referência visual prioritária — Choquei / Twitter (X)
+Reproduzir a linguagem editorial compacta da referência aprovada, preservando a marca Coelhonetando. Preferir Twitter Chirp Regular 400 no texto e Chirp Bold 700 no nome, quando disponíveis legalmente; alternativas Helvetica Neue e Arial, nessa ordem. Não afirmar que a fonte da Choquei foi identificada com certeza. Texto #0F1419 sobre branco #FFFFFF, emoji contextual colorido no início, alinhamento à esquerda, entrelinhas compactas, cabeçalho discreto, fotos predominantes e separação branca fina. Preservar logo, margens e proporções do TEMPLATE_OFICIAL.png; não recriar. Conferir visualmente contra a referência antes de entregar; não inventar medidas ainda não aferidas.
