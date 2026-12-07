@@ -100,3 +100,7 @@ Manter integralmente a identidade do template oficial, a tipografia aprovada (Ch
 
 ## Preferência por duas fotografias e chamadas atrativas — 07/12/2026
 Priorizar duas fotografias reais distintas lado a lado, com mesma altura, larguras equilibradas, margens externas alinhadas e divisor branco fino uniforme. Quando houver apenas uma fotografia, buscar outra de fonte verificável ou solicitar ao responsável; não apresentar duplicação como registro distinto. Redigir chamadas curtas, chamativas e naturais, destacando o fato mais relevante logo no início, com emoji contextual e expressão editorial em maiúsculas, sem sensacionalismo, exageros ou alterações de fonte, peso, tamanho e identidade visual. Confirmar fatos e créditos antes da entrega.
+
+
+## Crédito visual quando a autoria não estiver identificada — 07/12/2026
+Quando a autoria de uma fotografia ou vídeo não puder ser confirmada e o material tiver origem na internet, usar exclusivamente o crédito discreto “Reprodução/Internet” na arte, sem escrever “autoria não confirmada” ou inventar nomes. Quando houver autoria verificável, preservar o crédito correto. Esta convenção não substitui a verificação de procedência, contexto e autorização de uso quando necessária, nem comprova direitos de reprodução.
