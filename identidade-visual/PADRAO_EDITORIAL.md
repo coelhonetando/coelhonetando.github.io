@@ -112,3 +112,8 @@ Criar memes de identificação cotidiana inspirados na linguagem espontânea das
 
 ## Animação obrigatória nos memes de figurinha
 Usar obrigatoriamente figurinha animada real (GIF, WebP animado ou clipe curto de reação), com movimento perceptível do personagem, como nas figurinhas de WhatsApp. Não substituir por fotografia estática, zoom ou movimento artificial de uma foto. Sugerir o GIF específico e sua origem, verificar a animação e preservar seus quadros na exportação MP4 em loop para Instagram. Quando não houver arquivo animado disponível, solicitar o GIF ou vídeo ao responsável, sem apresentar imagem estática como entrega final.
+
+
+## Recuperação prioritária do template — 07/12/2026
+
+Consultar as instruções textuais do GitHub uma vez por publicação. Baixar o PNG original diretamente para arquivo local, prioritariamente via https://coelhonetando.github.io/identidade-visual/TEMPLATE_OFICIAL.png, usando `identidade-visual/baixar_template.py`. Página auxiliar não listada: https://coelhonetando.github.io/editorial-cn-7f29c4/. Se Pages falhar, tentar RAW do GitHub e Drive; se HTTP estiver indisponível, materializar a cópia da Biblioteca conforme protocolo de hash existente. Nunca usar fetch de PNG em Base64, imprimir bytes ou inserir conteúdo binário no contexto. Validar PNG, dimensões, tamanho e hash localmente; retornar somente metadados e caminho. Não presumir equivalência de cópias divergentes. Não alterar permissões nem publicar links internos no menu ou sitemap. A URL é pública, não um controle de acesso. A disponibilidade do Pages ainda precisa ser testada. Esta regra prevalece sobre a ordem anterior de recuperação, sem alterar o padrão visual.
