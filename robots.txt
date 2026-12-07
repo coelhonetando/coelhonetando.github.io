@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /identidade-visual/
+Disallow: /_editorial-cn-7f29c4/
