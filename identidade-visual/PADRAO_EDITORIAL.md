@@ -84,3 +84,11 @@ Localizar TEMPLATE_OFICIAL_DRIVE.png na Biblioteca, obter seu identificador atua
 
 ## Legenda detalhada e verificação factual obrigatórias
 Toda publicação deve acompanhar legenda pronta para Instagram, com contexto adicional à chamada da arte: explicar o que aconteceu, onde, quando, quem ou qual instituição está envolvida e desdobramentos, somente quando sustentados por fontes verificáveis. Não repetir apenas a chamada nem preencher lacunas com suposições. Consultar a fonte original, preferencialmente oficial, e incluir link direto e créditos verificáveis na entrega. Distinguir fatos confirmados, alegações, suspeitas e investigações; atribuir informações à fonte e preservar a presunção de inocência. Não apresentar suspeita como culpa comprovada. Não inventar idade, datas, números, nomes, declarações ou circunstâncias; omitir dados não confirmados ou explicitar a limitação. Aplicar a mesma verificação ao texto da arte. Manter linguagem natural, informativa, sem sensacionalismo, mencionar @coelhonetando e finalizar com exatamente cinco hashtags pertinentes. A entrega sem legenda é incompleta.
+
+
+## Alinhamento obrigatório de cabeçalho e mosaico — 07/12/2026
+- A borda esquerda visível da logo CN, das fotografias e dos créditos deve compartilhar exatamente a mesma coordenada horizontal. Margens externas das fotos simétricas, conforme template aprovado.
+- O início do nome COELHONETANDO e a borda esquerda visível do emoji inicial da chamada devem compartilhar a mesma coordenada horizontal; todas as linhas seguintes da chamada devem começar nessa mesma coluna. Considerar limites visíveis dos glifos, não apenas caixas de texto.
+- Manter cabeçalho compacto, sem alterar fonte, logo, proporções ou elementos fixos do template.
+- Para três fotos, preferir uma imagem principal em toda a largura acima e duas imagens lado a lado abaixo, com bordas externas coincidentes, mesma altura na linha inferior e divisor branco fino uniforme, igual ao espaço entre as linhas. Preservar proporções e assuntos principais, sem distorção.
+- Validar programaticamente as coordenadas e inspecionar visualmente o PNG antes da entrega. Corrigir qualquer desalinhamento visível; não declarar a arte validada enquanto houver divergências. Esta revisão prevalece sobre instruções conflitantes de alinhamento, sem autorizar recriação do template.
