@@ -8,6 +8,7 @@ import urllib.request
 from PIL import Image
 
 URLS = (
+    "https://coelhonetando.github.io/identidade-visual/TEMPLATE_OFICIAL.png",
     "https://raw.githubusercontent.com/coelhonetando/coelhonetando.github.io/main/identidade-visual/TEMPLATE_OFICIAL.png",
     "https://drive.google.com/uc?export=download&id=16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN",
 )
