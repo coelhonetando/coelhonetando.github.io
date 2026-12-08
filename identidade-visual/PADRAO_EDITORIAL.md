@@ -133,3 +133,7 @@ GitHub é a única origem autorizada do PNG. Consultar os metadados de `identida
 
 ## Respiro vertical — revisão de 08/12/2026
 Conforme referência de contagem regressiva enviada pelo responsável, manter 36 px livres entre a borda inferior visível do nome COELHONETANDO e a borda superior visível da chamada (incluindo emoji), e 36 px livres entre o último pixel visível da chamada ou logo e o início das imagens, em canvas 1080 × 1080. Escalar proporcionalmente em outras resoluções. Preservar fonte, emoji, logo, margens laterais e demais regras vigentes. Medir pelos limites visíveis, não pela linha de base. Esta revisão substitui os valores verticais anteriores; validar visualmente antes da entrega. Medidas aproximadas da referência, sujeitas à aprovação visual.
+
+
+## Aprovação visual do responsável — 08/12/2026
+O responsável aprovou expressamente a arte de teste da contagem regressiva de 24 dias com os dois espaçamentos verticais de 36 px em 1080 × 1080. Adotar essa configuração nas próximas publicações jornalísticas, inclusive em novas conversas, preservando os demais parâmetros vigentes. Consultar este documento e config.json antes de cada montagem, recuperar o PNG original do GitHub com hash verificado e executar montagem programática. Não improvisar se a recuperação falhar. A aprovação refere-se ao padrão visual, não dispensa validação de cada nova arte.
