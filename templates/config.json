@@ -9,8 +9,8 @@
     "body": "aligned_with_profile_name",
     "image": "near_full_width_below_text",
     "credit": "aligned_with_image_left",
-    "font": "Arial Regular",
-    "authorized_fallback": "Arimo Regular",
+    "font": "Chirp Regular",
+    "authorized_fallback": "Inter Regular",
     "prefixes": [
       "🚨 ATENÇÃO:",
       "👀 CURIOSIDADE:",
@@ -19,7 +19,14 @@
       "📰 NOTÍCIA:",
       "🎬 ENTRETENIMENTO:",
       "☀️ BOM DIA:",
-      "🚜 ATENÇÃO:"
+      "🚜 ATENÇÃO:",
+      "⏳ CONTAGEM REGRESSIVA:",
+      "💛 ESPECIAL:",
+      "📢 INFORMAÇÃO:",
+      "🚨 AGORA:",
+      "⚠️ ATENÇÃO:",
+      "🥹 EMOCIONANTE:",
+      "😂 VIRAL:"
     ],
     "reference_preview": {
       "width": 360,
@@ -35,15 +42,19 @@
       "image_radius": 0,
       "credit_x": 5
     },
-    "outer_margin_px": 10,
+    "outer_margin_px": 11,
     "name_title_gap_px": 10,
     "dynamic_header": true,
-    "body_font_px": 42,
+    "body_font_px": 39,
     "credit_font_px": 22,
     "title_image_gap_px": 10,
-    "name_font_px": 44,
-    "line_height_px": 56,
-    "panel_gap_px": 10
+    "name_font_px": 40,
+    "line_height_px": 50,
+    "panel_gap_px": 11,
+    "logo_size_px": 113,
+    "text_x_px": 151,
+    "emoji_size_px": 47,
+    "text_color": "#0F1419"
   },
   "hashtag_count": 5
 }
