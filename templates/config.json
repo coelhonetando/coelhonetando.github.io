@@ -43,11 +43,11 @@
       "credit_x": 5
     },
     "outer_margin_px": 11,
-    "name_title_gap_px": 10,
+    "name_title_gap_px": 36,
     "dynamic_header": true,
     "body_font_px": 39,
     "credit_font_px": 22,
-    "title_image_gap_px": 10,
+    "title_image_gap_px": 36,
     "name_font_px": 40,
     "line_height_px": 50,
     "panel_gap_px": 11,
