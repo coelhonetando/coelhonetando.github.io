@@ -137,3 +137,7 @@ Conforme referência de contagem regressiva enviada pelo responsável, manter 36
 
 ## Aprovação visual do responsável — 08/12/2026
 O responsável aprovou expressamente a arte de teste da contagem regressiva de 24 dias com os dois espaçamentos verticais de 36 px em 1080 × 1080. Adotar essa configuração nas próximas publicações jornalísticas, inclusive em novas conversas, preservando os demais parâmetros vigentes. Consultar este documento e config.json antes de cada montagem, recuperar o PNG original do GitHub com hash verificado e executar montagem programática. Não improvisar se a recuperação falhar. A aprovação refere-se ao padrão visual, não dispensa validação de cada nova arte.
+
+
+## Contagem regressiva aprovada — 08/12/2026
+Usar ⏳ seguido diretamente de “Faltam X dias para 2027!” (atualizar número e ano conforme a data), em negrito e na mesma linha. Omitir CONTAGEM REGRESSIVA:. Texto complementar regular. Preservar logo, fontes, margens e espaçamentos de 36 px aprovados. Validar visualmente a quebra de linha. Exceção específica da série de contagem regressiva, sem alterar a regra geral de negrito dos demais posts. Arte final de 24 dias aprovada.
