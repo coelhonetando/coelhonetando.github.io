@@ -214,3 +214,10 @@ Conforme print Choquei fornecido pelo responsável, calibrar no quadrado 1080 px
 
 ## Ajuste final de respiro aprovado — 09/12/2026
 Manter fonte regular 40 px, nome bold 40 px e entrelinha 52 px. Acrescentar 8 px aos dois respiros da referência compacta anterior: entre nome COELHONETANDO e chamada, e entre chamada e fotografia. Adotar aproximadamente 18–23 px livres em ambos, medidos entre limites visíveis, sem alterar entrelinha, margens laterais ou intervalo entre fotos de 10 px. Referência aprovada pelo responsável: coelhonetando_alerta_calor_final.png. Esta regra prevalece sobre os respiros anteriores de 10–15 px e 36 px. Aplicar às próximas artes e validar visualmente.
+
+
+## Recuperação resiliente do template — 09/12/2026
+
+Arquivo canônico: `identidade-visual/TEMPLATE_OFICIAL.png` neste repositório. Método principal: GitHub `fetch_file` com `repository_full_name=coelhonetando/coelhonetando.github.io`, `path=identidade-visual/TEMPLATE_OFICIAL.png`, `encoding=base64`. **Teste bem-sucedido em 09/12/2026**, SHA `7e811f660b4ee2b18201607c12353c21d30bf651` (SHA pode mudar). Nunca interpretar uma falha em outro arquivo como indisponibilidade do template.
+
+Se falhar, tentar em sequência: URL raw `https://raw.githubusercontent.com/coelhonetando/coelhonetando.github.io/main/identidade-visual/TEMPLATE_OFICIAL.png`; GitHub Contents API; cópia do Drive `https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view`. Validar assinatura PNG, dimensões e abertura antes da montagem. Manter cache local temporário durante a execução e reutilizar `scripts/gerar_post.py`, sem redesenhar. Registrar falhas reais com método e erro, sem pedir novo envio ao responsável antes de testar as alternativas. **Não afirmar que o template é inacessível sem tentar esse fluxo.**
