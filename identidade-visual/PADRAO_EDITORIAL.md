@@ -141,3 +141,7 @@ O responsável aprovou expressamente a arte de teste da contagem regressiva de 2
 
 ## Contagem regressiva aprovada — 08/12/2026
 Usar ⏳ seguido diretamente de “Faltam X dias para 2027!” (atualizar número e ano conforme a data), em negrito e na mesma linha. Omitir CONTAGEM REGRESSIVA:. Texto complementar regular. Preservar logo, fontes, margens e espaçamentos de 36 px aprovados. Validar visualmente a quebra de linha. Exceção específica da série de contagem regressiva, sem alterar a regra geral de negrito dos demais posts. Arte final de 24 dias aprovada.
+
+
+## Chamadas envolventes e aproveitamento visual — 08/12/2026
+Em todas as publicações, especialmente educativas, escrever chamadas naturais, específicas e chamativas, sem sensacionalismo ou promessas falsas. Emoji e prefixo (ex.: 🧠 VOCÊ SABIA?) devem continuar na mesma linha do texto, sem quebra manual após o prefixo. Usar quebra automática por largura, evitando linhas isoladas, grandes vazios e espaços em branco desnecessários. Preservar os dois respiros aprovados de 36 px, alinhamento, fonte e logo. Em mosaicos, priorizar recortes que evidenciem o fenômeno ou assunto, evitando excesso de céu ou áreas sem informação; preservar fotografias reais sem deformação. Revisar visualmente a arte final antes de entregar. Para conteúdo educativo, preferir perguntas concretas que despertem curiosidade, com resposta na legenda ou na arte, sem exagero.
