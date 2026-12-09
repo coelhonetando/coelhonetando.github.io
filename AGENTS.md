@@ -145,3 +145,8 @@ A música deve combinar com o fato central e o tom editorial, não apenas com o 
 
 ## Arquivo público de notícias e fontes — 07/12/2026
 Ao preparar uma publicação solicitada pelo responsável, registrar as referências específicas verificadas e, assim que confirmada a publicação no Instagram, atualizar noticias/posts.json com data YYYYMMDD, legenda pública, permalink original e sources [{title,url}]. Não inventar links nem declarar rascunhos publicados; se faltar permalink ou fonte, indicar pendência. Consultar Metricool para recuperar posts e reels e evitar duplicatas por permalink. Usar incorporação oficial do Instagram, não URLs temporárias de CDN; manter link original como alternativa. Preservar enquetes e navegação. A autorização de manutenção do arquivo público não autoriza publicar no Instagram nem expor arquivos privados.
+
+
+## Recuperação binária sem consumo de contexto — 08/12/2026
+
+Antes de produzir, consultar o SHA Git atual de identidade-visual/TEMPLATE_OFICIAL.png. Executar identidade-visual/baixar_template.py com --expected-sha e cache local. O script tenta GitHub Raw e GitHub Pages com até três rodadas. Se falhar, recuperar a cópia do Drive https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view pelo conector de arquivos, materializando os bytes localmente, e executar novamente com --fallback-file. Aceitar somente PNG íntegro com SHA Git idêntico ao original; registrar SHA-256. Não inserir Base64 no contexto, não usar fetch textual de blobs binários, não alterar permissões e não recriar template. Se a cópia Drive divergir, rejeitar. Só declarar recuperação concluída após validação real e montagem de teste. Esta regra substitui instruções anteriores que proibiam contingência pelo Drive.
