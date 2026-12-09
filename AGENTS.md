@@ -210,3 +210,7 @@ Antes de responder que o template está indisponível, executar de fato a contin
 
 ## Referência compacta de 09/12/2026
 Conforme print Choquei fornecido pelo responsável, calibrar no quadrado 1080 px: chamada regular 40 px, entrelinha 52 px (distância entre linhas de base), nome bold 40 px, margem fotográfica 10 px, intervalo entre fotos 10 px, cabeçalho compacto com nome e chamada alinhados na mesma coluna e aproximadamente 10–15 px livres entre os limites visíveis do nome e da chamada e entre chamada e foto. Medidas estimadas a partir do print, não identificação exata da fonte. Preservar logo original, emoji colorido, fotografias reais e créditos. Esta revisão substitui os respiros de 36 px e medidas tipográficas conflitantes. Validar visualmente cada arte.
+
+
+## Ajuste final de respiro aprovado — 09/12/2026
+Manter fonte regular 40 px, nome bold 40 px e entrelinha 52 px. Acrescentar 8 px aos dois respiros da referência compacta anterior: entre nome COELHONETANDO e chamada, e entre chamada e fotografia. Adotar aproximadamente 18–23 px livres em ambos, medidos entre limites visíveis, sem alterar entrelinha, margens laterais ou intervalo entre fotos de 10 px. Referência aprovada pelo responsável: coelhonetando_alerta_calor_final.png. Esta regra prevalece sobre os respiros anteriores de 10–15 px e 36 px. Aplicar às próximas artes e validar visualmente.
