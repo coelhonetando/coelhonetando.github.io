@@ -1,6 +1,9 @@
 name: Instagram - Consulta somente leitura
 on:
   workflow_dispatch:
+concurrency:
+  group: instagram-consulta
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -11,10 +14,11 @@ jobs:
       - name: Consultar publicações
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_REPORT_KEY: ${{ secrets.INSTAGRAM_REPORT_KEY }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
         run: |
           python - <<'PY'
-          import os, json, urllib.request, urllib.parse, urllib.error
+          import os, json, time, datetime, urllib.request, urllib.parse, urllib.error
           token = os.environ['INSTAGRAM_ACCESS_TOKEN']
           uid = os.environ['INSTAGRAM_USER_ID']
           if not token or not uid.isdigit():
@@ -39,13 +43,47 @@ jobs:
                   break
               seen.add(cursor)
               params['after'] = cursor
+          stopped = not bool(os.environ.get('INSTAGRAM_REPORT_KEY'))
+          for row in rows:
+              if stopped:
+                  row['insights_status'] = 'not_queried'
+                  continue
+              metrics = 'views,reach,saved,shares,total_interactions'
+              if row.get('media_product_type') == 'REELS':
+                  metrics += ',ig_reels_avg_watch_time,ig_reels_video_view_total_time'
+              url = 'https://graph.facebook.com/v27.0/' + row['id'] + '/insights'
+              req = urllib.request.Request(url + '?' + urllib.parse.urlencode({'metric': metrics}), headers={'Authorization': 'Bearer ' + token}, method='GET')
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      payload = json.load(response)
+                  row['insights'] = {m['name']: m.get('values', [{}])[0].get('value') if m.get('values') else m.get('total_value', {}).get('value') for m in payload.get('data', [])}
+                  row['insights_status'] = 'ok'
+              except urllib.error.HTTPError as exc:
+                  err = json.load(exc).get('error', {})
+                  code = err.get('code')
+                  row['insights_status'] = 'unavailable'
+                  row['insights_error_code'] = code
+                  if exc.code in (401, 403, 429) or code in (4, 10, 17, 32, 190, 200, 613, 80000, 80004):
+                      stopped = True
+              except (OSError, ValueError):
+                  row['insights_status'] = 'unavailable'
+                  stopped = True
+              time.sleep(1)
+          print('Publicações com insights:', sum(r.get('insights_status') == 'ok' for r in rows))
+          print('Coleta UTC:', datetime.datetime.now(datetime.timezone.utc).isoformat())
           with open('instagram-publicacoes.json', 'w', encoding='utf-8') as out:
               json.dump(rows, out, ensure_ascii=False, indent=2)
           print('Publicações consultadas:', len(rows))
+          if os.environ.get('INSTAGRAM_REPORT_KEY'):
+              import subprocess
+              subprocess.run(['openssl','enc','-aes-256-cbc','-salt','-pbkdf2','-iter','200000','-in','instagram-publicacoes.json','-out','instagram-publicacoes.json.enc','-pass','env:INSTAGRAM_REPORT_KEY'], check=True)
+              os.remove('instagram-publicacoes.json')
+          else:
+              print('Insights desativados: configure INSTAGRAM_REPORT_KEY para proteger métricas privadas.')
           PY
       - name: Disponibilizar relatório
         uses: actions/upload-artifact@v4
         with:
           name: instagram-publicacoes
-          path: instagram-publicacoes.json
+          path: instagram-publicacoes.json*
           retention-days: 1
