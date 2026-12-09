@@ -149,3 +149,7 @@ Em todas as publicações, especialmente educativas, escrever chamadas naturais,
 
 ## Conteúdo educativo: impacto visual
 Priorizar uma fotografia real impactante em tamanho amplo, ou carrossel de no máximo duas artes para conteúdos educativos: primeira com chamada envolvente e segunda com explicação clara. Evitar mosaicos que reduzam a visibilidade do fenômeno. Manter template oficial em ambas, sem vazios desnecessários, sem recriar fotografias e sem sensacionalismo.
+
+
+## Personalização educativa e equilíbrio tipográfico — 08/12/2026
+Preservar o cabeçalho, logo, alinhamento, fonte e respiros do template oficial aprovado. Na área editorial abaixo da chamada, permitir personalização criativa conforme o assunto: fotografia real ampla, setas, indicações, diagramas, pequenas explicações e detalhes em amarelo da identidade visual. Preferir uma arte única quando suficiente; carrossel educativo de no máximo duas artes quando necessário. Usar peso regular (400) nos novos textos explicativos e legendas internas; reservar negrito para palavras-chave curtas ou títulos pontuais, sem blocos inteiros em negrito. Evitar excesso de elementos, vazios, sensacionalismo e alterações nas fotografias originais. Revisar legibilidade e equilíbrio visual antes da entrega. Esta regra complementa o padrão aprovado, sem alterar o cabeçalho oficial.
