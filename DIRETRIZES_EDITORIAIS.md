@@ -23,3 +23,7 @@ Quando houver dúvida jurídica relevante, histórico de disputa sobre imagem/au
 ## Hashtags obrigatórias — 04/12/2026
 
 Toda legenda de publicação (foto, vídeo, meme ou notícia) deve terminar com exatamente cinco hashtags distintas e pertinentes. Priorizar #Coelhonetando, #CoelhoNeto, #Maranhão e duas específicas da pauta, adaptando as cinco ao contexto quando necessário. Não acrescentar hashtags no corpo, na arte ou em comentários como forma de ultrapassar o limite. Validar a contagem total antes da entrega. Menções @ não contam como hashtags.
+
+
+## Bloqueio editorial obrigatório — menores de 18 anos (09/12/2026)
+Por determinação do responsável, é proibido publicar imagens, vídeos ou áudios que exponham menores de 18 anos, mesmo com autorização, inclusive em notícias, escolas, eventos, memes, fotos antigas, stories, reels, carrosséis e republicações. Não divulgar nomes, perfis ou dados identificadores de menores. Na dúvida sobre a idade, descartar a mídia; preferir locais, objetos ou adultos inequivocamente maiores de idade. Aplicar o filtro antes da seleção de pautas, pesquisa de mídia, montagem e entrega, inclusive em automações. Notícias de interesse público podem ser tratadas sem exposição de menores. Política interna preventiva mais restritiva que a legislação, não uma proibição legal geral. Prevalece sobre orientações conflitantes.
