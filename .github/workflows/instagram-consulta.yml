@@ -1,0 +1,51 @@
+name: Instagram - Consulta somente leitura
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Consultar publicações
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          token = os.environ['INSTAGRAM_ACCESS_TOKEN']
+          uid = os.environ['INSTAGRAM_USER_ID']
+          if not token or not uid.isdigit():
+              raise SystemExit('Secrets ausentes ou ID inválido')
+          base = 'https://graph.facebook.com/v27.0/' + uid + '/media'
+          fields = 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count'
+          params = {'fields': fields, 'limit': 100}
+          rows = []
+          seen = set()
+          while True:
+              req = urllib.request.Request(base + '?' + urllib.parse.urlencode(params), headers={'Authorization': 'Bearer ' + token}, method='GET')
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      data = json.load(response)
+              except urllib.error.HTTPError as exc:
+                  err = json.load(exc).get('error', {})
+                  raise SystemExit('Meta HTTP %s, código %s, subcódigo %s' % (exc.code, err.get('code'), err.get('error_subcode'))) from None
+              rows.extend(data.get('data', []))
+              paging = data.get('paging', {})
+              cursor = paging.get('cursors', {}).get('after')
+              if not paging.get('next') or not cursor or cursor in seen:
+                  break
+              seen.add(cursor)
+              params['after'] = cursor
+          with open('instagram-publicacoes.json', 'w', encoding='utf-8') as out:
+              json.dump(rows, out, ensure_ascii=False, indent=2)
+          print('Publicações consultadas:', len(rows))
+          PY
+      - name: Disponibilizar relatório
+        uses: actions/upload-artifact@v4
+        with:
+          name: instagram-publicacoes
+          path: instagram-publicacoes.json
+          retention-days: 1
