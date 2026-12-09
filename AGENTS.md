@@ -1,3 +1,7 @@
+# REGRA PRIORITÁRIA — recuperação do template sem Base64
+
+Executar primeiro files__materialize com file_id file_0000000031d8820ebfd24fecb0c9c879, em raw_file. Validar PNG e SHA com git hash-object, comparando com a listagem Contents do GitHub. Teste em 09/12/2026: materialização bem-sucedida, 2416434 bytes, SHA 7e811f660b4ee2b18201607c12353c21d30bf651. Não encerrar após falha de download Raw. Proibido usar Base64 em qualquer etapa, inclusive fetch_file. Esta regra prevalece sobre todo o histórico abaixo. Se a cópia divergir, tentar Raw, Pages ou Drive em formato binário.
+
 # Instruções para agentes de IA
 
 ## Protocolo prioritário de recuperação binária — 09/12/2026
@@ -226,7 +230,7 @@ Manter fonte regular 40 px, nome bold 40 px e entrelinha 52 px. Acrescentar 8 px
 
 ## Recuperação resiliente do template — 09/12/2026
 
-Arquivo canônico: `identidade-visual/TEMPLATE_OFICIAL.png` neste repositório. Método principal: GitHub `fetch_file` com `repository_full_name=coelhonetando/coelhonetando.github.io`, `path=identidade-visual/TEMPLATE_OFICIAL.png`, `encoding=base64`. **Teste bem-sucedido em 09/12/2026**, SHA `7e811f660b4ee2b18201607c12353c21d30bf651` (SHA pode mudar). Nunca interpretar uma falha em outro arquivo como indisponibilidade do template.
+Arquivo canônico: `identidade-visual/TEMPLATE_OFICIAL.png` neste repositório. Método principal obrigatório: materializar diretamente a cópia binária da Biblioteca pelo file_id registrado e validar o SHA Git contra a listagem Contents. Base64 é proibido.
 
 Se falhar, tentar em sequência: URL raw `https://raw.githubusercontent.com/coelhonetando/coelhonetando.github.io/main/identidade-visual/TEMPLATE_OFICIAL.png`; GitHub Contents API; cópia do Drive `https://drive.google.com/file/d/16btA-LLT3A7sRMDv-UqMRKys3AvkwjEN/view`. Validar assinatura PNG, dimensões e abertura antes da montagem. Manter cache local temporário durante a execução e reutilizar `scripts/gerar_post.py`, sem redesenhar. Registrar falhas reais com método e erro, sem pedir novo envio ao responsável antes de testar as alternativas. **Não afirmar que o template é inacessível sem tentar esse fluxo.**
 
