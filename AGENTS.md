@@ -1,5 +1,9 @@
 # Instruções para agentes de IA
 
+## Protocolo prioritário de recuperação econômica — 09/12/2026
+
+Antes de qualquer arte, consultar PADRAO_EDITORIAL.md e o template canônico identidade-visual/TEMPLATE_OFICIAL.png. Nunca imprimir ou encaminhar Base64 do PNG ao contexto do modelo: o blob tem cerca de 3,27 milhões de caracteres codificados. Se usar fetch_file com encoding=base64, filtrar a resposta na própria execução e retornar somente SHA, tamanho e estado; isso não equivale a materializar o PNG. Para montagem, usar baixar_template.py, download binário Raw/Pages ou materializar a cópia da Biblioteca file_0000000031d8820ebfd24fecb0c9c879 e validar SHA Git blob contra o atual. Usar Drive como contingência. Reutilizar cache validado durante a execução. Ler apenas regras pertinentes e vigentes, sem reproduzir todo este histórico no contexto; em conflito, prevalece a revisão específica mais recente. Não repetir chamadas bem-sucedidas nem fazer tentativas ilimitadas. Validar PNG local e arte final antes de declarar sucesso. Esta regra prevalece sobre instruções conflitantes de recuperação.
+
 Antes de produzir conteúdo, leia DIRETRIZES_EDITORIAIS.md, IDENTIDADE_VISUAL.md, FLUXO_EDITORIAL.md e GOOGLE_DRIVE.md. Siga o padrão aprovado sem alterações não autorizadas. Pesquise fontes reais, verifique fatos e datas, preserve fotografias originais e créditos. Não invente notícias, imagens documentais, fontes ou aprovações. Entregue arte final PNG 1080×1080, legenda e referências. Se faltar logotipo original, template aprovado ou fonte verificável, sinalize o bloqueio. Não publique nem altere permissões sem autorização. Nunca exponha credenciais no repositório público.
 
 ## Protocolo obrigatório de produção visual
