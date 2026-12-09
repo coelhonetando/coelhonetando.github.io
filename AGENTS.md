@@ -1,5 +1,9 @@
 # Instruções para agentes de IA
 
+## Protocolo prioritário de recuperação binária — 09/12/2026
+
+É proibido usar Base64 para recuperar ou transferir o template. Consultar a listagem GitHub Contents do diretório identidade-visual para obter apenas SHA e tamanho do TEMPLATE_OFICIAL.png. Materializar diretamente a cópia binária da Biblioteca file_0000000031d8820ebfd24fecb0c9c879 (raw_file), validar com git hash-object e verificar abertura PNG. Este método foi testado com sucesso: SHA 7e811f660b4ee2b18201607c12353c21d30bf651, 2416434 bytes, 1254×1254. Se SHA divergir, usar download binário Raw/Pages, Drive ou artefato ZIP de GitHub Actions; nunca usar cópia divergente. Não depender de DNS do Python quando a materialização funcionar. Esta regra prevalece sobre todas as instruções anteriores de recuperação, inclusive qualquer menção a Base64. Não declarar montagem concluída sem validar a arte final.
+
 ## Protocolo prioritário de recuperação econômica — 09/12/2026
 
 Antes de qualquer arte, consultar PADRAO_EDITORIAL.md e o template canônico identidade-visual/TEMPLATE_OFICIAL.png. Nunca imprimir ou encaminhar Base64 do PNG ao contexto do modelo: o blob tem cerca de 3,27 milhões de caracteres codificados. Se usar fetch_file com encoding=base64, filtrar a resposta na própria execução e retornar somente SHA, tamanho e estado; isso não equivale a materializar o PNG. Para montagem, usar baixar_template.py, download binário Raw/Pages ou materializar a cópia da Biblioteca file_0000000031d8820ebfd24fecb0c9c879 e validar SHA Git blob contra o atual. Usar Drive como contingência. Reutilizar cache validado durante a execução. Ler apenas regras pertinentes e vigentes, sem reproduzir todo este histórico no contexto; em conflito, prevalece a revisão específica mais recente. Não repetir chamadas bem-sucedidas nem fazer tentativas ilimitadas. Validar PNG local e arte final antes de declarar sucesso. Esta regra prevalece sobre instruções conflitantes de recuperação.
