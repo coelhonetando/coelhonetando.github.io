@@ -194,3 +194,7 @@ Utilizar exclusivamente a API oficial da Meta, com permissões mínimas de leitu
 
 ## Migração da integração Instagram — regra vigente
 O workflow oficial agora reside em coelhonetando/coelhonetando-integracao, repositório destinado a acesso privado. Usar exclusivamente esse repositório para consultas, runs e artefatos; não executar o workflow antigo público. Configurar INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_USER_ID e INSTAGRAM_REPORT_KEY nas secrets do novo repositório. Relatórios com insights são criptografados; nunca solicitar a chave em conversa. A leitura automatizada dos relatórios criptografados ainda depende de configuração segura adicional. Validar a visibilidade privada e a primeira execução antes de considerar a migração concluída.
+
+
+## Registro obrigatório de fontes antes da entrega
+Registrar as fontes e créditos de cada arte preparada, inclusive nostalgia e humor, em `noticias/fontes-pendentes.md` enquanto não houver permalink confirmado. Após confirmação da publicação no Instagram, transferir os créditos e referências para `noticias/posts.json`, regenerar as páginas do arquivo público e verificar a implantação. Não inventar URLs, datas de publicação ou autorizações de reprodução. Não publicar rascunhos como notícias já publicadas.
