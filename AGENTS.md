@@ -158,3 +158,7 @@ Se o download binário do GitHub falhar, materializar diretamente a cópia da Bi
 
 ## Chamadas envolventes e aproveitamento visual — 08/12/2026
 Em todas as publicações, especialmente educativas, escrever chamadas naturais, específicas e chamativas, sem sensacionalismo ou promessas falsas. Emoji e prefixo (ex.: 🧠 VOCÊ SABIA?) devem continuar na mesma linha do texto, sem quebra manual após o prefixo. Usar quebra automática por largura, evitando linhas isoladas, grandes vazios e espaços em branco desnecessários. Preservar os dois respiros aprovados de 36 px, alinhamento, fonte e logo. Em mosaicos, priorizar recortes que evidenciem o fenômeno ou assunto, evitando excesso de céu ou áreas sem informação; preservar fotografias reais sem deformação. Revisar visualmente a arte final antes de entregar. Para conteúdo educativo, preferir perguntas concretas que despertem curiosidade, com resposta na legenda ou na arte, sem exagero.
+
+
+## Conteúdo educativo: impacto visual
+Priorizar uma fotografia real impactante em tamanho amplo, ou carrossel de no máximo duas artes para conteúdos educativos: primeira com chamada envolvente e segunda com explicação clara. Evitar mosaicos que reduzam a visibilidade do fenômeno. Manter template oficial em ambas, sem vazios desnecessários, sem recriar fotografias e sem sensacionalismo.
