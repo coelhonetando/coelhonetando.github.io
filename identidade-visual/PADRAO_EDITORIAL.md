@@ -173,3 +173,7 @@ Quando a chamada for curta e houver espaço editorial amplo, utilizar obrigatori
 
 ## Ajuste final de respiro aprovado — 09/12/2026
 Manter fonte regular 40 px, nome bold 40 px e entrelinha 52 px. Acrescentar 8 px aos dois respiros da referência compacta anterior: entre nome COELHONETANDO e chamada, e entre chamada e fotografia. Adotar aproximadamente 18–23 px livres em ambos, medidos entre limites visíveis, sem alterar entrelinha, margens laterais ou intervalo entre fotos de 10 px. Referência aprovada pelo responsável: coelhonetando_alerta_calor_final.png. Esta regra prevalece sobre os respiros anteriores de 10–15 px e 36 px. Aplicar às próximas artes e validar visualmente.
+
+
+## Bloqueio editorial obrigatório — menores de 18 anos (09/12/2026)
+Por determinação do responsável, é proibido publicar imagens, vídeos ou áudios que exponham menores de 18 anos, mesmo com autorização, inclusive em notícias, escolas, eventos, memes, fotos antigas, stories, reels, carrosséis e republicações. Não divulgar nomes, perfis ou dados identificadores de menores. Na dúvida sobre a idade, descartar a mídia; preferir locais, objetos ou adultos inequivocamente maiores de idade. Aplicar o filtro antes da seleção de pautas, pesquisa de mídia, montagem e entrega, inclusive em automações. Notícias de interesse público podem ser tratadas sem exposição de menores. Política interna preventiva mais restritiva que a legislação, não uma proibição legal geral. Prevalece sobre orientações conflitantes.
