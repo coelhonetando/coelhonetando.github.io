@@ -9,8 +9,8 @@
     "body": "aligned_with_profile_name",
     "image": "near_full_width_below_text",
     "credit": "aligned_with_image_left",
-    "font": "Arial Regular",
-    "authorized_fallback": "Arimo Regular",
+    "font": "Chirp Regular",
+    "authorized_fallback": "Inter Regular",
     "prefixes": [
       "🚨 ATENÇÃO:",
       "👀 CURIOSIDADE:",
