@@ -252,3 +252,7 @@ Usar Chirp Regular (41 px) na chamada e Chirp Bold (42 px) no nome, com Inter Re
 
 ## Correção tipográfica — 09/12/2026
 Preservar a família original Chirp, com Inter como alternativa autorizada, sem substituir por Arial ou Arimo. Esta regra prevalece sobre todas as orientações tipográficas anteriores. Manter os respiros de 20 e 18 px e demais proporções da última revisão. Confirmar a fonte efetivamente usada pelo gerador e validar visualmente antes de aprovar uma arte; não afirmar que a fonte da Choquei foi identificada com certeza.
+
+
+## Padrão visual definitivo aprovado — teste v3 de 09/12/2026
+O responsável aprovou explicitamente coelhonetando_teste_v3.png. No formato 1080×1080, usar chamada regular 39 px, nome bold 40 px, entrelinha 52 px, espaço livre real de 24 px entre nome e chamada e 22 px entre última linha e fotografia, medidos pelos limites visíveis dos glifos. Inter Regular/Bold foi a fonte efetivamente usada no teste aprovado; preservar essa aparência, mantendo Chirp como família original somente se a equivalência visual for validada. Não usar Arial. Preservar demais proporções, logo e mídia originais, margens e divisão fotográfica de 10 px. Esta revisão prevalece sobre medidas e fontes conflitantes anteriores. Validar a saída do gerador contra a referência aprovada antes de entregar; não substituir o PNG canônico sem autorização.
