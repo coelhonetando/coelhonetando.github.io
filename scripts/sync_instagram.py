@@ -1,4 +1,4 @@
-import os, json, re, html, urllib.request, urllib.parse
+import os, json, re, html, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 root=Path("noticias")
@@ -10,7 +10,24 @@ def get(url, params=None):
     req=urllib.request.Request(url,headers={"Authorization":"Bearer "+token})
     try:
         with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
-    except Exception: raise SystemExit("Instagram API request failed; check token and permissions.") from None
+    except urllib.error.HTTPError as exc:
+        # Log only numeric diagnostic fields, never URLs, headers or response text.
+        try:
+            error = json.loads(exc.read(65536)).get("error", {})
+            if not isinstance(error, dict): error = {}
+        except (ValueError, OSError, AttributeError):
+            error = {}
+        def safe_code(value):
+            return str(value) if type(value) is int else "unknown"
+        raise SystemExit(
+            f"Instagram API HTTP {exc.code}; "
+            f"Meta code={safe_code(error.get('code'))}; "
+            f"subcode={safe_code(error.get('error_subcode'))}"
+        ) from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise SystemExit(f"Instagram API network failure: {type(exc).__name__}") from None
+    except ValueError:
+        raise SystemExit("Instagram API returned invalid JSON") from None
 me=get(base+"me",{"fields":"user_id,username"})
 if me.get("username","").lower()!="coelhonetando": raise SystemExit("Unexpected Instagram account")
 uid=str(me.get("user_id") or me.get("id"))
