@@ -1,0 +1,29 @@
+name: Template oficial binario
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'identidade-visual/TEMPLATE_OFICIAL.png'
+      - '.github/workflows/template-binario.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar template e checksum
+        run: |
+          mkdir -p pacote
+          cp identidade-visual/TEMPLATE_OFICIAL.png pacote/
+          git hash-object identidade-visual/TEMPLATE_OFICIAL.png > pacote/git-blob-sha.txt
+          file pacote/TEMPLATE_OFICIAL.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: template-oficial-binario
+          path: pacote/
+          retention-days: 30
+          if-no-files-found: error
