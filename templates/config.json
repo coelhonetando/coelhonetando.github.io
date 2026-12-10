@@ -9,8 +9,8 @@
     "body": "aligned_with_profile_name",
     "image": "near_full_width_below_text",
     "credit": "aligned_with_image_left",
-    "font": "Chirp Regular",
-    "authorized_fallback": "Inter Regular",
+    "font": "Arial Regular",
+    "authorized_fallback": "Arimo Regular",
     "prefixes": [
       "🚨 ATENÇÃO:",
       "👀 CURIOSIDADE:",
@@ -42,19 +42,19 @@
       "image_radius": 0,
       "credit_x": 5
     },
-    "outer_margin_px": 11,
-    "name_title_gap_px": 36,
+    "outer_margin_px": 10,
+    "name_title_gap_px": 20,
     "dynamic_header": true,
-    "body_font_px": 39,
+    "body_font_px": 41,
     "credit_font_px": 22,
-    "title_image_gap_px": 36,
-    "name_font_px": 40,
-    "line_height_px": 50,
-    "panel_gap_px": 11,
-    "logo_size_px": 113,
-    "text_x_px": 151,
+    "title_image_gap_px": 18,
+    "name_font_px": 42,
+    "line_height_px": 55,
+    "panel_gap_px": 10,
+    "logo_size_px": 120,
+    "text_x_px": 160,
     "emoji_size_px": 47,
-    "text_color": "#0F1419"
+    "text_color": "#000000"
   },
   "hashtag_count": 5
 }
