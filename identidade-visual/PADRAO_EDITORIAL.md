@@ -368,6 +368,10 @@ Uma chamada curta, em linguagem de conversa e de preferência em primeira pessoa
 
 Guardar **só a ideia** (texto curto + reação reconhecível + áudio original), sem salvar neste repositório o vídeo, o print, a transcrição, a frase da referência, o nome da página, arroba, logotipo ou link. Para criar um meme novo, usar uma situação e frase próprias e procurar outra reação reconhecível, preservando o template do Coelhonetando. Não reaproveitar pessoas do exemplo nem expor menores. Se o uso do vídeo ou do som não estiver confirmado, seguir a regra de avaliação privada, sem tratar a peça como liberada para publicação.
 
+### Exemplo anônimo aprovado: pergunta comum, resposta em vídeo
+
+Abrir com uma pergunta que alguém faria de verdade em uma situação reconhecível (por exemplo, uma pergunta de atendimento numa compra), em uma linha. Na linha seguinte, indicar em primeira pessoa quem reage, com um detalhe concreto que sugira a resposta sem entregá-la. A fala ou a expressão do clipe fecha a piada. Preferir duas linhas curtas, conversa natural, sem gíria regional forçada, datas comemorativas encaixadas à força ou explicação da graça. Usar este exemplo só como estrutura: não guardar nem reutilizar a frase, a cena, o áudio ou o nome da página. Em revisões de humor, se o responsável pedir o texto primeiro, mostrar a chamada sozinha e só renderizar depois de aprovada. Preservar o áudio original e deixar a legenda do Instagram em mensagem separada.
+
 ### Dois exemplos anônimos: gesto e anticlímax
 
 - **Gesto que vira a resposta:** uma frase em primeira pessoa dá um motivo específico para o personagem agir. Abaixo, um trecho curto de vídeo de reação mostra uma ação simples e fácil de ler, como alguém indo cobrar uma resposta. Entrar direto na ação e manter a cadência da fala ou do som original, quando fizer parte da graça.
