@@ -296,3 +296,7 @@ Antes de montar, avaliar proporção, resolução, assunto e posição dos eleme
 ## Escuta pública antes de sugerir pautas
 
 Consultar o [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#escuta-pública-para-escolher-pautas--11122026) e usar X/Twitter e outras conversas públicas como sinal de interesse. Começar por Coelho Neto. Se não houver pauta forte, continuar pela região próxima, pelo restante do Maranhão, pelo Brasil e pelo mundo, nessa ordem. Confirmar fatos separadamente e não inventar repercussão. Vale para notícias, vídeos e memes, não só para urgentes.
+
+## Busca e entrega de vídeos curtos
+
+Para toda pauta do Coelhonetando que precisar de vídeo, pesquisar primeiro no YouTube, priorizando Shorts e o canal oficial ou autor original. Conferir se é a cena certa e enviar no chat o link direto do vídeo, separado da legenda, mesmo quando não houver download oficial. Para trechos de vídeos longos, indicar os tempos conferidos. Seguir as regras de autorização do [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#entregar-o-link-do-vídeo-original--11122026).
