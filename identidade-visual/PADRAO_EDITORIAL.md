@@ -378,3 +378,7 @@ Esta orientação define a prioridade na busca de cenas para os próximos memes 
 Começar por uma situação cotidiana reconhecível e explorar um contraste simples: o evento mal começou, mas alguém já entrou no clima como se estivesse no auge. Uma frase curta monta a situação; em seguida, um meme brasileiro que já circula entrega o exagero com o gesto e o som da própria cena. Para este tipo de piada, o som pode ser uma batida, risada ou outro efeito original; não precisa ter diálogo. Entrar direto na ação, cortar a abertura dispensável e preservar o crédito e o enquadramento. Entregar no template oficial, com a legenda em mensagem separada.
 
 Guardar apenas esse mecanismo como referência anônima. Não registrar o vídeo, a frase aprovada, o nome do criador, a página ou o link do exemplo. Nos próximos memes, variar a situação, escrever uma frase nova e buscar outra reação que já tenha graça por si. Preferir cenas brasileiras atuais ou em circulação recente, sem trocar um meme conhecido por um vídeo genérico. A aprovação da ideia não é autorização para republicar o trecho.
+
+### Referência de personagem: Mr. Bean
+
+Mr. Bean é uma referência para quando um gesto reconhecível funcionar como reação a um assunto do momento. Priorizar memes em circulação atual, mesmo quando a cena original for antiga. Registrar somente o nome do personagem e esta orientação, sem copiar frases, imagens, vídeos, marcas, perfis ou montagens dos exemplos.
