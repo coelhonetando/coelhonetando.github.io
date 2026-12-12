@@ -295,4 +295,4 @@ Antes de montar, avaliar proporção, resolução, assunto e posição dos eleme
 
 ## Escuta pública antes de sugerir pautas
 
-Consultar o [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#escuta-pública-para-escolher-pautas--11122026) e usar X/Twitter e outras conversas públicas como sinal de interesse. Coelho Neto primeiro; confirmar fatos separadamente e não inventar repercussão. Vale para notícias, vídeos e memes, não só para urgentes.
+Consultar o [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#escuta-pública-para-escolher-pautas--11122026) e usar X/Twitter e outras conversas públicas como sinal de interesse. Começar por Coelho Neto. Se não houver pauta forte, continuar pela região próxima, pelo restante do Maranhão, pelo Brasil e pelo mundo, nessa ordem. Confirmar fatos separadamente e não inventar repercussão. Vale para notícias, vídeos e memes, não só para urgentes.
