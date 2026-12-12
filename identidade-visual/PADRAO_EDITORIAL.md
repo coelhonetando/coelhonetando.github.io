@@ -247,3 +247,7 @@ Em toda arte editorial de notícia, alerta, informação ou curiosidade, a chama
 ## Quadros explicativos só quando ajudam
 
 O quadro extra abaixo das fotos não faz parte do layout obrigatório. Use-o somente quando a pauta precisar comparar faixas, datas, etapas, valores, lotes ou condições que o leitor possa confundir sem a explicação. A Tarifa Hora Certa é um exemplo: três datas e três faixas de consumo justificam o quadro. Em pautas simples, deixe só a chamada e a mídia; não repita no quadro o que a chamada já explica nem acrescente um bloco apenas para preencher a arte. Mesmo quando o quadro for necessário, preserve a hierarquia visual do template e a leitura no celular.
+
+## Detalhes visuais do Brasil e da região
+
+Em pautas brasileiras, priorizar registros nítidos, licenciados e compatíveis com o cotidiano daqui, sobretudo quando a imagem mostra objetos usados pelo público. Conferir modelos de aparelhos (por exemplo, lâmpada doméstica e relógio de luz), tomadas e plugues, unidades, moeda, placas, textos e sinalização visíveis. Se a pauta for local, confirmar também cidade, época e características do lugar. Não usar detalhes estrangeiros que contradigam a matéria, nem apresentar um registro de outro local como se fosse daqui. Na falta de foto local adequada, usar imagem neutra que corresponda ao contexto e identificá-la como ilustrativa, sem inventar origem, selo, marca ou detalhe. Conferir no arquivo final, não apenas na miniatura da busca.
