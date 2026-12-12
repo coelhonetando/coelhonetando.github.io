@@ -267,3 +267,9 @@ Para o formato de meme comparativo aprovado como referência, usar uma chamada c
 ## Aviso privado de risco de poucas visualizações
 
 Ao sugerir ou entregar um post, use os sinais recentes disponíveis para avaliar o risco de desempenho fraco. Compare publicações do próprio @coelhonetando com tema, formato e tempo de publicação semelhantes, priorizando visualizações reais; veja também se houve interesse recente pelo assunto no X, Instagram ou em outras fontes públicas. Se houver sinais concretos de pouco alcance, avise o responsável no chat privado antes de postar e diga em uma frase qual evidência pesou e o que poderia melhorar. Se faltarem dados comparáveis, informe que o potencial ainda não dá para estimar, sem confundir falta de dados com baixo desempenho. O aviso é privado: nunca entra na arte, na legenda nem vira categoria editorial. Não invente métricas, não prometa viralização e não confunda um personagem conhecido com tração atual da pauta.
+
+## Revisão de linguagem e imagem em memes
+
+Escreva como alguém realmente falaria numa conversa em Coelho Neto: frase curta, clara e de leitura imediata. O jeito nordestino pode aparecer naturalmente na situação e no ritmo da fala, mas nunca por obrigação. Não force gírias, grafia caricata, calendário de festas ou referência regional só para parecer local. Se a graça depender de explicar o termo, simplifique. Em dois quadros, deixe a expressão ou a imagem completar a piada; não explique a virada na legenda.
+
+Antes de entregar, amplie e confira visualmente todos os quadros e cortes, inclusive detalhes do fundo e anatomia exposta em imagens de animais ou geradas. Se algo não for adequado à publicação, reenquadre, cubra de modo natural ou substitua antes da entrega, sem perder a expressão ou o sentido do meme. Não reaproveite a versão anterior sem a revisão.
