@@ -243,3 +243,7 @@ Preservar a qualidade da mídia do começo ao fim. Escolher o trecho mais nítid
 ## Checagem obrigatória do início da chamada
 
 Em toda arte editorial de notícia, alerta, informação ou curiosidade, a chamada deve começar com **emoji contextual + categoria em maiúsculas + dois-pontos + espaço + texto**. O emoji sozinho não substitui a categoria. Exemplos: `⚠️ ATENÇÃO:`, `🚨 URGENTE:`, `📢 INFORMAÇÃO:`, `👀 CURIOSIDADE:` e `🥹 EMOCIONANTE:`. Use `URGENTE` ou `AGORA` só para fato novo e confirmado que pede atenção imediata. Mudança futura, mesmo importante, não vira plantão. Manter o emoji, o rótulo e a chamada no mesmo parágrafo, com a tipografia regular do template e a quebra natural do texto. Antes de entregar, conferir na arte exportada se o emoji, a palavra da categoria e os dois-pontos estão presentes e legíveis.
+
+## Quadros explicativos só quando ajudam
+
+O quadro extra abaixo das fotos não faz parte do layout obrigatório. Use-o somente quando a pauta precisar comparar faixas, datas, etapas, valores, lotes ou condições que o leitor possa confundir sem a explicação. A Tarifa Hora Certa é um exemplo: três datas e três faixas de consumo justificam o quadro. Em pautas simples, deixe só a chamada e a mídia; não repita no quadro o que a chamada já explica nem acrescente um bloco apenas para preencher a arte. Mesmo quando o quadro for necessário, preserve a hierarquia visual do template e a leitura no celular.
