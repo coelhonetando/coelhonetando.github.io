@@ -382,3 +382,9 @@ Guardar apenas esse mecanismo como referência anônima. Não registrar o vídeo
 ### Referência de personagem: Mr. Bean
 
 Mr. Bean é uma referência para quando um gesto reconhecível funcionar como reação a um assunto do momento. Priorizar memes em circulação atual, mesmo quando a cena original for antiga. Registrar somente o nome do personagem e esta orientação, sem copiar frases, imagens, vídeos, marcas, perfis ou montagens dos exemplos.
+
+### Exemplos ensinam o mecanismo, não fornecem a mídia
+
+Usar exemplos enviados apenas para entender a estrutura da piada, o ritmo e a relação entre frase e reação. **Não reutilizar a mesma foto, GIF, trecho, áudio, frase ou montagem de um exemplo**, mesmo que exista uma versão limpa ou que a frase seja reescrita. Se o responsável pedir o mesmo personagem, procurar outra cena ou outro gesto desse personagem, com mídia nova para o post. Não identificar o perfil usado como exemplo.
+
+Antes de propor a próxima peça, buscar exemplos públicos recentes e variados pelo Google e, conforme a disponibilidade, no X/Twitter, YouTube e TikTok. Comparar mais de uma referência e usar a circulação recente para escolher uma reação que combine com a piada, não para copiar publicações. Se a busca de uma plataforma não abrir, não fingir que foi vista. Fazer o texto sair de um detalhe concreto e reconhecível do cotidiano, sem se limitar a trocar algumas palavras da referência.
