@@ -372,3 +372,9 @@ Antes de usar uma cena ou guardar uma referência para futuras montagens, identi
 3. **Cortar só o momento engraçado.** Entrar no primeiro segundo útil e sair logo depois da reação, normalmente em 5 a 10 segundos. Preservar áudio original audível e sincronizado, sem música por cima nem dublagem artificial; legendar a fala quando precisar. Usar o template oficial e mandar a legenda em mensagem separada. Informar o nome da obra ou do vídeo, o canal de origem, o link e a minutagem exata. Seguir a regra de avaliação privada se não houver confirmação de uso; não copiar a montagem nem identificar as páginas usadas apenas como referência.
 
 Esta orientação define a prioridade na busca de cenas para os próximos memes e prevalece sobre sugestões anteriores de mídia genérica.
+
+### Exemplo aprovado: exagero que chega antes da hora
+
+Começar por uma situação cotidiana reconhecível e explorar um contraste simples: o evento mal começou, mas alguém já entrou no clima como se estivesse no auge. Uma frase curta monta a situação; em seguida, um meme brasileiro que já circula entrega o exagero com o gesto e o som da própria cena. Para este tipo de piada, o som pode ser uma batida, risada ou outro efeito original; não precisa ter diálogo. Entrar direto na ação, cortar a abertura dispensável e preservar o crédito e o enquadramento. Entregar no template oficial, com a legenda em mensagem separada.
+
+Guardar apenas esse mecanismo como referência anônima. Não registrar o vídeo, a frase aprovada, o nome do criador, a página ou o link do exemplo. Nos próximos memes, variar a situação, escrever uma frase nova e buscar outra reação que já tenha graça por si. Preferir cenas brasileiras atuais ou em circulação recente, sem trocar um meme conhecido por um vídeo genérico. A aprovação da ideia não é autorização para republicar o trecho.
