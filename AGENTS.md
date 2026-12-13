@@ -300,3 +300,7 @@ Consultar o [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#escuta-pú
 ## Busca e entrega de vídeos curtos
 
 Para toda pauta do Coelhonetando que precisar de vídeo, pesquisar primeiro no YouTube, priorizando Shorts e o canal oficial ou autor original. Conferir se é a cena certa e enviar no chat o link direto do vídeo, separado da legenda, mesmo quando não houver download oficial. Para trechos de vídeos longos, indicar os tempos conferidos. Seguir as regras de autorização do [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#entregar-o-link-do-vídeo-original--11122026).
+
+## Radar de notícias sob demanda
+
+Quando o responsável perguntar se tem notícia agora, executar `python3 scripts/radar_noticias.py --horas 2` e seguir o [fluxo do radar de notícias](identidade-visual/PADRAO_EDITORIAL.md#radar-de-notícias-sob-demanda). O radar roda sem chave, não publica e não substitui a busca local direta nem a verificação na origem. Se não for possível executar o script, consultar as fontes diretamente, sem esperar a próxima rodada de automação.
