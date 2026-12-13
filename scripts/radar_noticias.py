@@ -73,7 +73,11 @@ def parse_feed(body, name):
         except (ValueError, OverflowError, TypeError):
             continue
         if when.tzinfo is None:
-            continue
+            # RFC 5322: -0000 reports UTC without the originator’s local zone.
+            if date.rstrip().endswith(" -0000"):
+                when = when.replace(tzinfo=timezone.utc)
+            else:
+                continue
         if source and title.endswith(" - " + source):
             title = title[:-(len(source) + 3)]
         results.append((when.astimezone(timezone.utc), title, url, source or name))
