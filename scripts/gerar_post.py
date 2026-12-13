@@ -1,7 +1,41 @@
 """Composição determinística sobre um template original, sem IA."""
 import argparse, json, copy, os, re
 from pathlib import Path
+from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+def salvar_png_sem_metadados(canvas, destino):
+    """Exporta apenas os pixels RGB compostos; não altera os arquivos-fonte."""
+    imagem = Image.new("RGB", canvas.size)
+    imagem.paste(canvas)
+    saida = BytesIO()
+    imagem.save(saida, format="PNG")
+    dados = saida.getvalue()
+
+    # Um PNG RGB novo só precisa destes blocos. Garanta que nenhum bloco
+    # textual (XMP/IPTC), EXIF ou de proveniência da entrada foi propagado.
+    cabecalho = b"\x89PNG\r\n\x1a\n"
+    if not dados.startswith(cabecalho):
+        raise ValueError("Exportação não produziu um PNG válido.")
+    pos = len(cabecalho)
+    blocos = []
+    while pos + 12 <= len(dados):
+        tamanho = int.from_bytes(dados[pos:pos + 4], "big")
+        tipo = dados[pos + 4:pos + 8]
+        pos += tamanho + 12
+        if pos > len(dados) or tipo not in {b"IHDR", b"IDAT", b"IEND"}:
+            raise ValueError(f"Bloco inesperado no PNG exportado: {tipo!r}")
+        blocos.append(tipo)
+        if tipo == b"IEND":
+            break
+    if (
+        pos != len(dados) or len(blocos) < 3
+        or blocos[0] != b"IHDR" or blocos[-1] != b"IEND"
+        or any(tipo != b"IDAT" for tipo in blocos[1:-1])
+    ):
+        raise ValueError("PNG exportado incompleto ou fora do padrão.")
+    Path(destino).write_bytes(dados)
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -103,7 +137,7 @@ def main():
         canvas.paste(ImageOps.fit(photo,(pw,h),method=Image.Resampling.LANCZOS),(x,iy))
     for i,line in enumerate(credit_rows):
         draw.text((m,credit_y+i*26),line,font=cf,fill="#444444",anchor="lt")
-    canvas.save(a.saida,format="PNG")
+    salvar_png_sem_metadados(canvas, a.saida)
     Path(a.saida).with_suffix(".legenda.txt").write_text(a.legenda.strip()+"\n", encoding="utf-8")
     print("Validação visual obrigatória: emoji, alinhamento, recortes e créditos.")
     if all(musical):
