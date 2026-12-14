@@ -480,3 +480,7 @@ Em cards de compras, serviços e entregas, priorizar empresas brasileiras e, qua
 ## Meme: expectativa curta, resposta na cena — 14/12/2026
 
 Usar o modelo de referência só para aprender ritmo e composição: na faixa branca do template, escrever duas frases curtas com um respiro entre elas. A primeira é uma fala natural sobre um plano cotidiano; a segunda anuncia o que vai estragar o plano, de preferência com dois-pontos. A imagem grande abaixo entrega a piada sozinha, com reação visual ou exagero claro. Não explicar a piada nem copiar fala, cena, personagem, foto, áudio, interface ou nome de outro perfil. Criar situação original, sem regionalismo forçado. Se o movimento acrescentar graça, preferir vídeo curto em loop que funcione desde o primeiro quadro mesmo sem som. Manter a identidade do Coelhonetando e sinalizar montagem com IA quando usada.
+
+## Memes com cena real — 14/12/2026
+
+Por padrão, usar fotos reais ou vídeos filmados, preferindo cenas brasileiras e reaproveitamento autorizado. Para vídeo, selecionar só o trecho curto que faz a piada funcionar: ação inesperada, reação espontânea ou um corte no momento certo. Começar já com imagem nítida e legível, sem introdução, tela preta ou efeito que esconda a cena. O humor vem do encontro da frase original com o flagrante; não precisa inventar a imagem por IA. Se nenhum corte real adequado estiver disponível, preferir uma foto real autorizada e não substituir silenciosamente por geração. Manter o crédito e não apresentar a fala fictícia do meme como fato sobre a pessoa ou o local filmado.
