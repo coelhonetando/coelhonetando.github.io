@@ -517,3 +517,7 @@ Outra referência: uma frase acima dá uma leitura nova a uma relação cotidian
 - Escrever para quem está ouvindo falar da pessoa pela primeira vez. Na chamada, usar o nome público pelo qual ela é conhecida e explicar em uma frase curta o que fez ou por que a história importa. Não esperar que a foto, um sobrenome ou um cargo fale por si.
 - Na legenda, dar um ou dois detalhes concretos em português do dia a dia. Se uma sigla, um termo técnico ou um nome completo for importante, explicar com palavras comuns. Não apagar identidades relevantes nem mudar o sentido só para encurtar.
 - Antes de entregar, ler como se estivesse contando a notícia a alguém da cidade que não acompanha o assunto. Se ainda não estiver claro quem é a pessoa, o que aconteceu e por que importa, ajustar sem exagerar na chamada.
+
+### Falecimento de uma pessoa conhecida: chamada direta
+
+Quando o post for uma notícia sobre o falecimento de uma pessoa conhecida, a chamada pode abrir diretamente com “Morre…” ou “Morreu…”, sem o rótulo “LUTO”. Manter um emoji discreto e respeitoso no início, como 🕊️, e explicar em poucas palavras por que a pessoa era conhecida. Esta é uma exceção ao formato de categoria com dois-pontos. Em notas de pesar, o rótulo “LUTO” continua disponível. Manter o tom sóbrio, sem hashtags nem pedidos de engajamento.
