@@ -511,3 +511,9 @@ Outra referência: uma frase acima dá uma leitura nova a uma relação cotidian
 - Procurar primeiro um **flagrante espontâneo do cotidiano**, de preferência gravado ou fotografado no celular por gente comum no Brasil. Buscar no perfil de quem registrou ou publicou originalmente, por exemplo no Instagram, TikTok ou YouTube. Também pode usar um trecho já existente de filme, desenho, série ou meme conhecido no Brasil, quando a cena der a graça. Não copiar a frase, a piada nem a montagem do exemplo.
 - Escolher primeiro o trecho ou a foto; depois escrever uma frase curta, natural e original. A graça precisa estar no que a câmera mostrou, não numa explicação. Uma foto basta quando entrega a piada; usar vídeo quando o gesto, o movimento ou o áudio original faz diferença.
 - Não expor nomes de pessoas comuns na arte sem necessidade. Isso não é retirar autoria: preservar créditos e conferir licença ou autorização antes de indicar republicação. Se não encontrar um registro apropriado com uso confirmado, apresentar o link original como referência ou trocar de ideia. Não preencher a lacuna com mídia genérica.
+
+## Quem é a pessoa e por que ela importa
+
+- Escrever para quem está ouvindo falar da pessoa pela primeira vez. Na chamada, usar o nome público pelo qual ela é conhecida e explicar em uma frase curta o que fez ou por que a história importa. Não esperar que a foto, um sobrenome ou um cargo fale por si.
+- Na legenda, dar um ou dois detalhes concretos em português do dia a dia. Se uma sigla, um termo técnico ou um nome completo for importante, explicar com palavras comuns. Não apagar identidades relevantes nem mudar o sentido só para encurtar.
+- Antes de entregar, ler como se estivesse contando a notícia a alguém da cidade que não acompanha o assunto. Se ainda não estiver claro quem é a pessoa, o que aconteceu e por que importa, ajustar sem exagerar na chamada.
