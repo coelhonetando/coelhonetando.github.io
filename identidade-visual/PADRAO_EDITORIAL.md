@@ -496,3 +496,7 @@ Começar por vídeos ou fotos reais publicados por quem gravou, no YouTube, Inst
 ### Outra estrutura de meme: a própria cena desmente a promessa
 
 Procurar no registro original uma contradição que já esteja visível: uma placa, rótulo, anúncio ou função promete uma coisa, mas o que aparece no mesmo quadro entrega outra. Usar uma única frase curta para ligar esse contraste a uma situação que o público conheça. Não escrever uma legenda que só descreva a imagem, nem fabricar a placa ou inventar o que aconteceu. Se uma foto real mostrar de uma vez a promessa e a resposta, ela funciona sozinha: não forçar vídeo, animação ou segundo quadro. Não copiar a situação, o texto ou o perfil do exemplo.
+
+### Acabamento do humor: natural, humano e específico
+
+Escrever como alguém contaria aquela situação a um amigo ou no grupo da família. Ler em voz alta antes de fechar: trocar palavras duras, frases genéricas e construções que ninguém usaria numa conversa. Preferir uma fala curta e um detalhe concreto que faça a imagem ficar mais engraçada, em vez de exagerar no texto ou explicar a piada. Conferir se o contexto combina com Coelho Neto: não colocar no meme uma coisa como pedágio numa rotina local em que isso não faz sentido; escolher uma situação reconhecível, sem inventar costumes nem forçar sotaque ou bordões. Manter o humor respeitoso, sem ridicularizar a região ou quem aparece na foto. Na legenda, dar um segundo toque curto ou uma observação humana, sem repetir a chamada.
