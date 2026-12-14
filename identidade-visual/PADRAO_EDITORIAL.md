@@ -521,3 +521,10 @@ Outra referência: uma frase acima dá uma leitura nova a uma relação cotidian
 ### Falecimento de uma pessoa conhecida: chamada direta
 
 Quando o post for uma notícia sobre o falecimento de uma pessoa conhecida, a chamada pode abrir diretamente com “Morre…” ou “Morreu…”, sem o rótulo “LUTO”. Manter um emoji discreto e respeitoso no início, como 🕊️, e explicar em poucas palavras por que a pessoa era conhecida. Esta é uma exceção ao formato de categoria com dois-pontos. Em notas de pesar, o rótulo “LUTO” continua disponível. Manter o tom sóbrio, sem hashtags nem pedidos de engajamento.
+
+## Mesmo template, leitura rápida para memes e notícias — 14/12/2026
+
+- Preservar logo, cabeçalho branco, tipografia, margens e entrelinhas do template oficial do Coelhonetando. Usar como referência apenas a organização: chamada no alto, mídia em destaque e leitura rápida no celular. Não guardar prints, nomes de perfis, frases, imagens, trilhas nem a identidade visual de outros canais.
+- **Meme de identificação:** uma frase curta situa um hábito cotidiano ou um lugar reconhecível, quando fizer sentido. A cena real abaixo entrega a piada (pose, reação ou exagero visual). Uma boa foto basta; usar vídeo se a ação ou o áudio original acrescentar graça. Não explicar o desfecho, inventar a cena com IA nem copiar a piada dos exemplos.
+- **Notícia:** escrever uma chamada direta que diga o que aconteceu, em termos que qualquer pessoa entenda. Quando houver duas fotos reais autorizadas e complementares, usar uma para mostrar o detalhe e outra para situar a cena. Não repetir o mesmo ângulo nem usar foto genérica só para completar a dupla. Em medidas públicas, conferir na fonte oficial e distinguir projeto aprovado, sanção e entrada em vigor; não usar as imagens como prova de que uma regra já está valendo.
+- **Conferência no Story:** ao compartilhar um post pelo recurso do Instagram, verificar na prévia se chamada e mídias continuam legíveis e se o cartão do app não cobre o essencial. Não redesenhar o template só para imitar a interface de outra página.
