@@ -500,3 +500,7 @@ Procurar no registro original uma contradição que já esteja visível: uma pla
 ### Acabamento do humor: natural, humano e específico
 
 Escrever como alguém contaria aquela situação a um amigo ou no grupo da família. Ler em voz alta antes de fechar: trocar palavras duras, frases genéricas e construções que ninguém usaria numa conversa. Preferir uma fala curta e um detalhe concreto que faça a imagem ficar mais engraçada, em vez de exagerar no texto ou explicar a piada. Conferir se o contexto combina com Coelho Neto: não colocar no meme uma coisa como pedágio numa rotina local em que isso não faz sentido; escolher uma situação reconhecível, sem inventar costumes nem forçar sotaque ou bordões. Manter o humor respeitoso, sem ridicularizar a região ou quem aparece na foto. Na legenda, dar um segundo toque curto ou uma observação humana, sem repetir a chamada.
+
+### Cena de fala curta ou gesto que vira piada
+
+Outra referência: uma frase acima dá uma leitura nova a uma relação cotidiana entre duas pessoas (amizade, trabalho, família). A resposta fica no gesto ou na fala curta que acontece no próprio registro. Quando houver diálogo, conservar apenas a fala que dá o desfecho, legendá-la no momento certo e preservar a reação da outra pessoa. Quando o gesto já funciona sozinho, não inventar fala nem pôr texto demais sobre a imagem. Não apresentar a relação inventada na manchete como fato sobre quem foi filmado. Usar como mecanismo abstrato, sem guardar o vídeo, a frase do exemplo, nomes ou perfis de referência.
