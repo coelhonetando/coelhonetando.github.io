@@ -4,6 +4,10 @@
   const style = document.createElement("style");
   style.setAttribute("data-cn-share", "");
   style.textContent = `
+  nav a[data-cn-section]{display:inline-flex;align-items:center;justify-content:center;border:1px solid #6c6c6c;border-radius:9px;min-height:40px;padding:7px 10px!important;font-weight:750;white-space:nowrap}
+  nav a[data-cn-section]:not([aria-current]){background:transparent!important;color:#fff!important}
+  nav a[data-cn-section][aria-current]{background:#ffd32a!important;color:#171717!important;border-color:#ffd32a}
+  nav a[data-cn-section]:focus-visible{outline:2px solid white;outline-offset:3px}
   .cn-share{margin:16px 0 0;font-size:14px}
   .cn-share-label{display:block;font-weight:750;color:#42474e;margin-bottom:6px}
   .cn-share-options{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
@@ -18,6 +22,14 @@
   article.cn-target{outline:3px solid #dba400;outline-offset:2px;scroll-margin-top:14px}
   `;
   document.head.append(style);
+  const inPolls = /^\/enquetes(?:\/|$)/.test(location.pathname);
+  const inNews = /^\/noticias(?:\/|$)/.test(location.pathname) || location.pathname === "/";
+  for (const link of document.querySelectorAll('header nav a[href="/noticias/"], header nav a[href="/enquetes/"]')) {
+    const isPoll = link.getAttribute("href") === "/enquetes/";
+    link.setAttribute("data-cn-section", isPoll ? "enquetes" : "noticias");
+    if (isPoll ? inPolls : inNews) link.setAttribute("aria-current", location.pathname === link.getAttribute("href") ? "page" : "location");
+    else link.removeAttribute("aria-current");
+  }
   const node = (tag, text, className) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
