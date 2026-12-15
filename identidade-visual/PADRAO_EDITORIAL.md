@@ -545,3 +545,7 @@ Quando o post for uma notícia sobre o falecimento de uma pessoa conhecida, a ch
 ### Notícias com morte: nunca mostrar o corpo
 
 Nunca mostrar o corpo da vítima em fotos, vídeos, capas, miniaturas, Stories ou prévias, nem parcialmente, coberto ou desfocado. Conferir todos os quadros antes da entrega. Preferir um retrato autorizado da pessoa em vida e, se ajudar a situar o caso, uma foto real do local sem a vítima. Se houver dúvida sobre o que aparece no enquadramento, trocar a imagem ou usar apenas o retrato. Não incluir uma segunda foto só para preencher espaço.
+
+### Alertas de saúde: fotos que expliquem a notícia
+
+Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia como elemento principal; não substituir por um grande painel de números. Em alertas como mpox, usar uma foto clínica discreta e sem identificar pacientes, ou registro documentado de atendimento, exames ou vacinação. Uma segunda foto deve acrescentar contexto à pauta ou ao recorte local, com separação simples. Não usar a bandeira do Brasil como preenchimento. Usar exemplos enviados só como referência de composição, sem copiar fotos, texto, marca ou interface. Não sugerir que uma foto clínica, ilustrativa ou de arquivo seja de um caso local; identificar a referência e creditar a fonte na legenda. Manter números, período e área geográfica claros, sem sensacionalismo. Não forçar uma segunda foto sem opção pertinente e segura.
