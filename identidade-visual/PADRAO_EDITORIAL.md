@@ -554,3 +554,8 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 - Medir a largura real do texto e do emoji na fonte do template, da margem esquerda oficial até a direita. Preencher naturalmente a largura disponível nas linhas, sem deixar degraus acentuados nem uma última linha com sobra de poucas palavras. Se a quebra automática ficar desequilibrada, reformular a chamada ou redistribuir as quebras entre trechos que fazem sentido, sem omitir fatos.
 - Manter o alinhamento à esquerda e a mesma margem inicial, inclusive nas linhas que seguem o emoji. Não justificar, esticar palavras, alterar fonte, reduzir margens ou forçar que todas as linhas terminem no mesmo ponto. Conferir a arte exportada no tamanho de leitura do celular.
+
+### Nomes por extenso e siglas acessíveis
+
+- Escrever os nomes de estados e cidades por extenso nos títulos, na arte e nas legendas. Por exemplo: Maranhão e São Paulo, em vez de MA e SP. Se o nome não couber, ajustar a redação ou a quebra de linha sem apertar a fonte nem mexer nas fotos para acomodar o texto.
+- Evitar siglas que o leitor possa não conhecer. Quando forem necessárias, explicar na primeira ocorrência, com o nome por extenso seguido da sigla entre parênteses: “Unidade Básica de Saúde (UBS)”. Não depender da legenda para explicar uma sigla essencial à compreensão da arte.
