@@ -549,3 +549,8 @@ Nunca mostrar o corpo da vítima em fotos, vídeos, capas, miniaturas, Stories o
 ### Alertas de saúde: fotos que expliquem a notícia
 
 Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia como elemento principal; não substituir por um grande painel de números. Em alertas como mpox, usar uma foto clínica discreta e sem identificar pacientes, ou registro documentado de atendimento, exames ou vacinação. Uma segunda foto deve acrescentar contexto à pauta ou ao recorte local, com separação simples. Não usar a bandeira do Brasil como preenchimento. Usar exemplos enviados só como referência de composição, sem copiar fotos, texto, marca ou interface. Não sugerir que uma foto clínica, ilustrativa ou de arquivo seja de um caso local; identificar a referência e creditar a fonte na legenda. Manter números, período e área geográfica claros, sem sensacionalismo. Não forçar uma segunda foto sem opção pertinente e segura.
+
+### Quebra de linha e largura dos títulos
+
+- Medir a largura real do texto e do emoji na fonte do template, da margem esquerda oficial até a direita. Preencher naturalmente a largura disponível nas linhas, sem deixar degraus acentuados nem uma última linha com sobra de poucas palavras. Se a quebra automática ficar desequilibrada, reformular a chamada ou redistribuir as quebras entre trechos que fazem sentido, sem omitir fatos.
+- Manter o alinhamento à esquerda e a mesma margem inicial, inclusive nas linhas que seguem o emoji. Não justificar, esticar palavras, alterar fonte, reduzir margens ou forçar que todas as linhas terminem no mesmo ponto. Conferir a arte exportada no tamanho de leitura do celular.
