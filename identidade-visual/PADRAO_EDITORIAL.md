@@ -571,7 +571,8 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 ### Links limpos nas fontes e nos créditos
 
-- Citar a fonte original pelo nome (órgão, veículo, publicação ou autor) e usar o link direto para a página que sustenta a informação. Não colocar “Source GPT” como fonte nem incluir `utm_source=chatgpt.com` ou outros parâmetros usados só para rastreamento. Preservar parâmetros e âncoras necessários para abrir a matéria ou o trecho correto. Conferir os links finais na legenda, nos créditos e nos demais materiais entregues. A regra não elimina créditos de autoria nem avisos de imagem ilustrativa ou gerada quando forem necessários.
+- **Legenda pronta para Instagram:** não colocar URLs nem links em Markdown. Citar autores, veículos e órgãos como @perfil em texto simples, com arrobas verificadas. Se não houver perfil confirmado, citar o nome da fonte por extenso, sem inventar @. Manter os créditos de autoria e avisos de imagem quando cabíveis.
+- **Fontes na entrega separada:** registrar o link direto da fonte original fora da legenda, sem “Source GPT”, `utm_source=chatgpt.com` ou outros parâmetros de rastreamento. Preservar parâmetros e âncoras necessários para abrir a matéria ou o trecho correto.
 
 ### Trazer uma pauta nacional para a realidade de Coelho Neto
 
