@@ -70,7 +70,7 @@
     const options = node("div", "", "cn-share-options");
     const status = node("p");
     status.setAttribute("role", "status");
-    options.append(icon(external("", "https://wa.me/?text=" + encodeURIComponent(title + "\n" + url)), "wa", "WhatsApp"));
+    options.append(icon(external("", "https://wa.me/?text=" + encodeURIComponent(url)), "wa", "WhatsApp"));
     if (originalUrl(instagram)) {
       options.append(icon(external("", instagram), "ig", "Instagram: abrir publicação original"));
     }
