@@ -559,3 +559,8 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 - Escrever os nomes de estados e cidades por extenso nos títulos, na arte e nas legendas. Por exemplo: Maranhão e São Paulo, em vez de MA e SP. Se o nome não couber, ajustar a redação ou a quebra de linha sem apertar a fonte nem mexer nas fotos para acomodar o texto.
 - Evitar siglas que o leitor possa não conhecer. Quando forem necessárias, explicar na primeira ocorrência, com o nome por extenso seguido da sigla entre parênteses: “Unidade Básica de Saúde (UBS)”. Não depender da legenda para explicar uma sigla essencial à compreensão da arte.
+
+### Imagens simples, nítidas e com função clara
+
+- Planejar o card pelo que deve ser entendido de primeira: **o que aconteceu + onde ou a quem isso afeta**. Se duas imagens ajudarem, no template oficial use dois painéis grandes lado a lado: um com o objeto ou a cena que comunica o assunto; o outro com uma foto real e reconhecível do local ou do contexto. Exemplo de composição para calor: termômetro em destaque e uma vista reconhecível da cidade. Não apresentar a foto ilustrativa de um termômetro como se fosse uma medição local.
+- Uma foto nítida que explica bem vale mais que duas genéricas. Não preencher espaço com imagens decorativas nem repetir informações. Manter a chamada curta e em linguagem simples, sem sacrificar o contexto ou cortar o elemento principal. Usar arquivos originais e autorizados, recorte natural, bom contraste e nitidez conferida no celular. Se uma imagem só funciona com zoom exagerado, trocar a fonte ou o enquadramento antes de entregar. A referência inspira a lógica visual, não autoriza copiar fotos, texto ou identidade do perfil.
