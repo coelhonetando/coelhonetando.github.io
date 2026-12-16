@@ -555,6 +555,9 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 - Medir a largura real do texto e do emoji na fonte do template, da margem esquerda oficial até a direita. Preencher naturalmente a largura disponível nas linhas, sem deixar degraus acentuados nem uma última linha com sobra de poucas palavras. Se a quebra automática ficar desequilibrada, reformular a chamada ou redistribuir as quebras entre trechos que fazem sentido, sem omitir fatos.
 - Manter o alinhamento à esquerda e a mesma margem inicial, inclusive nas linhas que seguem o emoji. Não justificar, esticar palavras, alterar fonte, reduzir margens ou forçar que todas as linhas terminem no mesmo ponto. Conferir a arte exportada no tamanho de leitura do celular.
 
+- Na revisão em tamanho de celular, conferir a borda visual direita de todas as linhas, sobretudo a última. Se uma sobrar muito curta ou formar um degrau evidente, refazer a frase ou redistribuir trechos completos, mantendo fonte, alinhamento à esquerda, entrelinha e margem do template. O emoji conta na largura da primeira linha, sem encostar na logo.
+- Quando forem pedidas duas fotos, usar uma única arte com dois enquadramentos verticais lado a lado e um divisor branco fino. Uma foto mostra o detalhe principal e a outra dá contexto. Conferir nitidez, cortes e créditos das duas. Se forem ilustrativas, dizer isso na legenda e não sugerir que o registro foi feito em Coelho Neto.
+
 ### Nomes por extenso e siglas acessíveis
 
 - Escrever os nomes de estados e cidades por extenso nos títulos, na arte e nas legendas. Por exemplo: Maranhão e São Paulo, em vez de MA e SP. Se o nome não couber, ajustar a redação ou a quebra de linha sem apertar a fonte nem mexer nas fotos para acomodar o texto.
