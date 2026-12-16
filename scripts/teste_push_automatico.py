@@ -1,26 +1,33 @@
 """Teste isolado: uma página real, uma inscrição verificada, sem segmentos."""
 import json
 import os
+import re
 import time
 import uuid
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
 from notificar_novos_posts import API, CONFIG, SITE, open_api, payload
 
 URL = f'{SITE}/avisos/teste-automatico/'
-MARKER = b'data-cn-teste="2026-12-16-push-1"'
+TEST_FILE = Path(__file__).resolve().parents[1] / 'avisos/teste-automatico/index.html'
+MATCH = re.search(rb'data-cn-teste="([0-9]{4}-[0-9]{2}-[0-9]{2}-push-([0-9]{1,3}))"', TEST_FILE.read_bytes())
+if not MATCH:
+    raise SystemExit('Identificador da publicação de teste não encontrado.')
+MARKER = MATCH[0]
+TEST_SLUG, TEST_NUMBER = (part.decode('ascii') for part in MATCH.groups())
 
 
 def one_device(test_id, app_id):
     target = str(uuid.UUID(test_id))
-    data = payload(str(uuid.UUID(app_id)), 'cn-teste-automatico-2026-12-16-1',
+    data = payload(str(uuid.UUID(app_id)), 'cn-teste-automatico-' + TEST_SLUG,
                    'Publicação de teste: toque no aviso para conferir se ele abre a página certa.')
     del data['included_segments']
     data['include_subscription_ids'] = [target]
     data['web_url'] = URL
     data['ttl'] = 900
-    data['headings'] = {'en': '🔔 Teste automático do Coelhonetando', 'pt': '🔔 Teste automático do Coelhonetando'}
+    data['headings'] = {'en': f'🔔 Teste {TEST_NUMBER} do Coelhonetando', 'pt': f'🔔 Teste {TEST_NUMBER} do Coelhonetando'}
     return data
 
 
