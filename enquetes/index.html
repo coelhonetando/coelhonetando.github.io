@@ -74,7 +74,7 @@ async function googleReady(){
   await restoring;
   googleLoaded=true;
   const remember=pref()!=='off';
-  google.accounts.id.initialize({client_id:CLIENT,auto_select:remember,use_fedcm_for_button:true,button_auto_select:remember,callback:r=>{
+  google.accounts.id.initialize({client_id:CLIENT,auto_select:remember,callback:r=>{
     if(busy||browserSession)return;
     const epoch=++authEpoch;
     credential=typeof r.credential==='string'?r.credential:'';
