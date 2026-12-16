@@ -598,5 +598,6 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 ### Chamadas curtas e identificação visual da instituição
 
+- Separe a chamada principal da orientação ao leitor com uma quebra de linha. Depois de fechar a notícia com ponto, comece a instrução na linha seguinte, na mesma margem (por exemplo, “Quem precisar pedir revisão pode…”). Não encaixe o início dessa orientação na sobra da linha anterior nem transforme a quebra em subtítulo ou marcador.
 - Quando a pauta girar em torno de uma instituição, cite na própria arte seu nome ou a sigla pela qual o público local a conhece (por exemplo, IEMA de Coelho Neto). Abra com o fato principal em uma frase curta e mantenha na arte só o prazo indispensável à ação do leitor. Explique a sigla e deixe números, etapas e outros detalhes na legenda quando não forem indispensáveis à chamada.
 - Prefira uma foto real, verificada e de uso autorizado da fachada da unidade correta. Se ela não estiver disponível, use a marca oficial da instituição, obtida de fonte institucional e aplicada sem distorção, separada da marca do Coelhonetando. Não use fachada de outra unidade nem uma foto genérica como se fosse do local. Mantenha o template editorial e credite a imagem na legenda.
