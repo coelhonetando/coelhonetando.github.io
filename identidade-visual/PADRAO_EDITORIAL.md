@@ -609,3 +609,8 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 - Confira as duas fotos já no recorte final, no tamanho de tela de celular: assunto nítido, luzes definidas, contraste natural e elementos principais inteiros. Evite fotos apagadas, desfocadas, estouradas, comprimidas ou ampliadas demais; troque a foto em vez de tentar disfarçar baixa resolução. Preserve o template oficial, verifique autoria e licença, credite o material e identifique a cidade real sem apresentar imagem de apoio como registro local.
 
 - Use a mesma entrelinha, medida da base das letras de uma linha até a base da próxima, em todo o título, conforme o template. Acentos, letras que descem e emojis não mudam o passo da linha. Alinhe o emoji na própria linha sem empurrar o texto; preserve o espaço do cabeçalho e da foto. Confira o arquivo exportado no celular antes de enviar.
+
+### Busca rápida de fotos: Google Imagens primeiro
+
+- Comece no **Google Imagens** com uma busca simples pelo assunto e pelo local. Compare de cara as primeiras fotos reais, nítidas e bem iluminadas que combinem com a arte. Não insista em um site que só retorna fotos fracas ou demora a abrir: passe logo para outra fonte.
+- Use o Google para descobrir a imagem, não como fonte do crédito. Abra a publicação original do fotógrafo, veículo responsável ou instituição; baixe o arquivo de melhor resolução e verifique local, autoria e permissão de uso. Não use miniatura, print do Google, banco de imagens nem cena gerada por IA. Confira o recorte no tamanho de celular. Quando a publicação pedir duas fotos, procure duas que se complementem, sem gastar tempo tentando salvar uma imagem ruim.
