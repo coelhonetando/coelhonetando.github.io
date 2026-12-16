@@ -1,0 +1,32 @@
+name: Notificações de novas publicações
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      enviar:
+        description: 'Enviar notificações reais (desmarcado: rodar somente os testes)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: coelhonetando-web-push
+  cancel-in-progress: false
+jobs:
+  notificacoes:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CN_PUSH_START_AT != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Testar filtro e prevenção de duplicatas
+        run: python3 -m unittest discover -s scripts -p test_notificar_novos_posts.py
+      - name: Avisar sobre novas publicações no portal
+        if: github.event_name == 'schedule' || inputs.enviar == true
+        env:
+          CN_PUSH_START_AT: ${{ vars.CN_PUSH_START_AT }}
+          ONESIGNAL_APP_API_KEY: ${{ secrets.ONESIGNAL_APP_API_KEY }}
+        run: python3 scripts/notificar_novos_posts.py
