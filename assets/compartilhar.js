@@ -82,7 +82,9 @@
   // Por convenção, apenas artes integrais entram na visualização de imagens.
   const fullCoverPath = (code) => "/noticias/capas/" + encodeURIComponent(code) + "-integral.jpg";
   const originalUrl = (value) => /^https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(value);
-  const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) + "/?ver=1", origin).href;
+  const refreshedPreviews = new Set(["Dg_hpI7xieu", "Dg-QNyXEboQ", "Dg_W-mbRVa3", "Dg_UepsR9jU"]);
+  const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) +
+    "/?ver=" + (refreshedPreviews.has(code) ? "2" : "1"), origin).href;
   function external(label, href) {
     const link = node("a", label);
     link.href = href;
