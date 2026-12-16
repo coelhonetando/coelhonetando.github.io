@@ -1,0 +1,61 @@
+/* Vitrine de notícias: a matéria completa continua em sua própria página. */
+.cn-news-index { max-width: 1120px; padding: clamp(20px, 4vw, 38px) clamp(14px, 3vw, 26px) 28px; }
+.cn-news-index h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.12; letter-spacing: -.025em; margin: 0 0 8px; }
+.cn-news-intro { color: #50565d; max-width: 60ch; margin: 0; }
+.cn-news-tools { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 20px; row-gap: 4px; margin: 16px 0 14px; padding-top: 10px; border-top: 1px solid #d9dce0; }
+.cn-news-tools #status { font-size: 14px; color:#50565d; margin: 0; }
+.cn-news-tools .cn-share { margin: 0; }
+.cn-news-index #posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cn-news-index #posts article { min-width: 0; background: #fff; border: 1px solid #dedfe2; border-radius: 8px; padding: clamp(14px, 2.2vw, 22px); margin: 0; overflow-wrap: anywhere; }
+.cn-news-index #posts article > small { display: block; color: #555d65; font-size: 13px; }
+.cn-news-index #posts article h2 { font-size: clamp(18px, 2vw, 24px); line-height: 1.28; margin: 7px 0 8px; letter-spacing: -.012em; }
+.cn-news-index h2 a { color: #161a1d; text-decoration: none; }
+.cn-news-index h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cn-news-excerpt { color: #414950; font-size: 15px; margin: 0 0 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.cn-news-card-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 6px 0 0; }
+.cn-news-card-actions > a,.cn-news-index details.cn-news-compact > summary { display: inline-flex; align-items: center; min-height: 44px; color: #1c4b80; font-size: 14px; font-weight: 650; text-decoration: none; cursor: pointer; }
+.cn-news-index .cn-news-open:hover,.cn-news-index details.cn-news-compact > summary:hover { text-decoration: underline; }
+.cn-news-index .cn-news-card-actions > details[open] { flex: 1 0 100%; }
+.cn-news-index details.cn-news-compact { margin: 0; }
+.cn-news-index details.cn-news-compact > summary { list-style: none; gap: 5px; }
+.cn-news-index details.cn-news-compact > summary::-webkit-details-marker { display: none; }
+.cn-news-index details.cn-news-compact > summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 2px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+.cn-news-index details.cn-news-compact[open] > summary::after { transform: rotate(225deg); margin-top: 2px; }
+.cn-news-index .cn-share .cn-news-compact { margin: 0; }
+.cn-news-index .cn-share-options { padding: 4px 0 8px; }
+.cn-news-index :is(a,summary,button):focus-visible { outline: 2px solid #1c4b80; outline-offset: 3px; border-radius: 3px; }
+@media (min-width: 850px) {
+  .cn-news-index #posts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  .cn-news-index[data-cn-first] #posts > article:first-child { grid-column: 1 / -1; border-left: 3px solid #dbab16; }
+  .cn-news-index[data-cn-first] #posts > article:first-child h2 { font-size: clamp(26px, 3vw, 34px); max-width: 36ch; }
+  .cn-news-index[data-cn-first] #posts > article:first-child .cn-news-excerpt { max-width: 80ch; }
+}
+
+.cn-news-index #posts .cn-news-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.cn-news-card-actions > .cn-share { margin: 0; }
+.cn-news-feature { display: none; }
+@media (min-width: 850px) {
+  .cn-news-index #posts > article:has(> .cn-news-feature:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(190px,26%);
+    column-gap: 22px;
+    align-content: start;
+  }
+  .cn-news-feature {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    width: 100%;
+    height: clamp(150px,19vw,218px);
+    object-fit: contain;
+    background: #f4f5f6;
+    border-radius: 5px;
+  }
+  .cn-news-index article:has(> .cn-news-feature:not([hidden])) > :not(.cn-news-feature) { grid-column: 1; }
+}

@@ -83,7 +83,7 @@
     element.setAttribute("aria-label", label);
     return element;
   }
-  function addShare(parent, title, url, instagram, label) {
+  function addShare(parent, title, url, instagram, label, compact = false) {
     const details = node("div", "", "cn-share");
     details.setAttribute("role", "group");
     details.setAttribute("aria-label", label);
@@ -124,14 +124,24 @@
     copyButton.type = "button";
     copyButton.addEventListener("click", () => copy());
     options.append(copyButton);
-    details.prepend(summary, options);
-    details.append(status);
+    if (compact) {
+      const fold = node("details", "", "cn-news-compact");
+      fold.append(node("summary", "Compartilhar"), options, status);
+      details.append(fold);
+    } else {
+      details.prepend(summary, options);
+      details.append(status);
+    }
     parent.append(details);
   }
+  const list = document.querySelector("main.cn-news-index");
+  if (list && /^\/noticias\/(?:index\.html)?$/.test(location.pathname)) list.setAttribute("data-cn-first", "");
   const entry = document.querySelector("[data-cn-share-page]");
   if (entry) {
     const url = new URL(entry.dataset.cnSharePage, origin).href;
-    addShare(entry, entry.dataset.cnShareTitle || "Coelhonetando", url, "", "Compartilhar página");
+    addShare(entry, entry.dataset.cnShareTitle || "Coelhonetando", url, "", "Compartilhar página", !!list);
+    const status = list?.querySelector("#status");
+    if (status && status.parentElement === entry.parentElement) entry.parentElement.prepend(status);
   }
   const cards = [...document.querySelectorAll("#posts article[id]")];
   for (const card of cards) {
@@ -139,7 +149,43 @@
     const heading = card.querySelector("h2");
     const title = (heading?.textContent?.trim() || "Publicação do Coelhonetando").slice(0, 160);
     const source = [...card.querySelectorAll("a[href]")].find((a) => originalUrl(a.href));
-    addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");
+    if (list && heading && source) {
+      heading.classList.add("cn-news-title");
+      const link = node("a", heading.textContent);
+      link.href = postLink(card.id);
+      const caption = card.querySelector("p.caption");
+      const paras = (caption?.textContent || "").trim().split(/\n+/).map(t => t.trim()).filter(Boolean);
+      const normal = t => t.replace(/\s+/g, " ").trim();
+      const fullTitle = normal(heading.textContent);
+      const readable = paras.find(p => normal(p) !== fullTitle && !/^(#|fonte:|cr[ée]dito[s]?:|v[íi]deo:|stories:)/i.test(p));
+      const excerpt = node("p", readable || "", "cn-news-excerpt");
+      if (readable) heading.after(excerpt);
+      heading.replaceChildren(link);
+      const fold = node("details", "", "cn-news-compact");
+      fold.append(node("summary", "Mídia e fontes"));
+      for (const item of [...card.children]) {
+        if (item === heading || item === excerpt || item.matches("small")) continue;
+        fold.append(item);
+      }
+      const actions = node("div", "", "cn-news-card-actions");
+      const open = node("a", "Ler matéria", "cn-news-open");
+      open.href = link.href;
+      actions.append(open, fold);
+      card.append(actions);
+      addShare(actions, title, link.href, source.href, "Compartilhar notícia", true);
+      if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches &&
+          ["Dg-5kc3mJGS", "Dg-8m86SNxV", "Dg-Lg5zxK8U", "Dg-PA2WRqjH", "Dg-QNyXEboQ", "Dg-ZYhnRpPb", "Dg-a2n-xVGR", "Dg-gLnnkRYi", "Dg_MKuZkaXc", "Dg_No_KkfZF"].includes(card.id)) {
+        const preview = node("img", "", "cn-news-feature");
+        preview.alt = "";
+        preview.decoding = "async";
+        preview.hidden = true;
+        preview.addEventListener("load", () => { preview.hidden = false; }, {once: true});
+        preview.src = "/noticias/capas/" + encodeURIComponent(card.id) + ".jpg";
+        card.append(preview);
+      }
+    } else {
+      addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");
+    }
   }
   // A prévia do WhatsApp abre a URL; a escolha aparece no próprio portal.
   function offerArticleDestination() {
