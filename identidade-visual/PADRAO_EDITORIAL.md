@@ -560,6 +560,11 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 - Na revisão em tamanho de celular, conferir a borda visual direita de todas as linhas, sobretudo a última. Se uma sobrar muito curta ou formar um degrau evidente, refazer a frase ou redistribuir trechos completos, mantendo fonte, alinhamento à esquerda, entrelinha e margem do template. O emoji é parte do título e entra no fluxo do texto, imediatamente antes da categoria, nunca como marcador ou em coluna separada. Contar sua largura na primeira linha. Nas quebras, a segunda linha e as seguintes voltam à margem onde o emoji começa, não à posição da primeira palavra. Não usar recuo pendente nem repetir o emoji. Manter espaço suficiente entre emoji e logo.
 - Quando forem pedidas duas fotos, usar uma única arte com dois enquadramentos verticais lado a lado e um divisor branco fino. Uma foto mostra o detalhe principal e a outra dá contexto. Conferir nitidez, cortes e créditos das duas. Se forem ilustrativas, dizer isso na legenda e não sugerir que o registro foi feito em Coelho Neto.
 
+### Composição de referência: texto corrido e duas fotos
+
+- Quando for útil explicar a notícia na arte, usar um único bloco contínuo abaixo do nome do Coelhonetando: emoji e categoria na mesma linha do texto, gancho no começo e contexto em seguida. Quebrar nas palavras e equilibrar a largura pelo texto, sem transformar o bloco em lista, faixas ou subtítulos. Manter a fonte legível e evitar espaço sobrando entre o fim da chamada e a mídia.
+- Logo abaixo, colocar as duas fotografias autorizadas em painéis verticais de mesma altura e largura, separados por um filete branco. Usar o exemplo somente como referência de hierarquia e composição: manter a logo, o cabeçalho e o template do Coelhonetando, sem copiar marca, selo, ícones ou conteúdo de outros perfis.
+
 ### Nomes por extenso e siglas acessíveis
 
 - Escrever os nomes de estados e cidades por extenso nos títulos, na arte e nas legendas. Por exemplo: Maranhão e São Paulo, em vez de MA e SP. Se o nome não couber, ajustar a redação ou a quebra de linha sem apertar a fonte nem mexer nas fotos para acomodar o texto.
