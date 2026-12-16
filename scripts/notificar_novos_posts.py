@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -12,6 +13,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 SITE = 'https://coelhonetando.com.br'
 API = 'https://api.onesignal.com/notifications?c=push'
 POST = re.compile(r'https://www\.instagram\.com/(?:p|reel|tv)/([A-Za-z0-9_-]{4,32})/?')
+PORTAL = re.compile(r'portal-[a-z0-9]+(?:-[a-z0-9]+)*')
+PORTAL_FEED = 'noticias/publicacoes-do-portal.json'
 KEY_NAMESPACE = uuid.UUID('9f22029a-e52f-4ebb-b977-61cad6b772dc')
 CONFIG = Path(__file__).resolve().parents[1] / 'avisos/config.json'
 
@@ -31,19 +34,20 @@ def instant(value):
     return dt.astimezone(timezone.utc)
 
 
-def select(feed, cutoff, now):
+def select(feed, cutoff, now, portal=False):
     found = {}
     for post in feed:
         if not isinstance(post, dict):
             continue
         try:
-            match = POST.fullmatch(post['url'])
+            raw = post['slug' if portal else 'url']
+            match = PORTAL.fullmatch(raw) if portal and isinstance(raw, str) and len(raw) <= 80 else POST.fullmatch(raw) if not portal else None
             when = instant(post['timestamp'])
         except (AttributeError, KeyError, TypeError, ValueError):
             continue
         if not match or not cutoff < when <= now:
             continue
-        code = match.group(1)
+        code = match.group(0) if portal else match.group(1)
         caption = post.get('caption') or ''
         clean = next((' '.join(line.split()) for line in caption.splitlines() if line.strip()), '') if isinstance(caption, str) else ''
         body = clean if len(clean) <= 130 else clean[:129].rstrip() + '…'
@@ -53,7 +57,7 @@ def select(feed, cutoff, now):
 
 def payload(app_id, code, body):
     return {
-        'app_id': app_id, 'target_channel': 'push', 'included_segments': ['Subscribed Users'],
+        'app_id': app_id, 'target_channel': 'push', 'included_segments': ['Total Users'],
         'headings': {'en': 'Coelhonetando', 'pt': 'Coelhonetando'},
         'contents': {'en': body, 'pt': body},
         'isAnyWeb': True,
@@ -61,6 +65,33 @@ def payload(app_id, code, body):
         'idempotency_key': str(uuid.uuid5(KEY_NAMESPACE, code)),
         'ttl': 21600,
     }
+
+
+def read_feed(path):
+    feed_url = f'{SITE}/{path}'
+    with urlopen(Request(feed_url, headers={'Cache-Control': 'no-cache'}), timeout=20) as response:
+        if response.geturl() != feed_url:
+            raise ValueError('Origem inesperada para o feed.')
+        feed = json.load(response)
+    if not isinstance(feed, list):
+        raise ValueError('O feed não é uma lista de publicações.')
+    return feed
+
+
+def portal_feed():
+    if os.getenv('CN_WAIT_PORTAL') != 'true':
+        return read_feed(PORTAL_FEED)
+    expected = json.loads((CONFIG.parents[1] / PORTAL_FEED).read_text())
+    print('Aguardando o portal disponibilizar o novo conteúdo.', flush=True)
+    for _ in range(25):
+        try:
+            live = read_feed(PORTAL_FEED)
+            if all(post in live for post in expected):
+                return live
+        except (URLError, ValueError, TimeoutError):
+            pass
+        time.sleep(8)
+    raise ValueError('A versão publicada do portal ainda não está disponível.')
 
 
 def main():
@@ -74,16 +105,13 @@ def main():
     uuid.UUID(app_id)
     now = datetime.now(timezone.utc)
     cutoff = max(instant(os.environ['CN_PUSH_START_AT']), now - timedelta(hours=24))
-    feed_url = f'{SITE}/noticias/posts.json'
-    with urlopen(Request(feed_url, headers={'Cache-Control': 'no-cache'}), timeout=20) as response:
-        if response.geturl() != feed_url:
-            raise ValueError('Origem inesperada para o feed.')
-        feed = json.load(response)
-    if not isinstance(feed, list):
-        raise ValueError('O feed não é uma lista de publicações.')
+    feed = read_feed('noticias/posts.json')
+    portal = portal_feed()
+    now = datetime.now(timezone.utc)
     count = 0
     failed = False
-    for _, code, body in select(feed, cutoff, now):
+    selected = sorted(select(feed, cutoff, now) + select(portal, cutoff, now, portal=True))
+    for _, code, body in selected:
         message = payload(app_id, code, body)
         page = message['web_url']
         try:
@@ -104,10 +132,9 @@ def main():
             raise SystemExit(f'OneSignal recusou o envio: HTTP {exc.code}.') from None
         if result.get('errors') and not result.get('id'):
             # OneSignal pode responder sem ID quando ainda não há inscritos.
-            print('Nenhum envio aceito; confira o público no painel do OneSignal.')
-            continue
+            raise SystemExit('OneSignal não aceitou pelo menos um dos avisos.')
         count += int(bool(result.get('id')))
-    print(f'{count} solicitação(ões) aceita(s) ou já registrada(s) no OneSignal.')
+    print(f'{len(selected)} publicação(ões) nova(s); {count} aviso(s) aceito(s) ou já registrado(s) no OneSignal.')
     if failed:
         print('Alguma publicação ainda não respondeu no site e será reavaliada.')
         sys.exit(1)

@@ -1,5 +1,8 @@
 name: Notificações de novas publicações
 on:
+  push:
+    branches: [main]
+    paths: [noticias/publicacoes-do-portal.json]
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
@@ -25,8 +28,9 @@ jobs:
       - name: Testar filtro e prevenção de duplicatas
         run: python3 -m unittest discover -s scripts -p test_notificar_novos_posts.py
       - name: Avisar sobre novas publicações no portal
-        if: github.event_name == 'schedule' || inputs.enviar == true
+        if: github.event_name != 'workflow_dispatch' || inputs.enviar == true
         env:
+          CN_WAIT_PORTAL: ${{ github.event_name == 'push' }}
           CN_PUSH_START_AT: ${{ vars.CN_PUSH_START_AT }}
           ONESIGNAL_APP_API_KEY: ${{ secrets.ONESIGNAL_APP_API_KEY }}
         run: python3 scripts/notificar_novos_posts.py
