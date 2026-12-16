@@ -37,6 +37,32 @@ def salvar_png_sem_metadados(canvas, destino):
     Path(destino).write_bytes(dados)
 
 
+def render_title(canvas, lines, font, color, x, top, emoji, line_gap):
+    """Alinha a chamada pelos pixels visíveis, não pela altura teórica da fonte."""
+    indent = emoji.width + 8
+    bounds = []
+    y = top
+    for i, line in enumerate(lines):
+        l, t, r, b = font.getbbox(line, anchor="ls")
+        glyphs = Image.new("L", (r - l + 4, b - t + 4))
+        ImageDraw.Draw(glyphs).text((2 - l, 2 - t), line, font=font, fill=255, anchor="ls")
+        mask_bbox = glyphs.getbbox()
+        if not mask_bbox:
+            raise ValueError("Linha de chamada sem pixels visíveis.")
+        glyphs = glyphs.crop(mask_bbox)
+        left = x + (indent if i == 0 else 0)
+        if left + glyphs.width > canvas.width:
+            raise ValueError("A chamada ultrapassa a borda da arte.")
+        canvas.paste(color, (left, y, left + glyphs.width, y + glyphs.height), glyphs)
+        bottom = y + glyphs.height
+        if i == 0:
+            canvas.paste(emoji, (x, y), emoji)
+            bottom = max(bottom, y + emoji.height)
+        bounds.append((y, bottom))
+        y = bottom + line_gap
+    return bounds
+
+
 def main():
     p = argparse.ArgumentParser()
     for name in ("template","config","imagem","fonte","texto","credito","saida"):
@@ -115,13 +141,13 @@ def main():
     indent=tile.width+8
     rows=wrap(rest,font,W-m-tx,indent)
     y=name_bottom+layout["name_title_gap_px"]
-    step=layout["line_height_px"]
-    for i,line in enumerate(rows):
-        draw.text((tx+(indent if i==0 else 0),y+i*step),line,font=font,fill=layout["text_color"],anchor="lt")
-    canvas.paste(tile,(tx,y),tile)
+    gap_visible = layout.get("title_visible_line_gap_px", 20)
+    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, gap_visible)
+    if any(b[0] - a[1] != gap_visible for a, b in zip(bounds, bounds[1:])):
+        p.error("Entrelinhas visíveis inconsistentes.")
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
-    last_bottom = max(draw.textbbox((tx+(indent if i==0 else 0),y+i*step),line,font=font,anchor="lt")[3] for i,line in enumerate(rows))
+    last_bottom = bounds[-1][1]
     iy=max(m+layout["logo_size_px"],last_bottom,y+tile.height)+layout["title_image_gap_px"]
     h=credit_y-10-iy
     w=W-2*m

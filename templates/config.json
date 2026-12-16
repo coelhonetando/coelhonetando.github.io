@@ -54,7 +54,8 @@
     "logo_size_px": 120,
     "text_x_px": 160,
     "emoji_size_px": 47,
-    "text_color": "#000000"
+    "text_color": "#000000",
+    "title_visible_line_gap_px": 20
   },
   "hashtag_count": 5
 }
