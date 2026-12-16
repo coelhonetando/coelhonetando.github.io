@@ -40,6 +40,26 @@
   .cn-choice-links>button[data-cn-dismiss]{font-weight:500;border-color:transparent}
   .cn-choice-links>a:focus-visible,.cn-choice-links>button:focus-visible{outline:2px solid #24549a;outline-offset:2px}
   article.cn-target{outline:3px solid #dba400;outline-offset:2px;scroll-margin-top:14px}
+
+  main.cn-article-main{width:min(100%,860px);max-width:none;padding:clamp(10px,3vw,26px)}
+  .cn-article-main article{padding:clamp(14px,3.5vw,30px);min-width:0}
+  .cn-article-main h2{line-height:1.2;letter-spacing:-.02em;margin:8px 0 18px}
+  .cn-article-main h2[tabindex="-1"]:focus{outline:none}
+  .cn-article-main .foto{display:block;width:auto;height:auto;max-width:100%;max-height:min(72vh,710px);object-fit:contain;margin:0 auto}
+  .cn-article-main .cn-cover-button{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin:0 0 14px;padding:8px 8px 10px;box-sizing:border-box;border:1px solid #e5e7eb;border-radius:13px;background:#f7f8fa;color:#293544;font:inherit;cursor:zoom-in}
+  .cn-cover-button:hover{background:#f0f3f7}
+  .cn-cover-button:focus-visible,.cn-image-viewer button:focus-visible{outline:3px solid #4b87d8;outline-offset:3px}
+  .cn-cover-hint{font-size:.85rem;font-weight:650}
+  .cn-article-main details.media{margin:12px 0;min-width:0}
+  .cn-article-main details.media summary{padding:10px 12px;min-height:44px;border:1px solid #e1e4e8;border-radius:9px;color:#24487a;background:#fff;font-weight:650}
+  .cn-article-main details.media iframe{display:block;width:100%;max-width:min(100%,540px);margin:10px auto 0;border:0}
+  .cn-image-viewer{box-sizing:border-box;padding:12px;max-width:calc(100vw - 16px);width:min(910px,calc(100vw - 16px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;border:1px solid #323844;border-radius:14px;background:#17191d;color:#fff;box-shadow:0 18px 66px #0007}
+  .cn-image-viewer::backdrop{background:rgb(8 10 16 / 79%)}
+  .cn-image-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+  .cn-image-viewer-bar h2{font:inherit;font-size:1rem;line-height:1.35;font-weight:700;min-width:0;margin:0;overflow-wrap:anywhere}
+  .cn-image-viewer-bar button{min-width:44px;min-height:44px;border:1px solid #565c66;border-radius:9px;background:#262931;color:#fff;padding:8px 12px;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}
+  .cn-image-viewer img{display:block;width:100%;height:auto;max-height:min(79vh,780px);max-height:min(79dvh,780px);object-fit:contain;border-radius:9px;background:#111318}
+  @media(max-width:420px){.cn-article-main .cn-cover-button{padding:5px 5px 8px}.cn-image-viewer{padding:8px}.cn-image-viewer-bar h2{font-size:.88rem}}
   `;
   document.head.append(style);
   const inPolls = /^\/enquetes(?:\/|$)/.test(location.pathname);
@@ -183,7 +203,8 @@
         preview.alt = "";
         preview.decoding = "async";
         preview.addEventListener("load", () => { thumb.hidden = false; }, {once: true});
-        preview.src = "/noticias/capas/" + encodeURIComponent(card.id) + ".jpg";
+        preview.src = "/noticias/capas/" + encodeURIComponent(card.id) +
+          (card.id === "Dg-QNyXEboQ" ? "-integral.jpg" : ".jpg");
         thumb.append(preview);
         card.append(thumb);
       }
@@ -191,6 +212,51 @@
       addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");
     }
   }
+  function enhanceArticleImages() {
+    if (!/^\/noticias\/materia\/[A-Za-z0-9_-]{1,64}\//.test(location.pathname)) return;
+    const main = document.querySelector("main");
+    if (!main) return;
+    main.classList.add("cn-article-main");
+    for (const image of main.querySelectorAll("article img.foto")) {
+      if (!window.HTMLDialogElement?.prototype.showModal || !image.getAttribute("src")) continue;
+      const trigger = node("button", "", "cn-cover-button");
+      trigger.type = "button";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-label", "Ampliar imagem da notícia");
+      image.replaceWith(trigger);
+      trigger.append(image, node("span", "Ampliar imagem", "cn-cover-hint"));
+      trigger.addEventListener("click", () => {
+        const dialog = node("dialog", "", "cn-image-viewer");
+        const bar = node("div", "", "cn-image-viewer-bar");
+        const title = node("h2", "Imagem da notícia");
+        title.id = "cn-image-viewer-title";
+        dialog.setAttribute("aria-labelledby", title.id);
+        const close = node("button", "Fechar ×");
+        close.type = "button";
+        close.autofocus = true;
+        close.setAttribute("aria-label", "Fechar imagem");
+        const full = node("img");
+        full.src = image.currentSrc || image.src;
+        full.alt = image.alt || "Imagem da notícia";
+        close.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", event => {
+          if (event.target !== dialog) return;
+          const box = dialog.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right ||
+              event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+        });
+        dialog.addEventListener("close", () => {
+          dialog.remove();
+          trigger.focus({preventScroll: true});
+        }, {once: true});
+        bar.append(title, close);
+        dialog.append(bar, full);
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    }
+  }
+  enhanceArticleImages();
   // A prévia do WhatsApp abre a URL; a escolha aparece no próprio portal.
   function offerArticleDestination() {
     const match = /^\/noticias\/materia\/([A-Za-z0-9_-]{1,64})\/(?:index\.html)?$/.exec(location.pathname);
@@ -217,7 +283,7 @@
     stay.addEventListener("click", () => {
       dialog.close();
       const media = article.querySelector("details.media");
-      if (media) media.open = true;
+      if (media && !article.querySelector("img.foto")) media.open = true;
     });
     close.addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
