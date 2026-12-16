@@ -82,9 +82,27 @@
   // Por convenção, apenas artes integrais entram na visualização de imagens.
   const fullCoverPath = (code) => "/noticias/capas/" + encodeURIComponent(code) + "-integral.jpg";
   const originalUrl = (value) => /^https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(value);
-  const refreshedPreviews = new Set(["Dg_hpI7xieu", "Dg-QNyXEboQ", "Dg_W-mbRVa3", "Dg_UepsR9jU"]);
+  // Versiona somente a URL compartilhada para evitar miniaturas antigas em cache.
   const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) +
-    "/?ver=" + (refreshedPreviews.has(code) ? "2" : "1"), origin).href;
+    "/?ver=3", origin).href;
+  const plain = (value) => (value || "").replace(/\s+/g, " ").trim();
+  function shorten(value, length) {
+    const clean = plain(value);
+    if (clean.length <= length) return clean;
+    const boundary = clean.lastIndexOf(" ", length - 1);
+    return clean.slice(0, boundary > length / 2 ? boundary : length - 1) + "…";
+  }
+  function shareCopy(card, fallback) {
+    const paragraphs = (card.querySelector("p.caption")?.textContent || "")
+      .split(/\n\s*\n/).map(plain).filter(p =>
+        p && !/^(#|fonte[s]?:|cr[ée]dito[s]?:|foto[s]?:|v[íi]deo:)/i.test(p));
+    const title = card.dataset.cnShareTitle || shorten(fallback, 115);
+    const next = paragraphs.flatMap(p => p.split(/(?<=[.!?])\s+/))
+      .filter(sentence => sentence && !plain(title).replace(/…$/, "").includes(sentence)
+        && !sentence.startsWith(plain(title).replace(/…$/, "")));
+    const summary = card.dataset.cnShareSummary || shorten(next.slice(0, 2).join(" "), 200);
+    return {title, summary};
+  }
   function external(label, href) {
     const link = node("a", label);
     link.href = href;
@@ -107,7 +125,8 @@
     element.setAttribute("aria-label", label);
     return element;
   }
-  function addShare(parent, title, url, instagram, label, compact = false) {
+  function addShare(parent, title, url, instagram, label, compact = false, description = "") {
+    const message = [...new Set([plain(title), plain(description)].filter(Boolean))].join("\n\n");
     const details = node("div", "", "cn-share");
     details.setAttribute("role", "group");
     details.setAttribute("aria-label", label);
@@ -115,12 +134,12 @@
     const options = node("div", "", "cn-share-options");
     const status = node("p");
     status.setAttribute("role", "status");
-    options.append(icon(external("", "https://wa.me/?text=" + encodeURIComponent(url)), "wa", "WhatsApp"));
+    options.append(icon(external("", "https://wa.me/?text=" + encodeURIComponent(message + "\n\n" + url)), "wa", "WhatsApp"));
     if (originalUrl(instagram)) {
       options.append(icon(external("", instagram), "ig", "Instagram: abrir publicação original"));
     }
     options.append(icon(external("", "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)), "fb", "Facebook"));
-    options.append(icon(external("", "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title)), "tg", "Telegram"));
+    options.append(icon(external("", "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(message)), "tg", "Telegram"));
     async function copy(hint = "Link copiado.") {
       try {
         await navigator.clipboard.writeText(url);
@@ -139,7 +158,7 @@
       const native = icon(node("button"), "share", "Mais aplicativos");
       native.type = "button";
       native.addEventListener("click", async () => {
-        try { await navigator.share({title, url}); }
+        try { await navigator.share({title, text: message, url}); }
         catch (error) { if (error.name !== "AbortError") await copy(); }
       });
       options.append(native);
@@ -163,7 +182,12 @@
   const entry = document.querySelector("[data-cn-share-page]");
   if (entry) {
     const url = new URL(entry.dataset.cnSharePage, origin).href;
-    addShare(entry, entry.dataset.cnShareTitle || "Coelhonetando", url, "", "Compartilhar página", !!list);
+    const shareUrl = new URL(url);
+    const article = shareUrl.pathname.startsWith("/noticias/materia/");
+    if (article) shareUrl.searchParams.set("ver", "3");
+    const description = entry.dataset.cnShareSummary ||
+      (article ? document.querySelector('meta[property="og:description"]')?.content || "" : "");
+    addShare(entry, entry.dataset.cnShareTitle || "Coelhonetando", shareUrl.href, "", "Compartilhar página", !!list, description);
     const status = list?.querySelector("#status");
     if (status && status.parentElement === entry.parentElement) entry.parentElement.prepend(status);
   }
@@ -171,7 +195,7 @@
   for (const card of cards) {
     if (!codeValid(card.id)) continue;
     const heading = card.querySelector("h2");
-    const title = (heading?.textContent?.trim() || "Publicação do Coelhonetando").slice(0, 160);
+    const {title, summary: shareSummary} = shareCopy(card, heading?.textContent || "Publicação do Coelhonetando");
     const source = [...card.querySelectorAll("a[href]")].find((a) => originalUrl(a.href));
     if (list && heading && source) {
       heading.classList.add("cn-news-title");
@@ -196,7 +220,7 @@
       open.href = link.href;
       actions.append(open, fold);
       card.append(actions);
-      addShare(actions, title, link.href, source.href, "Compartilhar notícia", true);
+      addShare(actions, title, link.href, source.href, "Compartilhar notícia", true, shareSummary);
       if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches) {
         const thumb = node("a", "", "cn-news-feature");
         thumb.href = link.href;
@@ -212,7 +236,7 @@
         card.append(thumb);
       }
     } else {
-      addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");
+      addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia", false, shareSummary);
     }
   }
   function enhanceArticleImages() {
