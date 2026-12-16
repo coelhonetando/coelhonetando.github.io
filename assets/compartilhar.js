@@ -19,12 +19,33 @@
   .cn-share a:focus-visible,.cn-share button:focus-visible{outline:3px solid #3974d4;outline-offset:3px}
   .cn-share p{margin:.55rem 0;color:#515761;font-size:14px}
   .cn-share p:empty{display:none}
+  nav.cn-pagination{display:block;margin:24px 0 4px;padding:16px 0 0;border-top:1px solid #d8dce0;color:#202124}
+  .cn-pagination-controls,.cn-pagination-pages{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .cn-pagination-controls{justify-content:space-between;row-gap:10px}
+  .cn-pagination-pages{list-style:none;margin:10px 0 0;padding:0}
+  .cn-pagination-pages li{display:flex;align-items:center}
+  nav.cn-pagination a,.cn-pagination-current,.cn-pagination-disabled{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 9px;border:1px solid #cdd2d8;border-radius:6px;background:#fff;color:#163e6d;text-decoration:none;font-size:14px;font-weight:650}
+  .cn-pagination-current{background:#ffd32a;border-color:#d9a900;color:#171717}
+  .cn-pagination-disabled{color:#555b64;background:#eceff2}
+  .cn-pagination-status,.cn-pagination-more{font-size:14px;font-weight:600;color:#50565d}
+  .cn-pagination-more{padding-inline:2px}
+  nav.cn-pagination a:hover{border-color:#174780;text-decoration:underline}
+  nav.cn-pagination a:focus-visible{outline:2px solid #174780;outline-offset:2px}
+  .cn-view-choice{font:inherit;color:#202124;background:#fff;border:1px solid #d8dadd;border-radius:14px;padding:20px;max-width:min(420px,calc(100vw - 28px));width:420px;box-shadow:0 12px 42px #0003}
+  .cn-view-choice::backdrop{background:rgb(0 0 0 / 58%)}
+  .cn-view-choice h2{font-size:1.25rem;line-height:1.3;margin:0 0 14px}
+  .cn-choice-links{display:grid;gap:8px}
+  .cn-choice-links>a,.cn-choice-links>button{display:flex;align-items:center;justify-content:center;padding:8px 12px;min-height:44px;width:100%;border:1px solid #c9cbd0;border-radius:7px;background:white;color:#171717;text-decoration:none;text-align:center;cursor:pointer;font:inherit;font-weight:700}
+  .cn-choice-links>button[data-cn-stay]{background:#ffd32a;border-color:#ffd32a}
+  .cn-choice-links>button[data-cn-dismiss]{font-weight:500;border-color:transparent}
+  .cn-choice-links>a:focus-visible,.cn-choice-links>button:focus-visible{outline:2px solid #24549a;outline-offset:2px}
   article.cn-target{outline:3px solid #dba400;outline-offset:2px;scroll-margin-top:14px}
   `;
   document.head.append(style);
   const inPolls = /^\/enquetes(?:\/|$)/.test(location.pathname);
   const inNews = /^\/noticias(?:\/|$)/.test(location.pathname) || location.pathname === "/";
   for (const link of document.querySelectorAll('header nav a[href="/noticias/"], header nav a[href="/enquetes/"]')) {
+    if (link.closest(".cn-site-nav")) continue;
     const isPoll = link.getAttribute("href") === "/enquetes/";
     link.setAttribute("data-cn-section", isPoll ? "enquetes" : "noticias");
     if (isPoll ? inPolls : inNews) link.setAttribute("aria-current", location.pathname === link.getAttribute("href") ? "page" : "location");
@@ -120,6 +141,101 @@
     const source = [...card.querySelectorAll("a[href]")].find((a) => originalUrl(a.href));
     addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");
   }
+  // A prévia do WhatsApp abre a URL; a escolha aparece no próprio portal.
+  function offerArticleDestination() {
+    const match = /^\/noticias\/materia\/([A-Za-z0-9_-]{1,64})\/(?:index\.html)?$/.exec(location.pathname);
+    if (!match || !window.HTMLDialogElement?.prototype.showModal) return;
+    const cameFromPortal = document.referrer && new URL(document.referrer).origin === origin;
+    if (cameFromPortal) return;
+    const article = document.getElementById(match[1]);
+    const original = article && [...article.querySelectorAll("a[href]")].find((a) =>
+      originalUrl(a.href) && new URL(a.href).pathname.replace(/\/$/, "").split("/").pop() === match[1]);
+    if (!original) return;
+    const dialog = node("dialog", "", "cn-view-choice");
+    const title = node("h2", "Onde você quer ver?");
+    title.id = "cn-view-choice-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const controls = node("div", "", "cn-choice-links");
+    const stay = node("button", "Ver no site");
+    stay.type = "button";
+    stay.dataset.cnStay = "";
+    stay.autofocus = true;
+    const instagram = node("a", "Ver no Instagram");
+    instagram.href = original.href;
+    const close = node("button", "Fechar opções");
+    close.type = "button";
+    close.dataset.cnDismiss = "";
+    stay.addEventListener("click", () => {
+      dialog.close();
+      const media = article.querySelector("details.media");
+      if (media) media.open = true;
+    });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      const heading = article.querySelector("h2");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({preventScroll: true});
+      dialog.remove();
+    }, {once: true});
+    controls.append(stay, instagram, close);
+    dialog.append(title, controls);
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  offerArticleDestination();
+  function enhancePagination() {
+    const old = document.querySelector("main > section#posts")?.nextElementSibling;
+    if (!old?.matches("p")) return;
+    const children = [...old.children];
+    const values = children.map(el => Number(el.textContent.trim()));
+    if (values.length < 2 || !values.every((n, i) => n === i + 1)) return;
+    const pos = children.findIndex(el => el.matches("strong"));
+    if (pos < 0 || children.some((el, i) => i !== pos &&
+        (!el.matches("a[href]") || new URL(el.href).origin !== origin))) return;
+    const current = pos + 1;
+    const last = values.length;
+    const nav = node("nav", "", "cn-pagination");
+    nav.setAttribute("aria-label", "Paginação das notícias");
+    function control(value, label, rel) {
+      if (value < 1 || value > last) return node("span", label, "cn-pagination-disabled");
+      const link = node("a", label);
+      link.href = children[value - 1].href;
+      if (rel) link.rel = rel;
+      return link;
+    }
+    const controls = node("div", "", "cn-pagination-controls");
+    controls.append(control(current - 1, "‹ Anterior", "prev"),
+      node("span", "Página " + current + " de " + last, "cn-pagination-status"),
+      control(current + 1, "Próxima ›", "next"));
+    const list = node("ul", "", "cn-pagination-pages");
+    const visible = [...new Set([1, current - 1, current, current + 1, last]
+      .filter(n => n >= 1 && n <= last))].sort((a,b) => a-b);
+    let prev = 0;
+    for (const value of visible) {
+      if (value - prev > 1) {
+        const dots = node("li", "…", "cn-pagination-more");
+        dots.setAttribute("aria-hidden", "true");
+        list.append(dots);
+      }
+      const li = node("li");
+      if (value === current) {
+        const active = node("span", String(value), "cn-pagination-current");
+        active.setAttribute("aria-current", "page");
+        active.setAttribute("aria-label", "Página " + value + ", atual");
+        li.append(active);
+      } else {
+        const link = control(value, String(value));
+        link.setAttribute("aria-label", "Página " + value);
+        li.append(link);
+      }
+      list.append(li);
+      prev = value;
+    }
+    nav.append(controls, list);
+    old.replaceWith(nav);
+  }
+  enhancePagination();
+
   const requested = new URLSearchParams(location.search).get("post");
   if (!requested || !codeValid(requested) || !location.pathname.startsWith("/noticias/")) return;
   const show = (card) => {
