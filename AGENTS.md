@@ -8,6 +8,12 @@ Para toda arte, capa, carrossel ou vídeo do Coelhonetando, inclusive revisões,
 
 **Validação obrigatória antes da entrega:** abra o PNG exportado ou o primeiro quadro do vídeo em resolução integral, amplie o cabeçalho e compare com o original. Confirme margem visível entre a marca e as bordas, o título, o emoji e a mídia. Na versão destinada ao Instagram, confira também a prévia no formato escolhido e o recorte da grade/capa quando aplicável. Se qualquer parte ficar cortada, achatada ou coberta, corrija o recorte na origem ou o enquadramento, exporte novamente e repita a conferência. Não entregar nem publicar até passar nesta validação.
 
+## Títulos chamativos, claros e corretos — 16/12/2026
+
+Ganhar o clique com o detalhe que importa para o leitor, não com suspense artificial: colocar na arte o que muda, onde e para quem. Usar linguagem de conversa e verbos concretos. Em pautas de serviço, escrever o dia da semana junto das datas quando isso ajudar a pessoa a se programar. Incluir o motivo ou a ocasião quando forem confirmados e fizerem diferença. Preferir “podem abrir” a “vão abrir” quando o horário for opcional; preservar essa distinção mesmo ao encurtar.
+
+Antes de entregar, ler a chamada sem a legenda, como quem vê o post no celular: dá para entender o acontecimento de primeira? Conferir datas, dias da semana, horários, local e contexto na fonte. Não criar urgência, causalidade ou certeza que a apuração não sustenta. Exemplo: “Para as compras de Natal e Ano Novo, lojas de Coelho Neto podem abrir até as 18h nos sábados 19 e 26 de dezembro.”
+
 ## Duas fotos como padrão prioritário — 16/12/2026
 
 Nas artes fotográficas do Coelhonetando, preparar **sempre com duas fotos reais, nítidas, complementares e com autorização de uso verificada**. Essa é a preferência máxima, não uma opção reservada a títulos curtos. Buscar um segundo enquadramento ou uma segunda fonte relevante se a primeira busca só render uma imagem. Preferir dois recortes verticais lado a lado quando preservarem o assunto, com o separador do template, sem deformar a mídia ou encobrir a marca. Exemplo: no IPVA, usar uma foto de carros e outra de estrada, ou dois registros distintos de veículos. Nunca repetir a mesma foto, recorrer a banco de imagens genérico, inventar uma cena ou usar foto sem licença só para preencher espaço. Se não houver duas fotos adequadas após busca, informar o motivo e pedir autorização antes de entregar com apenas uma. Esta regra prevalece sobre orientações anteriores que tratavam duas fotos como opcionais.
