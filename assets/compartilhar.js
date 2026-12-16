@@ -60,7 +60,7 @@
   const origin = location.origin;
   const codeValid = (code) => /^[A-Za-z0-9_-]{1,64}$/.test(code);
   const originalUrl = (value) => /^https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(value);
-  const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) + "/", origin).href;
+  const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) + "/?ver=1", origin).href;
   function external(label, href) {
     const link = node("a", label);
     link.href = href;
@@ -145,8 +145,7 @@
   function offerArticleDestination() {
     const match = /^\/noticias\/materia\/([A-Za-z0-9_-]{1,64})\/(?:index\.html)?$/.exec(location.pathname);
     if (!match || !window.HTMLDialogElement?.prototype.showModal) return;
-    const cameFromPortal = document.referrer && new URL(document.referrer).origin === origin;
-    if (cameFromPortal) return;
+    if (document.getElementById("cn-article-choice") || location.hash === "#publicacao") return;
     const article = document.getElementById(match[1]);
     const original = article && [...article.querySelectorAll("a[href]")].find((a) =>
       originalUrl(a.href) && new URL(a.href).pathname.replace(/\/$/, "").split("/").pop() === match[1]);
