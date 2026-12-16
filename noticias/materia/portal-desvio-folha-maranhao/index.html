@@ -13,16 +13,26 @@
 <meta property="og:image" content="https://coelhonetando.com.br/noticias/capas/coelhonetando.jpg">
 <meta name="theme-color" content="#171717">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/navegacao.css?v=1">
+<link rel="stylesheet" href="/assets/navegacao.css?v=2">
 <script src="/assets/compartilhar.js?v=7" defer></script>
 <style>
+*,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#191919;font:17px/1.6 system-ui,sans-serif}
-main{max-width:760px;padding:clamp(16px,5vw,42px);margin:0 auto}
+main.cn-editorial-article,main.cn-editorial-article.cn-article-main{width:100%;max-width:760px;padding:clamp(18px,5vw,42px);margin:0 auto}
+main.cn-editorial-article article{min-width:0;padding:0;overflow-wrap:break-word}
+.cn-editorial-article h1{overflow-wrap:break-word}
+.cn-editorial-article .amount{white-space:nowrap}
 h1{font-size:clamp(29px,5.8vw,47px);line-height:1.12;margin:.4em 0}
 h2{font-size:1.2rem}a{color:#244d86}.kicker{color:#8a2020;font-weight:780;letter-spacing:.035em;font-size:.88rem}
 .hero{background:#171717;color:white;padding:clamp(20px,6vw,42px);border-radius:12px;border-bottom:5px solid #ffd32a;margin:1.5rem 0}
 .hero strong{display:block;color:#ffd32a;font-size:clamp(34px,8vw,63px);line-height:1.05;margin-bottom:.4rem}
 .time{color:#54585c;font-size:.92rem}.deck{font-size:1.17rem}
+@media(max-width:600px){
+  .cn-editorial-article h1{font-size:clamp(26px,7.3vw,34px);line-height:1.15}
+  .cn-editorial-article .deck{font-size:1.04rem}
+  .cn-editorial-article .hero{padding:19px}
+  .cn-editorial-article .hero strong{font-size:clamp(27px,8vw,44px)}
+}
 </style>
 </head>
 <body>
@@ -30,10 +40,10 @@ h2{font-size:1.2rem}a{color:#244d86}.kicker{color:#8a2020;font-weight:780;letter
 <a class="cn-site-home" href="/"><span class="cn-site-logo" aria-hidden="true">CN</span><span>Coelhonetando</span></a>
 <nav class="cn-site-nav" aria-label="Menu principal"><a href="/noticias/">Notícias</a><a href="/avisos/">Notificações</a></nav>
 </div></header>
-<main>
+<main class="cn-editorial-article">
 <article>
 <p class="kicker">🚨 INVESTIGAÇÃO NO MARANHÃO</p>
-<h1>Operação investiga desvio de pelo menos R$ 7,8 milhões da folha do Maranhão</h1>
+<h1>Operação investiga desvio de pelo menos <span class="amount">R$ 7,8 milhões</span> da folha do Maranhão</h1>
 <p class="deck">Uma auditoria apontou pagamentos irregulares, inclusive para pessoas sem vínculo com o Estado. Dois servidores foram afastados por ordem da Justiça.</p>
 <p class="time"><time datetime="2026-12-16">16 de dezembro de 2026</time> · Redação Coelhonetando</p>
 <div class="hero"><strong>R$ 7,8 milhões</strong>Prejuízo mínimo estimado pelos investigadores até agora</div>
