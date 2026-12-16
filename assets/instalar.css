@@ -1,0 +1,8 @@
+.cn-site-header .cn-site-nav a.cn-install-link{color:#ffd32a;font-weight:750;white-space:nowrap}
+.cn-site-header .cn-site-nav a[hidden],.cn-install-page [hidden]{display:none !important}
+.cn-install-page{width:min(100% - 2rem,40rem);margin:clamp(1.5rem,5vw,3rem) auto;padding:clamp(1rem,5vw,2rem);background:#fff;border:1px solid #dedfe2;border-radius:12px}
+.cn-install-page h1{font-size:clamp(1.7rem,5vw,2.25rem);line-height:1.16;margin:0 0 1rem}
+.cn-install-page h2{font-size:1.1rem;margin:1.25rem 0 .25rem}
+.cn-install-page p{margin:.35rem 0 .75rem}
+.cn-install-page button{min-height:44px;padding:.55rem 1rem;background:#ffd32a;color:#171717;border:0;border-radius:.5rem;font:inherit;font-weight:750;cursor:pointer}
+.cn-install-page :focus-visible{outline:3px solid #24549a;outline-offset:3px}
