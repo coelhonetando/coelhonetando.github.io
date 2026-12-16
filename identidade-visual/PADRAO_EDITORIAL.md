@@ -552,6 +552,8 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 ### Quebra de linha e largura dos títulos
 
+- Abrir a chamada pelo detalhe confirmado que mais importa ao público: o benefício, o que muda na prática ou o fato mais concreto. Deixar o anúncio, o nome do programa ou o contexto para completar a ideia. Em pauta de serviço, se a oferta começa em outros lugares ou depende de uma etapa, deixar isso claro no próprio card. Chamar atenção com informação, não com exagero, caixa alta extra ou emoji de urgência sem urgência real.
+
 - Medir a largura real do texto e do emoji na fonte do template, da margem esquerda oficial até a direita. Preencher naturalmente a largura disponível nas linhas, sem deixar degraus acentuados nem uma última linha com sobra de poucas palavras. Se a quebra automática ficar desequilibrada, reformular a chamada ou redistribuir as quebras entre trechos que fazem sentido, sem omitir fatos.
 - Manter o alinhamento à esquerda e a mesma margem inicial, inclusive nas linhas que seguem o emoji. Não justificar, esticar palavras, alterar fonte, reduzir margens ou forçar que todas as linhas terminem no mesmo ponto. Conferir a arte exportada no tamanho de leitura do celular.
 
