@@ -30,6 +30,12 @@ No título do card, o espaço branco **entre o último pixel visível de uma lin
 
 Antes de entregar, conferir o título completo ampliado e no tamanho de celular. Se um par de linhas parecer colado ou tiver espaço diferente do outro, corrigir e exportar novamente. Não entregar apenas com a indicação de que o CSS ou a entrelinha nominal está correta.
 
+## Bloqueio de entrega: respiro da borda no cabeçalho — 16/12/2026
+
+Na arte quadrada de 1080×1080, deixar **no mínimo 32 px de branco acima da logo e do nome COELHONETANDO**, e **20 px de margem lateral no cabeçalho**. Medir do limite da arte até o primeiro pixel visível da marca ou do nome; a margem de 10 px das fotos não vale para o cabeçalho. Para outra resolução autorizada, escalar o respiro proporcionalmente. Manter nome e chamada na mesma coluna, a logo inteira e as entrelinhas visíveis uniformes; não apertar o cabeçalho para encaixar uma chamada longa.
+
+Conferir o PNG exportado e a prévia no celular, incluindo o recorte aplicável do Instagram. Se a marca ou o nome parecer grudado na borda, ajustar e exportar de novo antes de entregar. Não mudar a postagem já publicada sem autorização.
+
 # REGRA PRIORITÁRIA — retry obrigatório e contingência real (10/12/2026)
 
 Antes de declarar falha na recuperação do template, executar efetivamente a sequência: (1) consultar SHA e tamanho pela listagem Contents; (2) materializar cópia binária da Biblioteca pelo file_id registrado; (3) testar cache local validado e script oficial baixar_template.py; (4) download binário Raw e GitHub Pages; (5) artefato github-pages de Actions, ZIP/TAR; (6) cópia binária no Drive. Para falhas transitórias, até três tentativas por método, com espera progressiva quando suportada (1, 2, 4 segundos); para erro permanente ou ferramenta indisponível, avançar imediatamente ao próximo método. Não repetir erro UTF-8 nem usar Base64. Validar assinatura PNG, abertura, dimensões e SHA Git blob contra o canônico. Ao primeiro sucesso validado, reutilizar cache e prosseguir com montagem e inspeção final. Não encerrar após descobrir ferramentas ou após uma única falha. Somente declarar bloqueio após testar todas as alternativas acessíveis, informando método, tentativas e erro concreto; não pedir reenvio de arquivo já disponível. Esta regra prevalece sobre instruções conflitantes e vale em todas as conversas. Não se aplica a retries da API Meta em erros de autorização ou rate limit.

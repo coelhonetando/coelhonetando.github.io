@@ -96,14 +96,16 @@ def main():
     canvas = Image.new("RGB",(W,H),"white")
     layout=cfg["approved_alignment"]
     m=layout["outer_margin_px"]
+    header_top = layout.get("header_top_margin_px", m + 4)
+    header_side = layout.get("header_side_margin_px", m)
     logo=ref.crop((46,41,196,189)).resize((layout["logo_size_px"],layout["logo_size_px"]),Image.Resampling.LANCZOS)
     name_font=ImageFont.truetype(a.fonte_negrito,layout["name_font_px"])
     tx=layout["text_x_px"]
-    canvas.paste(logo,(m,m))
+    canvas.paste(logo,(header_side,header_top))
 
     draw=ImageDraw.Draw(canvas)
-    draw.text((tx,m+4),"COELHONETANDO",font=name_font,fill=layout["text_color"],anchor="lt")
-    name_bottom=draw.textbbox((tx,m+4),"COELHONETANDO",font=name_font,anchor="lt")[3]
+    draw.text((tx,header_top),"COELHONETANDO",font=name_font,fill=layout["text_color"],anchor="lt")
+    name_bottom=draw.textbbox((tx,header_top),"COELHONETANDO",font=name_font,anchor="lt")[3]
     font=ImageFont.truetype(a.fonte,layout["body_font_px"])
     cf=ImageFont.truetype(a.fonte,layout["credit_font_px"])
     value=" ".join(a.texto.split())
@@ -139,7 +141,7 @@ def main():
         if line: rows.append(line)
         return rows
     indent=tile.width+8
-    rows=wrap(rest,font,W-m-tx,indent)
+    rows=wrap(rest,font,W-header_side-tx,indent)
     y=name_bottom+layout["name_title_gap_px"]
     gap_visible = layout.get("title_visible_line_gap_px", 20)
     bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, gap_visible)
@@ -148,7 +150,7 @@ def main():
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
     last_bottom = bounds[-1][1]
-    iy=max(m+layout["logo_size_px"],last_bottom,y+tile.height)+layout["title_image_gap_px"]
+    iy=max(header_top+layout["logo_size_px"],last_bottom,y+tile.height)+layout["title_image_gap_px"]
     h=credit_y-10-iy
     w=W-2*m
     if h<round(H*.50):

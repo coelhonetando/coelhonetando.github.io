@@ -55,7 +55,9 @@
     "text_x_px": 160,
     "emoji_size_px": 47,
     "text_color": "#000000",
-    "title_visible_line_gap_px": 20
+    "title_visible_line_gap_px": 20,
+    "header_top_margin_px": 32,
+    "header_side_margin_px": 20
   },
   "hashtag_count": 5
 }
