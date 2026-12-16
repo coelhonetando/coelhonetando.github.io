@@ -1,0 +1,26 @@
+name: Teste privado de notificação automática
+on:
+  push:
+    branches: [main]
+    paths: [avisos/teste-automatico/index.html]
+permissions:
+  contents: read
+concurrency:
+  group: coelhonetando-push-teste-privado
+  cancel-in-progress: false
+jobs:
+  teste:
+    if: github.repository == 'coelhonetando/coelhonetando.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar seleção e proteção contra duplicata
+        run: python3 -m unittest discover -s scripts -p test_notificar_novos_posts.py
+      - name: Esperar a publicação e avisar só a inscrição de teste
+        env:
+          ONESIGNAL_APP_API_KEY: ${{ secrets.ONESIGNAL_APP_API_KEY }}
+          CN_PUSH_TEST_SUBSCRIPTION_ID: ${{ secrets.CN_PUSH_TEST_SUBSCRIPTION_ID }}
+        run: python3 scripts/teste_push_automatico.py
