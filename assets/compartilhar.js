@@ -175,13 +175,17 @@
       addShare(actions, title, link.href, source.href, "Compartilhar notícia", true);
       if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches &&
           ["Dg-5kc3mJGS", "Dg-8m86SNxV", "Dg-Lg5zxK8U", "Dg-PA2WRqjH", "Dg-QNyXEboQ", "Dg-ZYhnRpPb", "Dg-a2n-xVGR", "Dg-gLnnkRYi", "Dg_MKuZkaXc", "Dg_No_KkfZF"].includes(card.id)) {
-        const preview = node("img", "", "cn-news-feature");
+        const thumb = node("a", "", "cn-news-feature");
+        thumb.href = link.href;
+        thumb.setAttribute("aria-label", "Abrir matéria em destaque");
+        thumb.hidden = true;
+        const preview = node("img");
         preview.alt = "";
         preview.decoding = "async";
-        preview.hidden = true;
-        preview.addEventListener("load", () => { preview.hidden = false; }, {once: true});
+        preview.addEventListener("load", () => { thumb.hidden = false; }, {once: true});
         preview.src = "/noticias/capas/" + encodeURIComponent(card.id) + ".jpg";
-        card.append(preview);
+        thumb.append(preview);
+        card.append(thumb);
       }
     } else {
       addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia");

@@ -59,3 +59,5 @@
   }
   .cn-news-index article:has(> .cn-news-feature:not([hidden])) > :not(.cn-news-feature) { grid-column: 1; }
 }
+
+.cn-news-feature img { display: block; width: 100%; height: 100%; object-fit: contain; }
