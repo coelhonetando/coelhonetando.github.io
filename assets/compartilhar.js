@@ -79,6 +79,8 @@
   };
   const origin = location.origin;
   const codeValid = (code) => /^[A-Za-z0-9_-]{1,64}$/.test(code);
+  // Por convenção, apenas artes integrais entram na visualização de imagens.
+  const fullCoverPath = (code) => "/noticias/capas/" + encodeURIComponent(code) + "-integral.jpg";
   const originalUrl = (value) => /^https:\/\/www\.instagram\.com\/(?:p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(value);
   const postLink = (code) => new URL("/noticias/materia/" + encodeURIComponent(code) + "/?ver=1", origin).href;
   function external(label, href) {
@@ -193,8 +195,7 @@
       actions.append(open, fold);
       card.append(actions);
       addShare(actions, title, link.href, source.href, "Compartilhar notícia", true);
-      if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches &&
-          ["Dg_W-mbRVa3", "Dg-5kc3mJGS", "Dg-8m86SNxV", "Dg-Lg5zxK8U", "Dg-PA2WRqjH", "Dg-QNyXEboQ", "Dg-ZYhnRpPb", "Dg-a2n-xVGR", "Dg-gLnnkRYi", "Dg_MKuZkaXc", "Dg_No_KkfZF"].includes(card.id)) {
+      if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches) {
         const thumb = node("a", "", "cn-news-feature");
         thumb.href = link.href;
         thumb.setAttribute("aria-label", "Abrir matéria em destaque");
@@ -203,8 +204,8 @@
         preview.alt = "";
         preview.decoding = "async";
         preview.addEventListener("load", () => { thumb.hidden = false; }, {once: true});
-        preview.src = "/noticias/capas/" + encodeURIComponent(card.id) +
-          (["Dg-QNyXEboQ", "Dg_W-mbRVa3"].includes(card.id) ? "-integral.jpg" : ".jpg");
+        preview.src = fullCoverPath(card.id);
+        preview.addEventListener("error", () => thumb.remove(), {once: true});
         thumb.append(preview);
         card.append(thumb);
       }
@@ -217,8 +218,30 @@
     const main = document.querySelector("main");
     if (!main) return;
     main.classList.add("cn-article-main");
-    for (const image of main.querySelectorAll("article img.foto")) {
-      if (!window.HTMLDialogElement?.prototype.showModal || !image.getAttribute("src")) continue;
+    for (const article of main.querySelectorAll("article[id]")) {
+      if (!codeValid(article.id)) continue;
+      const fullPath = fullCoverPath(article.id);
+      const legacy = article.querySelector("img.foto");
+      if (legacy && (legacy.getAttribute("src") === fullPath || legacy.hasAttribute("data-cn-cover-original"))) {
+        mountCover(legacy);
+        continue;
+      }
+      // Não ampliar uma miniatura que já chegou recortada. Se houver um
+      // original no acervo, só mostrá-lo depois de carregar com sucesso.
+      legacy?.remove();
+      const heading = article.querySelector("h2");
+      if (!heading) continue;
+      const image = node("img", "", "foto");
+      image.alt = "Arte da notícia publicada pelo Coelhonetando";
+      image.decoding = "async";
+      image.addEventListener("load", () => {
+        heading.after(image);
+        mountCover(image);
+      }, {once: true});
+      image.src = fullPath;
+    }
+    function mountCover(image) {
+      if (!window.HTMLDialogElement?.prototype.showModal) return;
       const trigger = node("button", "", "cn-cover-button");
       trigger.type = "button";
       trigger.setAttribute("aria-haspopup", "dialog");
@@ -280,11 +303,7 @@
     const close = node("button", "Fechar opções");
     close.type = "button";
     close.dataset.cnDismiss = "";
-    stay.addEventListener("click", () => {
-      dialog.close();
-      const media = article.querySelector("details.media");
-      if (media && !article.querySelector("img.foto")) media.open = true;
-    });
+    stay.addEventListener("click", () => dialog.close());
     close.addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
       const heading = article.querySelector("h2");
