@@ -1,8 +1,14 @@
 
-#cn-destaque [data-destaque-instagram]{border:1px solid #e0e2e7;border-left:4px solid #ffd32a;border-radius:14px;padding:clamp(14px,3vw,23px);background:#fff}
-#cn-destaque [data-destaque-instagram] small{display:block;font-size:.78rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#45494e}
-#cn-destaque [data-destaque-instagram] h2{font-size:clamp(1.19rem,3vw,1.62rem);line-height:1.24;margin:.4rem 0 .3rem}
-#cn-destaque [data-destaque-instagram] h2 a{color:#171717;text-decoration:none}
-#cn-destaque [data-destaque-instagram] h2 a:hover{text-decoration:underline}
-#cn-destaque [data-destaque-instagram] p{color:#4b535e;margin:.3rem 0 .5rem;font-size:.9rem}
-#cn-destaque [data-destaque-instagram] > a{display:inline-flex;align-items:center;min-height:44px;color:#173f72;font-weight:750}
+.cn-news-index #cn-destaque article{
+  box-sizing:border-box;display:grid;justify-items:start;gap:8px;margin:0;
+  background:#1b1a18;color:#fff;border:0;border-radius:16px;border-top:3px solid #ffd32a;
+  padding:clamp(17px,4.2vw,42px);
+}
+.cn-news-index #cn-destaque article small{display:block;color:#ffde64;font-size:.76rem;font-weight:830;letter-spacing:.09em;text-transform:uppercase}
+.cn-news-index #cn-destaque article h2{margin:0;font-size:clamp(1.37rem,4.2vw,2.7rem);line-height:1.11;letter-spacing:-.038em;max-width:34ch;text-wrap:pretty;overflow-wrap:anywhere}
+.cn-news-index #cn-destaque article h2 a{color:#fff;text-decoration:none}
+.cn-news-index #cn-destaque article h2 a:hover{text-decoration:underline;text-underline-offset:.15em}
+.cn-news-index #cn-destaque article p{color:#ddd8cd;margin:0;max-width:62ch;font-size:clamp(.82rem,1.7vw,.94rem)}
+.cn-news-index #cn-destaque article > a{display:inline-flex;align-items:center;min-height:44px;margin-top:3px;padding:0 11px;background:#ffd32a;border-radius:8px;color:#191919;font-size:.84rem;font-weight:800;text-decoration:none}
+.cn-news-index #cn-destaque article > a:hover{background:#ffe172}
+.cn-news-index #cn-destaque article :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:4px}

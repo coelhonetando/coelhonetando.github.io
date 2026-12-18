@@ -8,6 +8,12 @@
     document.head.append(menu);
   }
   if (document.querySelector("style[data-cn-share]")) return;
+  if (location.pathname.startsWith("/noticias/materia/") && !document.querySelector('link[href^="/assets/noticias.css"]')) {
+    const editorial = document.createElement("link");
+    editorial.rel = "stylesheet";
+    editorial.href = "/assets/noticias.css?v=2";
+    document.head.append(editorial);
+  }
   const style = document.createElement("style");
   style.setAttribute("data-cn-share", "");
   style.textContent = `
