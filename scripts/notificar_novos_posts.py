@@ -94,6 +94,56 @@ def portal_feed():
     raise ValueError('A versão publicada do portal ainda não está disponível.')
 
 
+def check_article(page, timeout):
+    """Do not notify for redirects, missing pages or network failures."""
+    def request(method):
+        req = Request(page, method=method, headers={'Cache-Control': 'no-cache'})
+        with open_api(req, timeout=timeout) as response:
+            return 'ok' if response.status == 200 and response.geturl() == page else 'resposta inesperada'
+    try:
+        try:
+            return request('HEAD')
+        except HTTPError as exc:
+            if exc.code not in (405, 501):
+                raise
+            return request('GET')
+    except HTTPError as exc:
+        return f'HTTP {exc.code}'
+    except (URLError, TimeoutError) as exc:
+        return type(exc).__name__
+
+
+def pages_to_notify(publications):
+    # A feed update can be visible before the corresponding article.
+    pending = [(post, '') for post in publications]
+    retry_until = None
+    for attempt, delay in enumerate((0, 6, 14)):
+        if not pending:
+            break
+        if attempt:
+            if retry_until is None:
+                retry_until = time.monotonic() + 45
+            remaining = retry_until - time.monotonic()
+            if remaining <= delay:
+                break
+            time.sleep(delay)
+        still_pending = []
+        for post, previous in pending:
+            _, code, _ = post
+            timeout = 12 if not attempt else min(5, retry_until - time.monotonic())
+            if timeout <= 0:
+                still_pending.append((post, previous))
+                continue
+            status = check_article(f'{SITE}/noticias/materia/{code}/', timeout)
+            if status == 'ok':
+                yield post, None
+            else:
+                still_pending.append((post, status))
+        pending = still_pending
+    for post, reason in pending:
+        yield post, reason
+
+
 def main():
     if os.getenv('CN_PUSH_START_AT', '') == '':
         print('Envio desativado: defina CN_PUSH_START_AT após o teste.')
@@ -111,17 +161,12 @@ def main():
     count = 0
     failed = False
     selected = sorted(select(feed, cutoff, now) + select(portal, cutoff, now, portal=True))
-    for _, code, body in selected:
-        message = payload(app_id, code, body)
-        page = message['web_url']
-        try:
-            with urlopen(Request(page, method='HEAD'), timeout=15) as response:
-                if response.status != 200 or response.geturl() != page:
-                    failed = True
-                    continue
-        except (URLError, TimeoutError):
+    for (_, code, body), deferred in pages_to_notify(selected):
+        if deferred:
+            print(f'Aviso adiado: {code} ({deferred}).', flush=True)
             failed = True
             continue
+        message = payload(app_id, code, body)
         req = Request(API, data=json.dumps(message).encode(),
                       headers={'Authorization': 'Key ' + value, 'Content-Type': 'application/json'},
                       method='POST')
