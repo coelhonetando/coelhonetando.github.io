@@ -38,29 +38,6 @@
   overflow: hidden;
 }
 .cn-news-card-actions > .cn-share { margin: 0; }
-.cn-news-feature { display: none; }
-@media (min-width: 850px) {
-  .cn-news-index #posts > article:has(> .cn-news-feature:not([hidden])) {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(190px,26%);
-    column-gap: 22px;
-    align-content: start;
-  }
-  .cn-news-feature {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: center;
-    width: 100%;
-    height: clamp(150px,19vw,218px);
-    object-fit: contain;
-    background: #f4f5f6;
-    border-radius: 5px;
-  }
-  .cn-news-index article:has(> .cn-news-feature:not([hidden])) > :not(.cn-news-feature) { grid-column: 1; }
-}
-
-.cn-news-feature img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* Vitrine editorial: uma entrada de destaque e uma lista fácil de percorrer. */
 body:has(.cn-news-index),body:has(.cn-article-main){background:#f7f6f2;color:#191919}
@@ -107,3 +84,18 @@ main.cn-article-main article > h2{font-size:clamp(1.48rem,4.9vw,2.3rem);line-hei
 main.cn-article-main article p.caption{font-size:clamp(1rem,1.7vw,1.105rem);line-height:1.69;color:#37332e;overflow-wrap:anywhere}
 main.cn-article-main article > h3{margin-top:1.45em;padding-top:.8em;border-top:1px solid #eeeae0}
 main.cn-article-main img.foto{border-radius:8px}
+
+/* Capas públicas ao lado de cada manchete, sem recortar a arte. */
+.cn-news-index #posts > article:has(> .cn-news-thumb) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(58px,18vw,96px);
+  column-gap:clamp(9px,2.1vw,16px);
+  align-content:start;
+}
+.cn-news-index #posts > article:has(> .cn-news-thumb) > :is(small,h2,.cn-news-excerpt) {grid-column:1}
+.cn-news-index #posts > article:has(> .cn-news-thumb) > .cn-news-card-actions {grid-column:1/-1}
+.cn-news-index .cn-news-thumb {
+  grid-column:2;grid-row:1/span 3;align-self:start;display:block;width:100%;
+  aspect-ratio:1;background:#f3f1eb;border-radius:8px;overflow:hidden;
+}
+.cn-news-index .cn-news-thumb img{display:block;width:100%;height:100%;object-fit:contain}

@@ -234,20 +234,19 @@
       actions.append(open, fold);
       card.append(actions);
       addShare(actions, title, link.href, source.href, "Compartilhar notícia", true, shareSummary);
-      if (list.hasAttribute("data-cn-first") && card === cards[0] && matchMedia("(min-width: 850px)").matches) {
-        const thumb = node("a", "", "cn-news-feature");
-        thumb.href = link.href;
-        thumb.setAttribute("aria-label", "Abrir matéria em destaque");
-        thumb.hidden = true;
-        const preview = node("img");
-        preview.alt = "";
-        preview.decoding = "async";
-        preview.addEventListener("load", () => { thumb.hidden = false; }, {once: true});
-        preview.src = fullCoverPath(card.id);
-        preview.addEventListener("error", () => thumb.remove(), {once: true});
-        thumb.append(preview);
-        card.append(thumb);
-      }
+      const thumb = node("a", "", "cn-news-thumb");
+      thumb.href = link.href;
+      thumb.setAttribute("aria-label", heading.textContent.trim());
+      const preview = node("img");
+      preview.alt = "";
+      preview.loading = "lazy";
+      preview.decoding = "async";
+      preview.width = 96;
+      preview.height = 96;
+      preview.addEventListener("error", () => thumb.remove(), {once: true});
+      thumb.append(preview);
+      card.prepend(thumb);
+      preview.src = "/noticias/capas/" + encodeURIComponent(card.id) + ".jpg";
     } else {
       addShare(card, title, postLink(card.id), source?.href || "", "Compartilhar notícia", false, shareSummary);
     }
