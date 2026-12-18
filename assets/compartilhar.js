@@ -1,9 +1,9 @@
 (() => {
   "use strict";
   // Mantém o mesmo menu nas matérias e nas páginas antigas do arquivo.
-  if (location.pathname.startsWith('/noticias/') && !document.querySelector('header[data-cn-menu="2"],script[data-cn-menu-loader]')) {
+  if (location.pathname.startsWith('/noticias/') && !document.querySelector('header[data-cn-menu="3"],script[data-cn-menu-loader]')) {
     const menu = document.createElement('script');
-    menu.src = '/assets/navegacao.js?v=1';
+    menu.src = '/assets/navegacao.js?v=2';
     menu.setAttribute('data-cn-menu-loader', '');
     document.head.append(menu);
   }
