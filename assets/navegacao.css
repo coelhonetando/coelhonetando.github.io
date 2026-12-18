@@ -1,88 +1,30 @@
+
 /* Cabeçalho compartilhado do Coelhonetando. */
-.cn-site-header {
-  background: #171717;
-  color: #fff;
-  border-bottom: 2px solid #ffd32a;
+.cn-site-header{background:#171717;color:#fff;border-bottom:2px solid #ffd32a}
+.cn-site-inner{box-sizing:border-box;width:min(100%,1120px);padding-inline:clamp(12px,3vw,24px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cn-site-header .cn-site-home{display:inline-flex;align-items:center;gap:10px;min-height:56px;max-width:100%;color:#fff;text-decoration:none;font:800 clamp(17px,4.7vw,22px)/1.15 system-ui,sans-serif;flex:none}
+.cn-site-logo{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:7px;background:#ffd32a;color:#171717;font-size:13px;font-weight:900}
+.cn-site-header .cn-site-nav{min-width:0;display:flex;align-items:stretch;flex-wrap:wrap;gap:0 14px;margin:0;padding:0;max-width:none}
+.cn-nav-secoes,.cn-nav-links{display:flex;min-width:0;align-items:stretch;flex-wrap:wrap;gap:0 clamp(3px,.8vw,10px)}
+.cn-site-header .cn-site-nav a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;margin:0;min-height:50px;padding:6px 5px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#ececec;text-decoration:none;font:650 .875rem/1.2 system-ui,sans-serif}
+.cn-site-header .cn-site-nav .cn-nav-links a{color:#e0e0e0;font-size:.8125rem}
+.cn-site-header .cn-site-nav a[aria-current]{border-bottom-color:#ffd32a;color:#fff;font-weight:800}
+.cn-site-header .cn-site-nav a:hover,.cn-site-header .cn-site-home:hover{color:#ffd32a}
+.cn-site-header .cn-site-nav a[hidden]{display:none!important}
+.cn-site-header .cn-site-nav a:focus-visible,.cn-site-header .cn-site-home:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:950px){
+  .cn-site-inner{flex-direction:column;align-items:stretch;gap:0}
+  .cn-site-home{align-self:flex-start}
+  .cn-site-header .cn-site-nav{border-top:1px solid #424242;gap:0 14px}
+  .cn-site-header .cn-site-nav a{min-height:44px}
 }
-.cn-site-inner {
-  box-sizing: border-box;
-  width: min(100%, 960px);
-  margin-inline: auto;
-  padding-inline: clamp(12px, 3vw, 24px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+@media(max-width:670px){
+  .cn-site-header .cn-site-nav{display:block}
+  .cn-nav-secoes,.cn-nav-links{display:grid;gap:0}
+  .cn-nav-secoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cn-nav-links{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #383838}
+  .cn-site-header .cn-site-nav a{min-width:0;max-width:100%;padding-inline:3px;overflow-wrap:break-word}
 }
-.cn-site-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  max-width: 100%;
-  color: inherit;
-  text-decoration: none;
-  font-size: clamp(17px, 4.7vw, 22px);
-  font-weight: 800;
-  line-height: 1.15;
-}
-.cn-site-logo {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
-  background: #ffd32a;
-  color: #171717;
-  font-size: 13px;
-  font-weight: 900;
-}
-.cn-site-nav {
-  min-width: 0;
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 2px clamp(12px, 3vw, 24px);
-  margin: 0;
-  padding: 0;
-  max-width: none;
-}
-.cn-site-header .cn-site-nav a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 3px;
-  min-height: 54px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: #e7e7e7;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-}
-.cn-site-header .cn-site-nav a[aria-current] {
-  border-bottom-color: #ffd32a;
-  color: #fff;
-  font-weight: 800;
-}
-.cn-site-header .cn-site-nav a:hover, .cn-site-home:hover { color: #ffd32a; }
-.cn-site-header .cn-site-nav a:focus-visible, .cn-site-home:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -3px;
-}
-@media (max-width: 600px) {
-  .cn-site-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .cn-site-home { align-self: flex-start; }
-  .cn-site-nav {
-    border-top: 1px solid #424242;
-    gap: 2px clamp(7px, 2.4vw, 16px);
-  }
-  .cn-site-header .cn-site-nav a { min-height: 44px; }
+@media(max-width:350px){
+  .cn-nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

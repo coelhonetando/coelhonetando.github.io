@@ -42,20 +42,7 @@
     }
   });
 
-  if (location.pathname.startsWith('/noticias/')) {
-    const nav = document.querySelector('.cn-site-nav');
-    if (nav) fetch('/avisos/config.json', {cache: 'no-store'}).then(response => {
-      if (!response.ok) throw Error();
-      return response.json();
-    }).then(({appId}) => {
-      if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(appId)) return;
-      const link = document.createElement('a');
-      link.href = '/avisos/';
-      link.textContent = '🔔 Notificações';
-      nav.append(link);
-    }).catch(() => {});
-  }
-
+  document.addEventListener('cn:nav-ready', update);
   update();
   if (window.isSecureContext && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch(() => {});
