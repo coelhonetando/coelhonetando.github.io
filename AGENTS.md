@@ -374,3 +374,7 @@ Quando o responsável perguntar se tem notícia agora, executar `python3 scripts
 ## Rodapé limpo nas artes com fotos
 
 Abaixo das fotos, não repetir o assunto do título nem rotular cada imagem quando o conteúdo já estiver claro. No post de biometria, por exemplo, não escrever “Bolsa Família” e “Biometria eleitoral” outra vez sob os painéis. Usar no máximo uma linha discreta de rodapé para créditos obrigatórios e, quando necessário, a indicação “Fotos ilustrativas”. Levar locais, contexto e créditos detalhados para a legenda; se a licença exigir atribuição na arte, mantê-la em uma linha. Não adicionar explicações, caixas, separadores extras nem faixas vazias para preencher o rodapé. Conferir o PNG em tamanho de celular antes de entregar.
+
+## Emoji no eixo do título e entrelinha óptica
+
+O emoji de categoria é o primeiro caractere da chamada, não um ícone pendurado fora da coluna nem um marcador de lista. Alinhar o começo visível do emoji, do nome COELHONETANDO e de todas as linhas seguintes no mesmo eixo esquerdo. Apenas a primeira linha reserva a largura do emoji e do espaço que o segue. A segunda e as demais voltam ao eixo do emoji; nunca recuar para alinhar embaixo da primeira palavra (“URGENTE”, “ALERTA” etc.). Conferir no PNG exportado em tamanho de celular: se o primeiro vão parecer maior, corrigir o espaçamento entre as massas visuais das letras, sem deixar descendentes, acentos ou emoji determinarem sozinhos a percepção do vão. Usar 20 px como referência de respiro e compensar quando necessário sem reduzir o corpo da fonte nem mudar o eixo.
