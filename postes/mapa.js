@@ -2,6 +2,9 @@ import {plain,validPoint,nearby,safeLink,queryFor,googleLink,googleEmbed,streets
 const by=id=>document.getElementById(id);
 const list=by('lista'),status=by('status'),finder=by('busca'),locate=by('localizar'),map=by('mapa');
 let all=[], streets=[], nearbyIds=[], active=null, summary='';
+const demoMode=new URLSearchParams(window.location.search).get('teste')==='1';
+const demoPin='-4.2576151,-43.0248395';
+function demoStreet(s){return demoMode && plain(s.rua).trim()==='avenida dos apostolos' && !validPoint(s);}
 const trusted={pdf:['drive.google.com'],wa:['wa.me','api.whatsapp.com']};
 function el(tag,t,cls){const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n;}
 function link(label,u,cl='secondary') {
@@ -10,17 +13,21 @@ function link(label,u,cl='secondary') {
 function button(label,click) {
   const b=el('button',label,'secondary');b.type='button'; b.addEventListener('click',click);return b;
 }
-function show(q,title,note,zoom){
+function show(q,title,note,zoom,linkLabel='Abrir no Google Maps'){
   const src=googleEmbed(q,zoom).href;
   by('map-title').textContent=title;
   by('map-detail').textContent=note;
   by('abrir-google').href=googleLink(q).href;
+  by('abrir-google').textContent=linkLabel;
   map.title=title;
   if(map.getAttribute('src')!==src)map.src=src;
   map.scrollIntoView({block:'nearest'});
 }
 function showStreet(s){
   show(queryFor(s),'Google Maps · '+s.rua,validPoint(s)?'Ponto de referência da rua, não de um poste.':'Busca por nome. O Google pode aproximar o endereço; não é um pino confirmado.',17);
+}
+function showDemo(){
+  show(demoPin,'Google Maps · Pino de teste','Demonstração em Coelho Neto. Este ponto não indica a posição da Avenida dos Apóstolos nem do poste 03.',17,'Abrir pino de teste no Google Maps');
 }
 function showPole(p){
   active=p.codigo;render(false);
@@ -60,6 +67,7 @@ function render(updateStatus=true){
     const controls=el('div',null,'actions');
     controls.append(button(validPoint(s)?'📍 Ver referência da rua':'Buscar rua no mapa',()=>showStreet(s)));
     controls.append(link(validPoint(s)?'Abrir rua no Google Maps':'Buscar no Google Maps',googleLink(queryFor(s))));
+    if(demoStreet(s))controls.append(button('📍 Ver pino de teste',showDemo));
     li.append(controls);
     if(poles.length){
       const items=el('ul',null,'poles');
@@ -106,4 +114,5 @@ try{
   if(!n)by('export-info').prepend('O KML fica disponível quando houver um pino confirmado. ');
   summary=streets.length+' '+(streets.length===1?'rua cadastrada':'ruas cadastradas')+' · '+all.length+' '+(all.length===1?'ficha de poste':'fichas de postes')+' · '+n+' '+(n===1?'pino confirmado':'pinos confirmados')+'.';
   render();
+  if(streets.some(demoStreet))showDemo();
 }catch{status.textContent='Não consegui carregar o cadastro. Tente atualizar a página.';}
