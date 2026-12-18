@@ -8,6 +8,10 @@ Para toda arte, capa, carrossel ou vídeo do Coelhonetando, inclusive revisões,
 
 **Validação obrigatória antes da entrega:** abra o PNG exportado ou o primeiro quadro do vídeo em resolução integral, amplie o cabeçalho e compare com o original. Confirme margem visível entre a marca e as bordas, o título, o emoji e a mídia. Na versão destinada ao Instagram, confira também a prévia no formato escolhido e o recorte da grade/capa quando aplicável. Se qualquer parte ficar cortada, achatada ou coberta, corrija o recorte na origem ou o enquadramento, exporte novamente e repita a conferência. Não entregar nem publicar até passar nesta validação.
 
+## Auditoria visual obrigatória da arte exportada
+
+Antes de entregar qualquer arte ou revisão, abra o arquivo final exportado e confira também em tamanho de celular. Veja se as imagens são nítidas e se o assunto é reconhecível de primeira, sem depender da legenda. Quando a fachada identificar um serviço, mantenha no enquadramento uma parte legível da placa ou outra identificação visível; se for só uma porta genérica, corrija o recorte ou troque a foto. Confira também título, ortografia, quebras e espaçamento, margens, marca integral, créditos e ausência de texto redundante. Corrija o que falhar, exporte de novo e repita a auditoria antes de entregar.
+
 ## Títulos chamativos, claros e corretos — 16/12/2026
 
 Ganhar o clique com o detalhe que importa para o leitor, não com suspense artificial: colocar na arte o que muda, onde e para quem. Usar linguagem de conversa e verbos concretos. Em pautas de serviço, escrever o dia da semana junto das datas quando isso ajudar a pessoa a se programar. Incluir o motivo ou a ocasião quando forem confirmados e fizerem diferença. Preferir “podem abrir” a “vão abrir” quando o horário for opcional; preservar essa distinção mesmo ao encurtar.
