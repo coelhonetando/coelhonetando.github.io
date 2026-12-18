@@ -23,7 +23,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method === 'GET' && request.destination === 'image' &&
       request.cache !== 'no-store' && !request.headers.has('range') &&
-      url.origin === self.location.origin && !url.search && COVER_PATH.test(url.pathname)) {
+      url.origin === self.location.origin && !url.search && COVER_PATH.test(url.pathname) &&
+      !url.pathname.endsWith('-integral.jpg')) {
     event.respondWith(getPublicCover(request));
     return;
   }
