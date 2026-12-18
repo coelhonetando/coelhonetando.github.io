@@ -18,6 +18,14 @@ Nas artes de notícia e serviço, preserve o cabeçalho oficial da marca e coloq
 
 ## Auditoria visual obrigatória da arte exportada
 
+Para capas quadradas comuns de notícia e serviço, execute [`scripts/auditar_arte.py`](scripts/auditar_arte.py) no JPEG/PNG **final**, antes de enviar ou publicar. Requer Python 3.9+, Pillow e Tesseract OCR (idioma `por` recomendado; `eng` serve só como apoio ao reconhecimento). Informe o título exato e as coordenadas reais de cada foto (`x0,y0,x1,y1`), medidas no arquivo ou vindas do gerador. Exemplo de uso:
+
+```sh
+python3 scripts/auditar_arte.py arte.jpg --titulo '⚠️ ALERTA: Título revisado' --foto 10,220,535,1070 --foto 545,220,1070,1070 --ficha auditoria.json --preparar
+```
+
+Abra a prévia de 360 px e a exportação; confirme cada item só depois de conferir de fato e registre fonte/crédito e tipo de cada foto na ficha. Execute o mesmo comando sem `--preparar`. Só entregue se retornar `APROVADA` (código 0). `REPROVADA` (1) ou `PENDENTE` (2) bloqueiam a entrega. Se exportar novamente, refaça a ficha: a aprovação vale só para o arquivo conferido. Uma ilustração genérica como a do copo, ou um bloco explicativo depois da imagem, deve ser reprovado, não justificado depois. O OCR ajuda a detectar discrepâncias e rodapé; não substitui revisão de português, nitidez, pertinência, verificação dos fatos e autorização de uso. Não invente validações, nem use esta ferramenta para aprovar exceções ao template ou outros formatos sem revisão própria.
+
 Antes de entregar qualquer arte ou revisão, abra o arquivo final exportado e confira também em tamanho de celular. Veja se as imagens são nítidas e se o assunto é reconhecível de primeira, sem depender da legenda. Quando a fachada identificar um serviço, mantenha no enquadramento uma parte legível da placa ou outra identificação visível; se for só uma porta genérica, corrija o recorte ou troque a foto. Confira também título, ortografia, quebras e espaçamento, margens, marca integral, créditos e ausência de texto redundante. Corrija o que falhar, exporte de novo e repita a auditoria antes de entregar.
 
 ## Títulos chamativos, claros e corretos — 16/12/2026
