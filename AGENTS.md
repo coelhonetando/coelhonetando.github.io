@@ -370,3 +370,7 @@ Se a pauta precisar de um vídeo e nenhum link específico tiver sido indicado, 
 ## Radar de notícias sob demanda
 
 Quando o responsável perguntar se tem notícia agora, executar `python3 scripts/radar_noticias.py --horas 2` e seguir o [fluxo do radar de notícias](identidade-visual/PADRAO_EDITORIAL.md#radar-de-notícias-sob-demanda). O radar roda sem chave, não publica e não substitui a busca local direta nem a verificação na origem. Se não for possível executar o script, consultar as fontes diretamente, sem esperar a próxima rodada de automação.
+
+## Rodapé limpo nas artes com fotos
+
+Abaixo das fotos, não repetir o assunto do título nem rotular cada imagem quando o conteúdo já estiver claro. No post de biometria, por exemplo, não escrever “Bolsa Família” e “Biometria eleitoral” outra vez sob os painéis. Usar no máximo uma linha discreta de rodapé para créditos obrigatórios e, quando necessário, a indicação “Fotos ilustrativas”. Levar locais, contexto e créditos detalhados para a legenda; se a licença exigir atribuição na arte, mantê-la em uma linha. Não adicionar explicações, caixas, separadores extras nem faixas vazias para preencher o rodapé. Conferir o PNG em tamanho de celular antes de entregar.
