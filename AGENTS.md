@@ -353,6 +353,8 @@ Consultar o [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#escuta-pú
 
 Para toda pauta do Coelhonetando que precisar de vídeo, pesquisar primeiro no YouTube, priorizando Shorts e o canal oficial ou autor original. Conferir se é a cena certa e enviar no chat o link direto do vídeo, separado da legenda, mesmo quando não houver download oficial. Para trechos de vídeos longos, indicar os tempos conferidos. Seguir as regras de autorização do [Padrão Editorial](identidade-visual/PADRAO_EDITORIAL.md#entregar-o-link-do-vídeo-original--11122026).
 
+**Entrega com vídeo e print:** em publicações de notícia com vídeo, entregar o vídeo e, separadamente, um print real e legível do trecho ou da fonte que ajude a comprovar a informação. Preservar contexto, identificação e crédito; ocultar dados pessoais desnecessários. O vídeo deve abrir diretamente na cena, nítida e visível desde o primeiro quadro, sem tela branca ou preta e sem fade vindo do vazio. O fundo branco do template pode permanecer, desde que a cena já esteja visível. Conferir no arquivo exportado o primeiro quadro, a capa e a legibilidade do print no celular antes de entregar.
+
 ## Radar de notícias sob demanda
 
 Quando o responsável perguntar se tem notícia agora, executar `python3 scripts/radar_noticias.py --horas 2` e seguir o [fluxo do radar de notícias](identidade-visual/PADRAO_EDITORIAL.md#radar-de-notícias-sob-demanda). O radar roda sem chave, não publica e não substitui a busca local direta nem a verificação na origem. Se não for possível executar o script, consultar as fontes diretamente, sem esperar a próxima rodada de automação.
