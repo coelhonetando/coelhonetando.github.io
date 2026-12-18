@@ -9,3 +9,11 @@ Verifique o acesso público à ficha e confirme se o link de WhatsApp pertence a
 Primeira ficha conferida: BS03AA, QR público fornecido pelo responsável. O PDF tem o botão de atendimento com o código, mas não tem link de coordenadas. O cadastro, portanto, não contém posição estimada.
 
 Testes: `node --test postes/dados.test.mjs`.
+
+## Google Maps e exportação
+
+A página exibe Google Maps. O cadastro separa as ruas dos postes; selecionar um item com coordenadas abre o ponto correspondente. Quando a posição de uma rua ainda não foi confirmada, o botão somente busca o nome da via e não declara os resultados do Google como dados do projeto.
+
+Registre uma referência confirmada de rua no arquivo `ruas.json`, com `rua`, `bairro`, `latitude` e `longitude`. Use o mesmo nome de rua e bairro da ficha para agrupar os postes. Não use a referência da rua como posição de um poste. Uma rua conhecida pelo cadastro mas sem referência confirmada é derivada automaticamente das fichas, sem copiar coordenadas dos postes.
+
+O CSV inclui as fichas e indica a situação das coordenadas. O KML exporta apenas pinos confirmados, em pastas separadas para ruas e postes. Importe o KML no Google My Maps para ver o conjunto no mesmo mapa. O mapa incorporado no site mostra um ponto selecionado por vez.

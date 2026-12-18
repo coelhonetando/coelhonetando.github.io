@@ -1,108 +1,109 @@
-import {plain,validPoint,nearby,safeLink} from './dados.mjs';
+import {plain,validPoint,nearby,safeLink,queryFor,googleLink,googleEmbed,streetsFrom,coordsKml,catalogCsv} from './dados.mjs?v=2';
 const by=id=>document.getElementById(id);
-const list=by('lista'),status=by('status'),finder=by('busca'),locate=by('localizar');
-const makers=new Map();
-let all=[], map=null, position=null, nearbyIds=[], active=null;
-const trusted={pdf:['drive.google.com'],gm:['www.google.com','maps.google.com','maps.app.goo.gl'],wa:['wa.me','api.whatsapp.com']};
+const list=by('lista'),status=by('status'),finder=by('busca'),locate=by('localizar'),map=by('mapa');
+let all=[], streets=[], nearbyIds=[], active=null, summary='';
+const trusted={pdf:['drive.google.com'],wa:['wa.me','api.whatsapp.com']};
 function el(tag,t,cls){const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n;}
 function link(label,u,cl='secondary') {
   const a=el('a',label,cl); a.href=u.href; a.target='_blank';a.rel='noopener noreferrer';return a;
 }
-function pdf(p){return safeLink(p.ficha, trusted.pdf);}
-function details(p,mini=false){
-  const box=el('div');box.append(el(mini?'strong':'h3','Poste '+p.numero+' · '+p.codigo));
-  box.append(el('p',[p.rua,p.bairro,p.cep&&'CEP '+p.cep].filter(Boolean).join(' · '),'place'));
-  if(Number.isInteger(p.lampadas)) box.append(el('p',p.lampadas+' '+(p.lampadas===1?'lâmpada':'lâmpadas'),'place'));
-  const controls=el('div',null,'actions'); const f=pdf(p);
-  if(f) controls.append(link('Abrir ficha',f));
-  const g=safeLink(p.mapa,trusted.gm);
-  if(g) controls.append(link('Abrir no Maps',g));
+function button(label,click) {
+  const b=el('button',label,'secondary');b.type='button'; b.addEventListener('click',click);return b;
+}
+function show(q,title,note,zoom){
+  const src=googleEmbed(q,zoom).href;
+  by('map-title').textContent=title;
+  by('map-detail').textContent=note;
+  by('abrir-google').href=googleLink(q).href;
+  map.title=title;
+  if(map.getAttribute('src')!==src)map.src=src;
+  map.scrollIntoView({block:'nearest'});
+}
+function showStreet(s){
+  show(queryFor(s),'Google Maps · '+s.rua,validPoint(s)?'Ponto de referência da rua, não de um poste.':'Busca por nome. O Google pode aproximar o endereço; não é um pino confirmado.',17);
+}
+function showPole(p){
+  active=p.codigo;render(false);
+  show(queryFor(p),'Google Maps · Poste '+p.numero+' ('+p.codigo+')','Pino do poste com localização confirmada.',19);
+}
+function details(p){
+  const li=el('li',null,'pole');
+  if(active===p.codigo)li.classList.add('is-selected');
+  li.append(el('h4','Poste '+p.numero+' · '+p.codigo));
+  if(nearbyIds.includes(p.codigo))li.append(el('span','Perto de você','tag'));
+  if(!validPoint(p))li.append(el('p','Posição exata ainda não confirmada.','place'));
+  if(Number.isInteger(p.lampadas))li.append(el('p',p.lampadas+' '+(p.lampadas===1?'lâmpada':'lâmpadas'),'place'));
+  const controls=el('div',null,'actions');const f=safeLink(p.ficha,trusted.pdf);
+  if(f)controls.append(link('Abrir ficha',f));
+  if(validPoint(p)){
+    controls.append(button('📍 Ver pino do poste',()=>showPole(p)));
+    controls.append(link('Abrir poste no Google Maps',googleLink(queryFor(p))));
+  }
   const w=safeLink(p.whatsapp,trusted.wa);
-  if(w) controls.append(link('Avisar no WhatsApp',w,'action'));
-  if(!mini && map && validPoint(p)){
-    const b=el('button','Ver no mapa','secondary');b.type='button';b.onclick=()=>select(p,true);controls.append(b);
-  }
+  if(w)controls.append(link('Avisar no WhatsApp',w,'action'));
   for(const qr of p.qrs||[]){
-    const l=safeLink(qr.url,trusted.pdf);
-    if(l&&l.href!==f?.href) controls.append(link('Ficha: '+qr.lado,l));
+    const href=safeLink(qr.url,trusted.pdf);
+    if(href&&href.href!==f?.href)controls.append(link('Ficha: '+qr.lado,href));
   }
-  if(controls.children.length)box.append(controls);
-  return box;
+  li.append(controls);return li;
 }
-function select(p, jump=false) {
-  active=p.codigo;
-  for(const item of list.children)item.classList.toggle('is-selected',item.dataset.code===active);
-  if(jump && map && validPoint(p)){
-    map.setView([p.latitude,p.longitude],18);
-    makers.get(p.codigo)?.openPopup();
-    by('mapa').scrollIntoView({block:'nearest'});
-  }
-}
-function render(){
-  const q=plain(finder.value.trim()); const visible=all.filter(p=>plain([p.codigo,p.numero,p.rua,p.bairro,p.cep].join(' ')).includes(q));
-  const sorted=[...visible].sort((a,b)=>(nearbyIds.includes(b.codigo)?1:0)-(nearbyIds.includes(a.codigo)?1:0));
-  list.replaceChildren();
-  for(const m of makers.values())m.remove();
-  for(const p of sorted){
-    const li=el('li',null,'pole');li.dataset.code=p.codigo;if(active===p.codigo)li.classList.add('is-selected');
-    li.append(details(p));
-    if(nearbyIds.includes(p.codigo))li.append(el('span','Perto de você','tag'));
-    if(!validPoint(p))li.append(el('p','Posição exata ainda não confirmada.','place'));
-    list.append(li);
-    if(map && validPoint(p)){
-      if(!makers.has(p.codigo)){
-        const icon=L.divIcon({className:'map-pin',html:p.numero,iconSize:[34,34],iconAnchor:[17,17]});
-        makers.set(p.codigo,L.marker([p.latitude,p.longitude],{icon,title:'Poste '+p.codigo,alt:'Poste '+p.codigo}).bindPopup(details(p,true)).on('click',()=>select(p)));
-      }
-      makers.get(p.codigo).addTo(map);
+function render(updateStatus=true){
+  const q=plain(finder.value.trim());
+  list.replaceChildren();let count=0;
+  for(const s of streets){
+    const streetMatch=plain([s.rua,s.bairro].join(' ')).includes(q);
+    const poles=s.postes.filter(p=>streetMatch||plain([p.codigo,p.numero,p.cep].join(' ')).includes(q));
+    if(!streetMatch&&!poles.length)continue;
+    count++;
+    const li=el('li',null,'street');li.append(el('h3',s.rua));
+    li.append(el('p',s.bairro,'place'));
+    const controls=el('div',null,'actions');
+    controls.append(button(validPoint(s)?'📍 Ver referência da rua':'Buscar rua no mapa',()=>showStreet(s)));
+    controls.append(link(validPoint(s)?'Abrir rua no Google Maps':'Buscar no Google Maps',googleLink(queryFor(s))));
+    li.append(controls);
+    if(poles.length){
+      const items=el('ul',null,'poles');
+      [...poles].sort((a,b)=>Number(nearbyIds.includes(b.codigo))-Number(nearbyIds.includes(a.codigo))).forEach(p=>items.append(details(p)));
+      li.append(items);
     }
+    list.append(li);
   }
-  if(!sorted.length)list.append(el('li',q?'Nenhum poste encontrado.':'Ainda não há fichas disponíveis.'));
-  if(q) status.textContent=visible.length+' '+(visible.length===1?'resultado':'resultados')+'.';
+  if(!count)list.append(el('li',q?'Nenhuma rua ou poste encontrado.':'Ainda não há fichas disponíveis.'));
+  if(updateStatus)status.textContent=q?count+' '+(count===1?'rua encontrada.':'ruas encontradas.'):summary;
 }
-function mapUnavailable(){
-  if(!map)by('mapa').hidden=true;
-  by('erro-mapa').hidden=false;
+function download(contents,mime,filename){
+  const url=URL.createObjectURL(new Blob([contents],{type:mime}));const a=el('a');a.href=url;a.download=filename;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function bootMap(){
-  if(!window.L){mapUnavailable();return;}
-  try{
-    map=L.map('mapa',{scrollWheelZoom:false}).setView([-4.253,-43.012],13);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).on('tileerror',()=>{by('erro-mapa').hidden=false;}).addTo(map);
-    const points=all.filter(validPoint);
-    if(points.length===1)map.setView([points[0].latitude,points[0].longitude],17);
-    if(points.length>1)map.fitBounds(points.map(p=>[p.latitude,p.longitude]),{padding:[26,26],maxZoom:17});
-  }catch{map=null;mapUnavailable();}
-}
-finder.addEventListener('input',render);
+finder.addEventListener('input',()=>render());
+by('exportar-csv').addEventListener('click',()=>download(catalogCsv(streets,all),'text/csv;charset=utf-8','cadastro-ruas-postes-coelho-neto.csv'));
+by('exportar-kml').addEventListener('click',()=>download(coordsKml(streets,all),'application/vnd.google-earth.kml+xml','pinos-coelho-neto.kml'));
 locate.addEventListener('click',()=>{
   if(!navigator.geolocation){status.textContent='O navegador não disponibilizou a localização. Busque por rua ou código.';return;}
   if(!all.some(validPoint)){status.textContent='Ainda não há postes com coordenadas confirmadas para comparar com sua localização.';return;}
   locate.disabled=true;status.textContent='Buscando sua localização…';
   navigator.geolocation.getCurrentPosition(({coords})=>{
-    locate.disabled=false; finder.value='';
+    locate.disabled=false;finder.value='';
     const r=nearby(coords,all,coords.accuracy);
-    nearbyIds=r.picks.map(({p})=>p.codigo); active=r.picks[0]?.p.codigo??null;
-    render();
-    if(r.kind==='imprecise') {status.textContent='O GPS está impreciso. Tente em local aberto ou busque por rua ou código.';return;}
+    nearbyIds=r.picks.map(({p})=>p.codigo);active=r.picks[0]?.p.codigo??null;
+    render(false);
+    if(r.kind==='imprecise'){status.textContent='O GPS está impreciso. Tente em local aberto ou busque por rua ou código.';return;}
     if(r.kind==='none'){status.textContent='Nenhum poste cadastrado foi encontrado a até 150 m de você.';return;}
-    if(r.kind==='multiple') status.textContent='Há mais de um poste perto de você. Compare a numeração com a placa.';
-    if(r.kind==='nearest'){
-      const {p,d}=r.picks[0];
-      status.textContent='Mais próximo no cadastro: poste '+p.numero+' ('+p.codigo+'), a cerca de '+Math.round(d)+' m. Confira a placa.';
-      if(map){position?.remove();position=L.circleMarker([coords.latitude,coords.longitude],{radius:7,color:'#1c5dbb',fillOpacity:.65}).bindTooltip('Sua posição aproximada').addTo(map);map.fitBounds([[coords.latitude,coords.longitude],[p.latitude,p.longitude]],{padding:[45,45],maxZoom:18});}
-    }
+    if(r.kind==='multiple'){status.textContent='Há mais de um poste perto de você. Compare a numeração com a placa.';return;}
+    const {p,d}=r.picks[0];showPole(p);
+    status.textContent='Mais próximo no cadastro: poste '+p.numero+' ('+p.codigo+'), a cerca de '+Math.round(d)+' m. Confira a placa.';
   },err=>{locate.disabled=false;status.textContent=err.code===1?'Acesso à localização não autorizado. Você ainda pode buscar por rua ou código.':'Não consegui obter a localização. Confira o GPS ou busque por rua ou código.';},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
 });
 try{
-  const r=await fetch('./postes.json');
-  if(!r.ok)throw Error('cadastro indisponível');
-  const data=await r.json();
-  all=[...new Map(data.filter(p=>typeof p.codigo==='string'&&/^[A-Z0-9-]{1,32}$/.test(p.codigo)&&typeof p.numero==='string'&&/^\d{1,8}$/.test(p.numero)).map(p=>[p.codigo,p])).values()];
-  bootMap();render();
-  const n=all.filter(validPoint).length;
+  const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('cadastro indisponível');return r.json();};
+  const [poles,roads]=await Promise.all([get('./postes.json'),get('./ruas.json').catch(()=>[])]);
+  all=[...new Map(poles.filter(p=>typeof p.rua==='string'&&typeof p.codigo==='string'&&/^[A-Z0-9-]{1,32}$/.test(p.codigo)&&typeof p.numero==='string'&&/^\d{1,8}$/.test(p.numero)).map(p=>[p.codigo,p])).values()];
+  streets=streetsFrom(all,roads);
+  const n=all.filter(validPoint).length+streets.filter(validPoint).length;
   by('sem-pinos').hidden=n>0;
-  status.textContent=n+' '+(n===1?'poste no mapa':'postes no mapa')+' · '+all.length+' '+(all.length===1?'ficha disponível':'fichas disponíveis')+'.';
-}catch{status.textContent='Não consegui carregar o cadastro. Tente atualizar a página.';mapUnavailable();}
+  by('exportar-csv').disabled=!streets.length;
+  by('exportar-kml').disabled=!n;
+  if(!n)by('export-info').prepend('O KML fica disponível quando houver um pino confirmado. ');
+  summary=streets.length+' '+(streets.length===1?'rua cadastrada':'ruas cadastradas')+' · '+all.length+' '+(all.length===1?'ficha de poste':'fichas de postes')+' · '+n+' '+(n===1?'pino confirmado':'pinos confirmados')+'.';
+  render();
+}catch{status.textContent='Não consegui carregar o cadastro. Tente atualizar a página.';}

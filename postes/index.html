@@ -8,10 +8,8 @@
 <title>Mapa dos Postes | Coelhonetando</title>
 <link rel="canonical" href="https://coelhonetando.com.br/postes/">
 <link rel="stylesheet" href="/assets/navegacao.css?v=1">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
-<link rel="stylesheet" href="./mapa.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
-<script src="./mapa.js" type="module"></script>
+<link rel="stylesheet" href="./mapa.css?v=2">
+<script src="./mapa.js?v=2" type="module"></script>
 </head>
 <body>
 <header class="cn-site-header"><div class="cn-site-inner">
@@ -33,13 +31,17 @@
   </section>
   <div class="layout">
     <section class="map-panel" aria-label="Mapa interativo">
-      <div id="mapa" aria-label="Mapa dos postes cadastrados"></div>
-      <p id="sem-pinos" class="map-note" hidden>Nenhum ponto exato foi confirmado ainda. Consulte as fichas disponíveis na lista.</p>
-      <p id="erro-mapa" class="map-note" hidden>O mapa não carregou. A lista de postes continua disponível.</p>
+      <div class="map-head"><h2 id="map-title">Google Maps · Coelho Neto</h2><p id="map-detail">Visão geral da cidade, não a posição de um poste.</p><div class="actions"><a id="abrir-google" class="secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Coelho%20Neto%2C%20Maranh%C3%A3o%2C%20Brasil" rel="noopener noreferrer" target="_blank">Abrir no Google Maps</a></div></div>
+      <iframe id="mapa" title="Google Maps de Coelho Neto" src="https://www.google.com/maps?q=Coelho+Neto%2C+Maranh%C3%A3o%2C+Brasil&amp;z=14&amp;output=embed&amp;hl=pt-BR" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p id="sem-pinos" class="map-note" hidden>Ainda não há pinos confirmados. Você pode pesquisar a rua pelo nome no Google Maps. Essa busca não indica a posição do poste.</p>
+      <div class="map-head">
+        <div class="actions"><button type="button" id="exportar-csv" class="secondary" disabled>Baixar cadastro (CSV)</button><button type="button" id="exportar-kml" class="secondary" disabled>Baixar pinos (KML)</button></div>
+        <p class="coverage" id="export-info">Pinos com coordenadas confirmadas podem ser importados no <a href="https://mymaps.google.com/" target="_blank" rel="noopener noreferrer">Google My Maps</a>.</p>
+      </div>
     </section>
     <section class="catalog" aria-labelledby="lista-titulo">
-      <h2 id="lista-titulo">Postes cadastrados</h2>
-      <p class="coverage">O mapa mostra apenas postes com posição confirmada. Ainda não cobre a cidade inteira.</p>
+      <h2 id="lista-titulo">Ruas e postes cadastrados</h2>
+      <p class="coverage">Selecione uma rua ou um poste na lista. A busca pelo nome da rua não substitui o pino exato.</p>
       <ul id="lista"></ul>
       <noscript><p>Ative o JavaScript para consultar o mapa e a lista.</p></noscript>
     </section>
