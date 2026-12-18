@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="Consulte os postes já cadastrados em Coelho Neto, Maranhão. Encontre o número, a rua e a ficha de referência.">
+<title>Mapa dos Postes | Coelhonetando</title>
+<link rel="canonical" href="https://coelhonetando.com.br/postes/">
+<link rel="stylesheet" href="/assets/navegacao.css?v=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="./mapa.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+<script src="./mapa.js" type="module"></script>
+</head>
+<body>
+<header class="cn-site-header"><div class="cn-site-inner">
+  <a class="cn-site-home" href="/"><span class="cn-site-logo" aria-hidden="true">CN</span><span>Coelhonetando</span></a>
+  <nav class="cn-site-nav" aria-label="Menu principal"><a href="/noticias/">Notícias</a><a href="/enquetes/">Enquetes</a><a href="/postes/" aria-current="page">Mapa dos Postes</a></nav>
+</div></header>
+<main>
+  <section class="intro" aria-labelledby="tit">
+    <span class="overline">SERVIÇO LOCAL · COELHO NETO, MARANHÃO</span>
+    <h1 id="tit">Mapa dos Postes</h1>
+    <p>Quer saber o nome da rua ou informar uma lâmpada apagada? Encontre o número e a ficha do poste sem precisar escanear a placa.</p>
+  </section>
+  <section class="toolbar" aria-label="Buscar um poste">
+    <label for="busca">Rua, bairro, número ou código</label>
+    <div class="controls"><input id="busca" type="search" placeholder="Ex.: Avenida dos Apóstolos ou BS03AA" autocomplete="off">
+    <button type="button" id="localizar">Usar minha localização</button></div>
+    <p class="privacy">A localização só é usada ao tocar no botão, para comparar com os postes cadastrados. O portal não armazena sua posição.</p>
+    <p id="status" role="status">Carregando o cadastro…</p>
+  </section>
+  <div class="layout">
+    <section class="map-panel" aria-label="Mapa interativo">
+      <div id="mapa" aria-label="Mapa dos postes cadastrados"></div>
+      <p id="sem-pinos" class="map-note" hidden>Nenhum ponto exato foi confirmado ainda. Consulte as fichas disponíveis na lista.</p>
+      <p id="erro-mapa" class="map-note" hidden>O mapa não carregou. A lista de postes continua disponível.</p>
+    </section>
+    <section class="catalog" aria-labelledby="lista-titulo">
+      <h2 id="lista-titulo">Postes cadastrados</h2>
+      <p class="coverage">O mapa mostra apenas postes com posição confirmada. Ainda não cobre a cidade inteira.</p>
+      <ul id="lista"></ul>
+      <noscript><p>Ative o JavaScript para consultar o mapa e a lista.</p></noscript>
+    </section>
+  </div>
+  <p class="footnote">Iniciativa de serviço do Coelhonetando. O link de atendimento é o que consta na ficha do projeto Cidade Conectada. Confira o código físico antes de informar a ocorrência.</p>
+</main>
+</body>
+</html>
