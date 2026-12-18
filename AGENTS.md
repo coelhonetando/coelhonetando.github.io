@@ -8,6 +8,10 @@ Para toda arte, capa, carrossel ou vídeo do Coelhonetando, inclusive revisões,
 
 **Validação obrigatória antes da entrega:** abra o PNG exportado ou o primeiro quadro do vídeo em resolução integral, amplie o cabeçalho e compare com o original. Confirme margem visível entre a marca e as bordas, o título, o emoji e a mídia. Na versão destinada ao Instagram, confira também a prévia no formato escolhido e o recorte da grade/capa quando aplicável. Se qualquer parte ficar cortada, achatada ou coberta, corrija o recorte na origem ou o enquadramento, exporte novamente e repita a conferência. Não entregar nem publicar até passar nesta validação.
 
+## Escolha da foto antes de montar a arte
+
+Prefira uma imagem real, autorizada, nítida, bem iluminada, com resolução adequada e de preferência de Coelho Neto ou da região, quando fizer sentido. A foto precisa ajudar a entender a notícia e funcionar no enquadramento final, não só no arquivo original. Escolha pela qualidade da composição e pela clareza do assunto, não pela primeira opção disponível. Para uma unidade de saúde, prefira uma fachada reconhecível com placa legível e contexto do prédio; não use um enquadramento que mostre só a porta ou dependa de texto adicionado para identificar o local. Compare alternativas e troque a foto se o recorte não preservar o assunto ou ficar pouco atraente. Identifique na legenda a origem e o local de fotos ilustrativas de fora, sem sugerir que retratam Coelho Neto.
+
 ## Auditoria visual obrigatória da arte exportada
 
 Antes de entregar qualquer arte ou revisão, abra o arquivo final exportado e confira também em tamanho de celular. Veja se as imagens são nítidas e se o assunto é reconhecível de primeira, sem depender da legenda. Quando a fachada identificar um serviço, mantenha no enquadramento uma parte legível da placa ou outra identificação visível; se for só uma porta genérica, corrija o recorte ou troque a foto. Confira também título, ortografia, quebras e espaçamento, margens, marca integral, créditos e ausência de texto redundante. Corrija o que falhar, exporte de novo e repita a auditoria antes de entregar.
