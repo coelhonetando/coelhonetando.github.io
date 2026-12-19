@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+  // Também cobre páginas de matérias geradas e botões adicionados depois.
+  if (!document.querySelector('script[src^="/assets/instagram-links.js"]')) {
+    const appLinks = document.createElement("script");
+    appLinks.src = "/assets/instagram-links.js?v=1";
+    document.head.append(appLinks);
+  }
   // Mantém o mesmo menu nas matérias e nas páginas antigas do arquivo.
   if (location.pathname.startsWith('/noticias/') && !document.querySelector('header[data-cn-menu="3"],script[data-cn-menu-loader]')) {
     const menu = document.createElement('script');
