@@ -1,11 +1,29 @@
 (() => {
   "use strict";
-  if (document.querySelector('header[data-cn-menu="3"]')) return;
+  function setupDrawer(header) {
+    const drawer = header.querySelector('.cn-mobile-menu');
+    const trigger = drawer?.querySelector('summary');
+    if (!trigger || drawer.dataset.cnDrawerReady) return;
+    drawer.dataset.cnDrawerReady = 'true';
+    const screen = matchMedia('(max-width:950px)');
+    drawer.addEventListener('toggle', () => {
+      trigger.setAttribute('aria-label', drawer.open ? 'Fechar menu' : 'Abrir menu');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !drawer.open || !screen.matches) return;
+      drawer.open = false;
+      trigger.focus();
+    });
+    screen.addEventListener('change', event => { if (!event.matches) drawer.open = false; });
+    trigger.setAttribute('aria-label', drawer.open ? 'Fechar menu' : 'Abrir menu');
+  }
+  const current = document.querySelector('header[data-cn-menu="3"]');
+  if (current) { setupDrawer(current); return; }
   const old = document.querySelector('body > header');
   if (!old || !old.querySelector('nav')) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/assets/navegacao.css?v=4';
+  css.href = '/assets/navegacao.css?v=5';
   document.head.append(css);
   const template = document.createElement('template');
   template.innerHTML = "<header class=\"cn-site-header\" data-cn-menu=\"3\"><div class=\"cn-site-inner\"><a class=\"cn-site-home\" href=\"/\" aria-label=\"Coelhonetando, página inicial\"><span class=\"cn-site-logo\" aria-hidden=\"true\">CN</span><span>Coelhonetando</span></a><nav class=\"cn-site-nav cn-nav-desktop\" aria-label=\"Menu principal\"><div class=\"cn-nav-secoes\"><a href=\"/noticias/\">Notícias</a><a href=\"/enquetes/\">Enquetes</a><a href=\"/postes/\">Mapa dos Postes</a></div><div class=\"cn-nav-links\"><a href=\"/avisos/\">Notificações</a><a href=\"/sugerir/\">Sugerir tema</a><a href=\"https://www.instagram.com/coelhonetando/\">Instagram</a><a href=\"/instalar/\" class=\"cn-install-link\" data-cn-install-site>Instalar app</a></div></nav><details class=\"cn-mobile-menu\"><summary><span class=\"cn-menu-icon\" aria-hidden=\"true\"></span><span>Menu</span></summary><nav class=\"cn-site-nav cn-nav-mobile\" aria-label=\"Menu principal\"><div class=\"cn-nav-secoes\"><a href=\"/noticias/\">Notícias</a><a href=\"/enquetes/\">Enquetes</a><a href=\"/postes/\">Mapa dos Postes</a></div><div class=\"cn-nav-links\"><a href=\"/avisos/\">Notificações</a><a href=\"/sugerir/\">Sugerir tema</a><a href=\"https://www.instagram.com/coelhonetando/\">Instagram</a><a href=\"/instalar/\" class=\"cn-install-link\" data-cn-install-site>Instalar app</a></div></nav></details></div></header>";
@@ -19,5 +37,6 @@
   if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)
     updated.querySelectorAll('[data-cn-install-site]').forEach(install => { install.hidden = true; });
   old.replaceWith(updated);
+  setupDrawer(updated);
   document.dispatchEvent(new Event('cn:nav-ready'));
 })();

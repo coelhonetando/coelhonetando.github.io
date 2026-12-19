@@ -9,7 +9,7 @@
   // Mantém o mesmo menu nas matérias e nas páginas antigas do arquivo.
   if (location.pathname.startsWith('/noticias/') && !document.querySelector('header[data-cn-menu="3"],script[data-cn-menu-loader]')) {
     const menu = document.createElement('script');
-    menu.src = '/assets/navegacao.js?v=2';
+    menu.src = '/assets/navegacao.js?v=3';
     menu.setAttribute('data-cn-menu-loader', '');
     document.head.append(menu);
   }
