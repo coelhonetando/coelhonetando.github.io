@@ -429,3 +429,10 @@ O emoji de categoria é o primeiro caractere da chamada, não um ícone pendurad
 ### Luto e comunicados
 
 Seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md): imagem no topo, título e texto abaixo, sem emojis, e somente COELHONETANDO no rodapé, sem a logo. Para luto, retrato circular real, fundo escuro com faixa incorporada à textura, “Luto” em caligrafia e “Nota de pesar” abaixo; texto regular e acolhedor em nome do Coelhonetando. Comunicados comuns seguem a mesma ordem, sem usar símbolos de luto. Esta é uma exceção ao layout jornalístico geral, não uma mudança nele. Respeitar o contexto de cada homenagem, sem mensagem religiosa por padrão.
+
+## Redação das matérias do site — 19/12/2026
+
+- Preserve o visual, as cores, o menu e a marca Coelhonetando. Na matéria, mostre a capa integral quando disponível, abaixo da manchete e sem recortar no celular; a miniatura da lista é separada.
+- Escreva manchetes curtas e próprias para o portal, com o fato e a referência local ou temporal que ajudam o leitor. Evite usar a legenda do Instagram inteira como manchete. Exemplo: “A Feirinha de Coelho Neto em 2012”. Coloque a manchete revisada e, quando necessário, o resumo em `noticias/compartilhamento.json`, pelo código da publicação. Na falta de título revisado, a importação usa uma abertura curta sem inventar fatos.
+- O primeiro parágrafo deve acrescentar contexto, não repetir a manchete. Conserve a legenda original no cadastro, o link da publicação e os créditos. Use apenas fontes pertinentes já verificadas; se não houver referências específicas, omita o bloco vazio. Não oculte ressalvas reais ou fatos que ainda não foram confirmados.
+- Após editar, confirme na lista e na página da matéria: título curto, imagem íntegra e sem duplicação nem recados de conferência.
