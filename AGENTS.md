@@ -141,7 +141,7 @@ Escolher uma música específica para cada publicação, com título, artista e 
 
 ## Variante de luto solicitada em 02/12/2026
 
-Para homenagens de despedida e notas de pesar, seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md) e usar `scripts/gerar_luto.py`. Nesta variante, fundo preto, nome e texto brancos, créditos cinza, logo original em suas cores, foto real preservada e linguagem sóbria. O prefixo é coração branco seguido de NOTA DE PESAR:. Escrever com compaixão, amor e acolhimento: reconhecer a perda, valorizar apenas a trajetória confirmada e oferecer solidariedade à família e aos amigos. Evitar despedidas secas como ADEUS:, minimizar a dor, presumir intimidade ou inventar qualidades. Não acrescentar símbolos ou mensagens religiosas. As demais publicações mantêm o padrão branco. Esta variante foi solicitada pelo responsável; artes específicas continuam sujeitas à revisão humana.
+Para notas de pesar e comunicados, seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md), revisão aprovada em 19/12/2026. O gerador de luto antigo não representa a composição aprovada e não deve entregar a versão anterior sem adaptação. As notícias comuns preservam o template próprio.
 
 ## Legibilidade — ajuste solicitado em 02/12/2026
 
@@ -415,3 +415,17 @@ O emoji de categoria é o primeiro caractere da chamada, não um ícone pendurad
 - **O emoji deve parecer o primeiro caractere da chamada.** Compor na mesma linha de base óptica de `ALERTA:` (ou da categoria usada), no eixo esquerdo da coluna. Medir o glifo visível, não a caixa transparente: usar aproximadamente a altura visual das maiúsculas adjacentes, com tolerância de até 3 px em uma arte de 1080 px, e só um espaço visual (cerca de 8–10 px). Reprovar se o emoji parecer um selo separado, estiver maior que o texto, flutuar ou descer em relação à categoria, ou aumentar o vão entre a primeira e a segunda linha. Usar espaçamento de linha definido pelo texto, sem aumentar a entrelinha por causa do emoji. Preservar logo e tipografia do template oficial.
 - **O código 0 do script não é aprovação editorial sozinho.** Abrir o PNG final a 100% e a prévia de 360 px. Na ficha de auditoria, registrar em uma frase o que cada foto acrescenta à notícia e verificar a altura/alinhamento do emoji ao lado da categoria. Se qualquer um dos dois critérios falhar, marcar a revisão como reprovada, corrigir e auditar uma nova exportação. A aprovação de uma versão anterior não vale para a seguinte.
 - **Avisos de revisão ficam só no chat.** Não inserir “prévia”, “conferência”, “montagem para conferência” ou avisos semelhantes na arte, no vídeo, na capa, na miniatura ou na legenda destinada à publicação. Se a peça for apenas para revisão, informar isso em mensagem separada no chat. Manter os créditos obrigatórios e informar no chat qualquer pendência de autorização antes de publicar.
+
+
+## Ritmo editorial e modelos de comunicado — 19/12/2026
+
+### Quando publicar no @coelhonetando
+
+- Priorizar notícias e histórias que importam em Coelho Neto (MA). Dizer por que o morador se importaria ou compartilharia. Pautas de fora exigem impacto local verificado ou utilidade ampla fácil de entender; não publicar só para acompanhar concorrentes.
+- Trabalhar com **uma publicação principal de feed por dia** e Stories de apoio como plano inicial, não como limite rígido. Testar **17h30 no horário de Coelho Neto** para pauta sem urgência, conferindo os resultados nas estatísticas do próprio perfil. Nostalgia, humor local, histórias de moradores e serviço sem prazo imediato podem esperar a próxima janela. Se já houve duas publicações de feed no dia, guardar a próxima pauta não urgente.
+- **Notícia nova, confirmada e relevante para quem mora na cidade:** publicar quando for útil, sem esperar o horário planejado nem contar como impedimento os posts anteriores. Não publicar rumor para ser o primeiro. Se for só um novo detalhe de uma notícia já publicada, preferir atualizar a legenda ou informar nos Stories; desdobramento importante e confirmado pode justificar outra publicação no feed. Corrigir erros materiais na publicação original.
+- Priorizar séries locais como “Quem lembra?”, “Coelho Neto em 2011” e “Gente daqui”. Preferir fotos e registros reais, com uso autorizado, e evitar repost genérico. Quando couber, usar pergunta específica, responder comentários e considerar colaboração local com autorização. Não aplicar chamadas de engajamento a luto, acidente grave ou outras pautas sensíveis. Tratar alcance e horários como hipóteses a testar, não como regras do Instagram.
+
+### Luto e comunicados
+
+Seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md): imagem no topo, título e texto abaixo, sem emojis, e somente COELHONETANDO no rodapé, sem a logo. Para luto, retrato circular real, fundo escuro com faixa incorporada à textura, “Luto” em caligrafia e “Nota de pesar” abaixo; texto regular e acolhedor em nome do Coelhonetando. Comunicados comuns seguem a mesma ordem, sem usar símbolos de luto. Esta é uma exceção ao layout jornalístico geral, não uma mudança nele. Respeitar o contexto de cada homenagem, sem mensagem religiosa por padrão.
