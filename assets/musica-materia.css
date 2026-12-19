@@ -1,0 +1,6 @@
+.cn-materia-musica{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-2px 0 14px}
+.cn-materia-musica button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 10px;border:1px solid #d2d4d7;border-radius:8px;background:#fff;color:#242424;font:600 .86rem/1.3 system-ui,sans-serif;cursor:pointer}
+.cn-materia-musica button:hover{background:#faf6e6}
+.cn-materia-musica button:focus-visible{outline:2px solid #695411;outline-offset:2px}
+.cn-materia-musica-status{font-size:.82rem;color:#454545}
+.cn-materia-musica-status:empty{display:none}
