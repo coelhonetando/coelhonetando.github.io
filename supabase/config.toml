@@ -1,0 +1,4 @@
+project_id = "coelhonetando-trampo"
+
+[functions.mural-trampo]
+verify_jwt = false
