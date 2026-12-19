@@ -1,29 +1,22 @@
-# Padrão de luto — Coelhonetando
+# Padrão de luto e comunicados — Coelhonetando
 
-Variante solicitada pelo responsável em 02/12/2026. Usar em homenagens de despedida e notas de pesar. As demais publicações continuam com fundo branco.
+Revisão aprovada em 19/12/2026. Esta é uma variante exclusiva de comunicados e notas de pesar. Não altera o template padrão de notícias, alertas, memes ou posts de serviço.
 
-## Composição
+## Estrutura compartilhada
 
-- Preservar a estrutura do template oficial: logo CN à esquerda, nome COELHONETANDO em negrito e texto regular na mesma coluna à direita, fotografia predominante abaixo com cantos arredondados e créditos discretos alinhados à foto.
-- Fundo preto (#000000), nome e corpo brancos (#FFFFFF), créditos cinza (#AAAAAA). Manter as cores da logo original; adaptar somente o contraste do nome para branco, preservando seu desenho tipográfico.
-- Texto contínuo iniciado por coração branco e NOTA DE PESAR:, em Arial Regular ou Arimo Regular. Somente o nome do perfil é negrito.
-- Respeitar dimensões 1080×1350, fonte 36 px, entrelinha 44 px; coluna do nome e texto x=192, y inicial do texto=158; foto e créditos x=27, largura da foto=1027, altura=770, raio=38. Estas são medidas de composição desta variante, não uma alteração do config.json do gerador geral. A foto começa 28 px após o bloco de texto. Créditos em 25 px, entrelinha 32 px.
-- Quebra automática por palavras, sem Enter no corpo, sem justificar nem reduzir fonte para caber; encurtar a mensagem quando necessário.
-- Preservar a fotografia real e o rosto. Permitir apenas recorte respeitoso e redimensionamento proporcional; não gerar, reconstruir ou retocar a pessoa. Priorizar enquadramento com espaço acima da cabeça.
-- Não adicionar cruzes, anjos, velas, rosas, faixas, símbolos religiosos, efeitos ou decorações. Não incorporar mensagens religiosas.
+- Arte vertical de 1080 × 1350. Imagem predominante no topo, seguida de título e texto curto. Na base, somente o nome **COELHONETANDO** no desenho tipográfico original, sem a logo CN. Sem corações, emojis ou selos decorativos. Não escrever “prévia” ou “conferência” na arte.
+- Nos comunicados em geral, manter essa ordem, usar um título que diga o assunto e não usar faixa, laço ou outros símbolos de luto. Não forçar retrato circular quando a imagem de um comunicado não é um retrato.
+- Usar a tipografia aprovada para o corpo, com quebras naturais e contraste legível. Revisar ortografia, acentos, espaçamento e exportação no celular. A exceção de texto abaixo da imagem vale só para este modelo, não para capa jornalística comum.
 
-## Conteúdo e cuidado editorial
+## Variante de luto
 
-- Nome e demais dados devem vir do material enviado ou de confirmação confiável. Não inventar idade, datas, causa da morte, profissão, velório ou sepultamento.
-- Escrever com compaixão, amor e acolhimento. Reconhecer a perda com delicadeza, valorizar a trajetória apenas com fatos confirmados e oferecer um abraço de solidariedade aos familiares e amigos.
-- Usar NOTA DE PESAR: como prefixo. Evitar ADEUS: como abertura isolada ou despedida seca. Não minimizar a dor com frases como “seja forte” ou “tudo acontece por um motivo”; não presumir sentimentos, intimidade ou crenças da família.
-- Preferir frases naturais como “Recebemos com tristeza a notícia do falecimento de…”, “À família e aos amigos, nosso abraço e nossos sinceros sentimentos”. Adaptar à história real, sem repetir mecanicamente ou inventar qualidades.
-- Não usar chamadas de engajamento, humor ou sensacionalismo.
-- Registrar a procedência real da foto e da informação na apuração e no material de apoio, sem presumir autorização ou vínculo com a família. Não exibir na arte de luto rodapés técnicos como “enviada pelo leitor”, “autoria não informada” ou identificação de quem encaminhou o comunicado. Respeitar créditos obrigatórios de eventual licença ao selecionar a mídia.
-- Usar “falecimento”; evitar “partida” e “adeus” no texto. Manter compaixão, carinho e solidariedade aos familiares e amigos.
-- Recomendar ausência de música; sem hashtags promocionais nem incentivo de alcance. Entregar legenda sóbria e arquivo final; não publicar automaticamente.
-- Não enviar retratos e dados pessoais ao repositório público apenas para documentar o padrão. O gerador recebe a foto localmente.
+- Usar fundo preto ou carvão, com textura leve de papel. A faixa de luto deve fazer parte do fundo, em dobras suaves e tom sobre tom, sem virar um adesivo, sem encostar no retrato e sem competir com o texto. Relevo discreto apenas no fundo e na moldura, nunca sobre a pessoa.
+- Usar uma foto real em recorte circular no topo, com moldura neutra e fina, rosto preservado e respiro acima da cabeça. Sem retoques no rosto, sem recriar a pessoa e sem ilustrações de vítimas. Quando não houver retrato adequado com uso permitido, optar por nota tipográfica sóbria.
+- Abaixo do retrato: **Luto** em caligrafia sóbria (Pinyon Script ou a mesma referência aprovada), seguido de **NOTA DE PESAR** em fonte regular, nome da pessoa e mensagem. Usar Arial Regular ou Arimo Regular para as demais linhas. Rodapé só com COELHONETANDO, sem ícone ou créditos técnicos. Preservar o retrato como destaque.
+- Referência de composição aprovada: em 1080 × 1350, círculo de aproximadamente 610 px centralizado no topo; “Luto” abaixo da imagem; “Nota de pesar”, nome e corpo centralizados em blocos separados; assinatura no terço inferior, depois da mensagem. Ajustar apenas o necessário para não cortar nem apertar o texto.
+- Abrir em nome do Coelhonetando com manifestação de pesar. Reconhecer a perda, mencionar apenas contribuições ou vínculos confirmados e encerrar com solidariedade à família, aos amigos e aos colegas. Usar “falecimento”. Não copiar literalmente textos de terceiros ou inventar causa, idade, velório, sepultamento ou vínculo com a família. Não inserir mensagem religiosa como regra: só se o responsável pedir para aquela homenagem.
+- Sem chamada de engajamento, hashtags promocionais, música ou dramatização. Creditar a foto conforme a origem, preferencialmente na legenda; não incluir na arte dados pessoais de quem enviou o material. Não publicar automaticamente.
 
-## Gerador
+## Produção e privacidade
 
-`scripts/gerar_luto.py` compõe esta variante a partir de `identidade-visual/TEMPLATE_OFICIAL.png`, fotografia local e fonte Arimo/Arial. Requer Pillow e Noto Color Emoji. O gerador mantém a logo recortada do template e o desenho do nome com contraste branco; não depende de geração de imagens. A arte é entregue para revisão do responsável; não implica aprovação automática de cada conteúdo.
+O script antigo `scripts/gerar_luto.py` corresponde à variante anterior, com texto acima da imagem e coração; não usar a saída dele sem adaptar para a revisão aprovada. Montar com o retrato local e o nome extraído do template oficial. Verificar a arte final em tamanho integral e de celular antes da entrega. Não subir retratos, prints, dados pessoais ou notas específicas para o repositório só para demonstrar o modelo.
