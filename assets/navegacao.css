@@ -58,6 +58,7 @@
     display:flex;justify-content:space-between;text-align:left;min-width:0;min-height:51px;
     padding:10px 12px;border:0;border-bottom:1px solid #313131;font-size:1rem;overflow-wrap:anywhere;
   }
+  .cn-site-header .cn-nav-mobile .cn-nav-secoes > a:last-child{border-bottom:0}
   .cn-site-header .cn-nav-mobile .cn-nav-links a{font-size:.9375rem}
   .cn-site-header .cn-nav-mobile a[aria-current]{
     background:#29261b;color:#ffd32a;box-shadow:inset 3px 0 #ffd32a;
@@ -72,3 +73,7 @@
   .cn-site-header .cn-mobile-menu[open] .cn-nav-mobile{animation:cn-menu-in 160ms ease-out}
   @keyframes cn-menu-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
 }
+
+.cn-footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .75rem;padding:8px 16px;text-align:center;font:500 .875rem/1.4 system-ui,sans-serif}
+.cn-footer-legal a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cn-footer-legal a:focus-visible{outline:2px solid currentColor;outline-offset:1px}

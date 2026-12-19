@@ -23,7 +23,7 @@
   if (!old || !old.querySelector('nav')) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/assets/navegacao.css?v=5';
+  css.href = '/assets/navegacao.css?v=6';
   document.head.append(css);
   const template = document.createElement('template');
   template.innerHTML = "<header class=\"cn-site-header\" data-cn-menu=\"3\"><div class=\"cn-site-inner\"><a class=\"cn-site-home\" href=\"/\" aria-label=\"Coelhonetando, página inicial\"><span class=\"cn-site-logo\" aria-hidden=\"true\">CN</span><span>Coelhonetando</span></a><nav class=\"cn-site-nav cn-nav-desktop\" aria-label=\"Menu principal\"><div class=\"cn-nav-secoes\"><a href=\"/noticias/\">Notícias</a><a href=\"/enquetes/\">Enquetes</a><a href=\"/postes/\">Mapa dos Postes</a></div><div class=\"cn-nav-links\"><a href=\"/avisos/\">Notificações</a><a href=\"/sugerir/\">Sugerir tema</a><a href=\"https://www.instagram.com/coelhonetando/\">Instagram</a><a href=\"/instalar/\" class=\"cn-install-link\" data-cn-install-site>Instalar app</a></div></nav><details class=\"cn-mobile-menu\"><summary><span class=\"cn-menu-icon\" aria-hidden=\"true\"></span><span>Menu</span></summary><nav class=\"cn-site-nav cn-nav-mobile\" aria-label=\"Menu principal\"><div class=\"cn-nav-secoes\"><a href=\"/noticias/\">Notícias</a><a href=\"/enquetes/\">Enquetes</a><a href=\"/postes/\">Mapa dos Postes</a></div><div class=\"cn-nav-links\"><a href=\"/avisos/\">Notificações</a><a href=\"/sugerir/\">Sugerir tema</a><a href=\"https://www.instagram.com/coelhonetando/\">Instagram</a><a href=\"/instalar/\" class=\"cn-install-link\" data-cn-install-site>Instalar app</a></div></nav></details></div></header>";
