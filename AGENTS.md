@@ -205,6 +205,8 @@ Antes de propor ou produzir memes, consultar publicações recentes de @choquei_
 
 **Referência complementar de memes:** ao criar memes para o Coelhonetando, consultar também [@jakesurtado no Instagram](https://www.instagram.com/jakesurtado?hvrq=MTRzc2xqemcxZDc3eA==) como exemplo de ritmo, situações do cotidiano e jeito de deixar a cena fazer a piada. Usar apenas como inspiração de estilo: não copiar títulos, piadas, vídeos ou identidade visual; manter as situações e a linguagem naturais para o público do Coelhonetando.
 
+**Origem de imagens e vídeos para memes:** não usar bancos de imagens ou vídeos, nem acervos, arquivos ou repositórios de mídia (incluindo Wikimedia Commons), mesmo que o material seja real e tenha licença aberta. Usar gravação ou foto original feita para o Coelhonetando, enviada diretamente por quem registrou a cena ou publicada pelo próprio autor, com autorização de uso confirmada. Repost, compilação, página de curadoria e licença aberta de acervo não substituem a fonte original. Na auditoria, se a origem ou a autorização não estiverem claras, reprovar a mídia e não montar o meme com um substituto genérico.
+
 
 ## Revisão obrigatória de emoji e respiro — 04/12/2026
 
