@@ -37,29 +37,34 @@ def salvar_png_sem_metadados(canvas, destino):
     Path(destino).write_bytes(dados)
 
 
-def render_title(canvas, lines, font, color, x, top, emoji, line_gap):
-    """Alinha a chamada pelos pixels visíveis, não pela altura teórica da fonte."""
+def render_title(canvas, lines, font, color, x, top, emoji, line_height):
+    """O emoji integra a primeira linha sem mudar o passo das linhas de base."""
     indent = emoji.width + 8
     bounds = []
-    y = top
+    baseline = None
     for i, line in enumerate(lines):
         l, t, r, b = font.getbbox(line, anchor="ls")
-        glyphs = Image.new("L", (r - l + 4, b - t + 4))
-        ImageDraw.Draw(glyphs).text((2 - l, 2 - t), line, font=font, fill=255, anchor="ls")
-        mask_bbox = glyphs.getbbox()
-        if not mask_bbox:
+        glyphs = Image.new("L", (r-l+4, b-t+4))
+        ImageDraw.Draw(glyphs).text((2-l, 2-t), line, font=font, fill=255, anchor="ls")
+        box = glyphs.getbbox()
+        if not box:
             raise ValueError("Linha de chamada sem pixels visíveis.")
-        glyphs = glyphs.crop(mask_bbox)
+        ink_top = t + box[1] - 2
+        glyphs = glyphs.crop(box)
+        if baseline is None:
+            baseline = top - ink_top
+        y = baseline + i * line_height + ink_top
         left = x + (indent if i == 0 else 0)
         if left + glyphs.width > canvas.width:
             raise ValueError("A chamada ultrapassa a borda da arte.")
-        canvas.paste(color, (left, y, left + glyphs.width, y + glyphs.height), glyphs)
-        bottom = y + glyphs.height
+        canvas.paste(color, (left, y, left+glyphs.width, y+glyphs.height), glyphs)
         if i == 0:
-            canvas.paste(emoji, (x, y), emoji)
-            bottom = max(bottom, y + emoji.height)
-        bounds.append((y, bottom))
-        y = bottom + line_gap
+            icon = emoji.copy()
+            icon.thumbnail((emoji.width, glyphs.height), Image.Resampling.LANCZOS)
+            canvas.paste(icon, (x, y + (glyphs.height-icon.height)//2), icon)
+        if bounds and y <= bounds[-1][1]:
+            raise ValueError("Linhas da chamada sem respiro. Encurte o título ou revise a fonte.")
+        bounds.append((y, y+glyphs.height))
     return bounds
 
 
@@ -143,14 +148,11 @@ def main():
     indent=tile.width+8
     rows=wrap(rest,font,W-header_side-tx,indent)
     y=name_bottom+layout["name_title_gap_px"]
-    gap_visible = layout.get("title_visible_line_gap_px", 20)
-    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, gap_visible)
-    if any(b[0] - a[1] != gap_visible for a, b in zip(bounds, bounds[1:])):
-        p.error("Entrelinhas visíveis inconsistentes.")
+    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, layout["line_height_px"])
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
     last_bottom = bounds[-1][1]
-    iy=max(header_top+layout["logo_size_px"],last_bottom,y+tile.height)+layout["title_image_gap_px"]
+    iy=max(header_top+layout["logo_size_px"], last_bottom)+layout["title_image_gap_px"]
     h=credit_y-10-iy
     w=W-2*m
     if h<round(H*.50):
