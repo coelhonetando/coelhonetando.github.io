@@ -1,4 +1,4 @@
-/* O primeiro artigo com manchete e capa vira a chamada principal. */
+/* Manchete principal: apenas arquivo integral. A miniatura .jpg pode vir recortada de origem. */
 (() => {
   if (!/^\/noticias\/(?:index\.html)?$/.test(location.pathname)) return;
   const main = document.querySelector("main.cn-news-index");
@@ -12,27 +12,34 @@
     const card = candidates[index];
     if (!card) return;
     const heading = card.querySelector(".cn-news-title a");
-    const thumb = card.querySelector(".cn-news-thumb");
-    const image = thumb?.querySelector("img");
-    if (!heading || /publica[çc][aã]o do instagram/i.test(heading.textContent) || !image) {
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(card.id) || !heading ||
+        /publica[çc][aã]o do instagram/i.test(heading.textContent)) {
       promote(index + 1);
       return;
     }
-    function mount() {
-      if (!image.naturalWidth || !thumb.isConnected) {
+    const image = new Image();
+    image.alt = "";
+    image.decoding = "async";
+    image.addEventListener("error", () => promote(index + 1), {once:true});
+    image.addEventListener("load", () => {
+      if (!image.naturalWidth || !image.naturalHeight) {
         promote(index + 1);
         return;
       }
+      image.width = image.naturalWidth;
+      image.height = image.naturalHeight;
+      const cover = document.createElement("a");
+      cover.className = "cn-news-thumb";
+      cover.href = heading.href;
+      cover.setAttribute("aria-label", heading.textContent.trim());
+      cover.append(image);
+      card.querySelector(".cn-news-thumb")?.remove();
+      card.prepend(cover);
       card.classList.add("cn-portal-cover");
       lead.append(card);
       lead.hidden = false;
-    }
-    image.loading = "eager";
-    if (image.complete) mount();
-    else {
-      image.addEventListener("load", mount, {once:true});
-      image.addEventListener("error", () => promote(index + 1), {once:true});
-    }
+    }, {once:true});
+    image.src = "/noticias/capas/" + card.id + "-integral.jpg";
   }
   promote(0);
 })();
