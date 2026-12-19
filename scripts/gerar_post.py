@@ -37,9 +37,9 @@ def salvar_png_sem_metadados(canvas, destino):
     Path(destino).write_bytes(dados)
 
 
-def render_title(canvas, lines, font, color, x, top, emoji, line_height):
+def render_title(canvas, lines, font, color, x, top, emoji, line_height, emoji_text_gap):
     """O emoji integra a primeira linha sem mudar o passo das linhas de base."""
-    indent = emoji.width + 8
+    indent = emoji.width + emoji_text_gap
     bounds = []
     baseline = None
     for i, line in enumerate(lines):
@@ -59,9 +59,7 @@ def render_title(canvas, lines, font, color, x, top, emoji, line_height):
             raise ValueError("A chamada ultrapassa a borda da arte.")
         canvas.paste(color, (left, y, left+glyphs.width, y+glyphs.height), glyphs)
         if i == 0:
-            icon = emoji.copy()
-            icon.thumbnail((emoji.width, glyphs.height), Image.Resampling.LANCZOS)
-            canvas.paste(icon, (x, y + (glyphs.height-icon.height)//2), icon)
+            canvas.paste(emoji, (x, y + (glyphs.height-emoji.height)//2), emoji)
         if bounds and y <= bounds[-1][1]:
             raise ValueError("Linhas da chamada sem respiro. Encurte o título ou revise a fonte.")
         bounds.append((y, y+glyphs.height))
@@ -127,7 +125,10 @@ def main():
     if not bounds:
         p.error("Emoji não renderizado.")
     tile=tile.crop(bounds)
-    tile.thumbnail((layout["emoji_size_px"],layout["emoji_size_px"]),Image.Resampling.LANCZOS)
+    _, cap_top, _, cap_bottom = font.getbbox("H", anchor="ls")
+    tile.thumbnail((layout["emoji_size_px"], cap_bottom-cap_top), Image.Resampling.LANCZOS)
+    tile=tile.crop(tile.getbbox())
+    emoji_text_gap=layout.get("emoji_text_gap_px", 11)
     def wrap(value,font,width,first_indent=0):
         rows=[]
         line=""
@@ -145,10 +146,10 @@ def main():
                 line=candidate
         if line: rows.append(line)
         return rows
-    indent=tile.width+8
+    indent=tile.width+emoji_text_gap
     rows=wrap(rest,font,W-header_side-tx,indent)
     y=name_bottom+layout["name_title_gap_px"]
-    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, layout["line_height_px"])
+    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, layout["line_height_px"], emoji_text_gap)
     credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
     credit_y=H-m-26*len(credit_rows)
     last_bottom = bounds[-1][1]
