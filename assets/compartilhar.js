@@ -274,17 +274,32 @@
       const candidates = (allowed.includes(suppliedPath)
         ? [suppliedPath, ...allowed.filter(path => path !== suppliedPath)]
         : allowed);
-      // A miniatura de compartilhamento já pode chegar cortada da rede.
-      // Nunca use a miniatura como substituta da foto dentro da matéria.
-      supplied?.remove();
+      // Mantém a prévia enquanto a capa inteira não estiver disponível.
+      const preview = !allowed.includes(suppliedPath) ? supplied : null;
+      if (preview) {
+        preview.alt = "Prévia da publicação no Instagram";
+        preview.addEventListener("error", () => preview.remove(), {once: true});
+        if (preview.complete && !preview.naturalWidth) preview.remove();
+      } else if (supplied) {
+        supplied.remove();
+      }
       function tryCover(index) {
         const url = candidates[index];
-        if (!url) return; // preserva o acesso à publicação original e ao embed
+        if (!url) {
+          if (preview || supplied) return;
+          const fallback = node("img", "", "foto");
+          fallback.alt = "Prévia da publicação no Instagram";
+          fallback.decoding = "async";
+          fallback.addEventListener("load", () => heading.after(fallback), {once: true});
+          fallback.src = "/noticias/capas/" + encodeURIComponent(article.id) + ".jpg";
+          return;
+        }
         const image = node("img", "", "foto");
         image.alt = "Arte da notícia publicada pelo Coelhonetando";
         image.decoding = "async";
         image.addEventListener("load", () => {
-          heading.after(image);
+          if (preview?.isConnected) preview.replaceWith(image);
+          else heading.after(image);
           mountCover(image);
         }, {once: true});
         image.addEventListener("error", () => tryCover(index + 1), {once: true});
