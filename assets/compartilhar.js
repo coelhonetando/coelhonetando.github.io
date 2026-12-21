@@ -265,39 +265,32 @@
     for (const article of main.querySelectorAll("article[id]")) {
       if (!codeValid(article.id)) continue;
       const fullPath = fullCoverPath(article.id);
-      const legacy = article.querySelector("img.foto");
-      if (legacy && (legacy.getAttribute("src") === fullPath || legacy.hasAttribute("data-cn-cover-original"))) {
-        mountCover(legacy);
-        continue;
-      }
+      const apiPath = fullPath.replace(/-integral\.jpg$/, "-original-api.jpg");
       const heading = article.querySelector("h2");
       if (!heading) continue;
-      const makeCover = () => {
+      const supplied = article.querySelector("img.foto");
+      const suppliedPath = supplied?.getAttribute("src");
+      const allowed = [fullPath, apiPath];
+      const candidates = (allowed.includes(suppliedPath)
+        ? [suppliedPath, ...allowed.filter(path => path !== suppliedPath)]
+        : allowed);
+      // A miniatura de compartilhamento já pode chegar cortada da rede.
+      // Nunca use a miniatura como substituta da foto dentro da matéria.
+      supplied?.remove();
+      function tryCover(index) {
+        const url = candidates[index];
+        if (!url) return; // preserva o acesso à publicação original e ao embed
         const image = node("img", "", "foto");
         image.alt = "Arte da notícia publicada pelo Coelhonetando";
         image.decoding = "async";
-        return image;
-      };
-
-      // Mostre a capa da lista enquanto se verifica se há arte integral.
-      const preview = legacy || makeCover();
-      const discardFailedPreview = () => preview.remove();
-      preview.addEventListener("error", discardFailedPreview, {once: true});
-      if (!legacy) {
-        heading.after(preview);
-        preview.src = "/noticias/capas/" + encodeURIComponent(article.id) + ".jpg";
-      } else if (preview.complete && !preview.naturalWidth) {
-        discardFailedPreview();
+        image.addEventListener("load", () => {
+          heading.after(image);
+          mountCover(image);
+        }, {once: true});
+        image.addEventListener("error", () => tryCover(index + 1), {once: true});
+        image.src = url;
       }
-
-      // A miniatura continua no artigo se o arquivo em tamanho integral não existir.
-      const original = makeCover();
-      original.addEventListener("load", () => {
-        if (preview.isConnected) preview.replaceWith(original);
-        else heading.after(original);
-        mountCover(original);
-      }, {once: true});
-      original.src = fullPath;
+      tryCover(0);
     }
     function mountCover(image) {
       if (!window.HTMLDialogElement?.prototype.showModal) return;
