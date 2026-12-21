@@ -3,6 +3,7 @@
 
 Python 3.11+. Instale ffmpeg e ffprobe no PATH. Para links:
     python -m pip install -U "yt-dlp[default]"
+Também aceita o executável oficial yt-dlp no PATH ou via --yt-dlp.
 Para suporte completo ao YouTube, veja também o Deno no guia oficial do yt-dlp.
 O resultado é MP4 (H.264/AAC). Não grava nada no GitHub nem publica em redes.
 
@@ -57,15 +58,26 @@ def url_info(source):
     return parsed
 
 
-def fetch(source, work):
-    if importlib.util.find_spec("yt_dlp") is None:
-        raise ValueError('Para usar links: python -m pip install -U "yt-dlp[default]"')
+def downloader(executable=None):
+    if not executable and importlib.util.find_spec("yt_dlp") is not None:
+        return [sys.executable, "-m", "yt_dlp"]
+    binary = shutil.which(executable or "yt-dlp")
+    if binary:
+        return [binary]
+    raise ValueError(
+        'yt-dlp indisponível: instale com python -m pip install -U "yt-dlp[default]" '
+        "ou use o executável oficial com --yt-dlp CAMINHO."
+    )
+
+
+def fetch(source, work, executable=None, preserve=False):
+    formats = "bv*+ba/b" if preserve else "bv*[height<=1280]+ba/b[height<=1280]/b"
     # Não usar configurações locais: elas podem conter cookies, credenciais ou proxies.
     cmd = [
-        sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-playlist",
+        *downloader(executable), "--ignore-config", "--no-playlist",
         "--playlist-items", "1", "--match-filter", "!is_live",
         "--retries", "2", "--fragment-retries", "2", "--socket-timeout", "20",
-        "-f", "bv*[height<=1280]+ba/b[height<=1280]/b",
+        "-f", formats,
         "--merge-output-format", "mkv", "--no-simulate",
         "--print", "after_move:filepath", "-o", str(work / "orig.%(ext)s"),
         "--", source,
@@ -124,6 +136,27 @@ def encode(source, output, work, compact, max_mib):
     raise ValueError("Não coube no limite com qualidade mínima. Aumente o limite ou use um trecho menor.")
 
 
+def preserve_quality(source, output):
+    data = json.loads(run([
+        "ffprobe", "-v", "error", "-show_entries",
+        "stream=codec_type,codec_name,pix_fmt", "-of", "json", str(source),
+    ], capture=True, timeout=30))
+    streams = data.get("streams", [])
+    video = next((item for item in streams if item["codec_type"] == "video"), None)
+    if not video:
+        raise ValueError("A entrada não contém vídeo.")
+    audio = next((item for item in streams if item["codec_type"] == "audio"), {})
+    video_args = ["-c:v", "copy"] if (
+        video.get("codec_name") == "h264" and video.get("pix_fmt") == "yuv420p"
+    ) else ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium"]
+    audio_args = ["-c:a", "copy"] if audio.get("codec_name") == "aac" else [
+        "-c:a", "aac", "-b:a", "192k"]
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+         "-i", str(source), "-map", "0:v:0", "-map", "0:a:0?",
+         *video_args, *audio_args, "-map_metadata", "-1", "-map_chapters", "-1",
+         "-movflags", "+faststart", str(output)])
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Baixe um vídeo público autorizado ou comprima um MP4 do celular.",
@@ -133,8 +166,13 @@ def main():
     parser.add_argument("-o", "--saida", type=Path, help="Caminho final .mp4; não sobrescreve.")
     parser.add_argument("--compacto", action="store_true", help="Exporta em resolução menor.")
     parser.add_argument("--limite-mb", type=float, help="Limite máximo em MiB (ex.: 5).")
+    parser.add_argument("--yt-dlp", metavar="CAMINHO", help="Executável oficial do yt-dlp.")
+    parser.add_argument("--preservar-qualidade", action="store_true",
+                        help="Não reduz a resolução; copia os fluxos compatíveis sem recodificar.")
     args = parser.parse_args()
     try:
+        if args.preservar_qualidade and (args.compacto or args.limite_mb is not None):
+            raise ValueError("--preservar-qualidade não pode ser combinado com compactação ou limite de tamanho.")
         if args.limite_mb is not None and (
             not math.isfinite(args.limite_mb) or args.limite_mb <= 0
         ):
@@ -160,9 +198,12 @@ def main():
 
         with tempfile.TemporaryDirectory(prefix=".video-", dir=target.parent) as tmp:
             work = Path(tmp).resolve()
-            source = fetch(args.entrada, work) if url else local
+            source = fetch(args.entrada, work, args.yt_dlp, args.preservar_qualidade) if url else local
             result = work / "resultado.mp4"
-            encode(source, result, work, args.compacto, args.limite_mb)
+            if args.preservar_qualidade:
+                preserve_quality(source, result)
+            else:
+                encode(source, result, work, args.compacto, args.limite_mb)
             inspect(result)
             # Arquivo final só aparece completo; falha se o nome já for ocupado.
             os.link(result, target)
