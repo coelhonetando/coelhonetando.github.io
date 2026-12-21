@@ -4,6 +4,34 @@ from pathlib import Path
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+def carregar_fonte_editorial(caminho, tamanho, layout, estilo, papel):
+    """Valida a face que Pillow realmente abriu, não o nome do arquivo."""
+    opcoes = (layout["font"], layout["authorized_fallback"])
+    permitidas = set()
+    for opcao in opcoes:
+        familia, peso = opcao.rsplit(" ", 1)
+        if peso.casefold() != "regular":
+            raise ValueError("A configuração deve identificar as faces regulares aprovadas.")
+        familia = familia.casefold()
+        permitidas.add((familia, estilo.casefold()))
+        if familia == "chirp":
+            permitidas.add(("twitter chirp", estilo.casefold()))
+    arquivo = Path(caminho)
+    if not arquivo.is_file():
+        raise ValueError(f"Arquivo da fonte de {papel} não encontrado: {arquivo}")
+    try:
+        fonte = ImageFont.truetype(str(arquivo), tamanho)
+    except OSError as erro:
+        raise ValueError(f"Não foi possível abrir a fonte de {papel}: {arquivo}") from erro
+    nome = fonte.getname()
+    if tuple(parte.strip().casefold() for parte in nome) not in permitidas:
+        esperadas = ", ".join(f"{opcao.rsplit(' ', 1)[0]} {estilo}" for opcao in opcoes)
+        raise ValueError(
+            f"Fonte não aprovada para {papel}: {' '.join(nome)}. Use {esperadas}."
+        )
+    return fonte
+
+
 def salvar_png_sem_metadados(canvas, destino):
     """Exporta apenas os pixels RGB compostos; não altera os arquivos-fonte."""
     imagem = Image.new("RGB", canvas.size)
@@ -90,6 +118,13 @@ def main():
     tail = " ".join(a.legenda.strip().split()[-count:])
     if len(tags) != count or len({t.casefold() for t in tags}) != count or tail != " ".join(tags):
         p.error(f"A legenda deve terminar com exatamente {count} hashtags distintas, sem hashtags adicionais.")
+    layout=cfg["approved_alignment"]
+    try:
+        name_font=carregar_fonte_editorial(a.fonte_negrito,layout["name_font_px"],layout,"Bold","marca")
+        font=carregar_fonte_editorial(a.fonte,layout["body_font_px"],layout,"Regular","título")
+        cf=carregar_fonte_editorial(a.fonte,layout["credit_font_px"],layout,"Regular","crédito")
+    except ValueError as erro:
+        p.error(str(erro))
     original = Image.open(a.template).convert("RGB")
     W,H = cfg["width"],cfg["height"]
     if (W,H)!=(1080,1080):
@@ -97,20 +132,16 @@ def main():
     # Extrair apenas os elementos originais do template de referência.
     ref = original.resize((1248,1248), Image.Resampling.LANCZOS)
     canvas = Image.new("RGB",(W,H),"white")
-    layout=cfg["approved_alignment"]
     m=layout["outer_margin_px"]
     header_top = layout.get("header_top_margin_px", m + 4)
     header_side = layout.get("header_side_margin_px", m)
     logo=ref.crop((46,41,196,189)).resize((layout["logo_size_px"],layout["logo_size_px"]),Image.Resampling.LANCZOS)
-    name_font=ImageFont.truetype(a.fonte_negrito,layout["name_font_px"])
     tx=layout["text_x_px"]
     canvas.paste(logo,(header_side,header_top))
 
     draw=ImageDraw.Draw(canvas)
     draw.text((tx,header_top),"COELHONETANDO",font=name_font,fill=layout["text_color"],anchor="lt")
     name_bottom=draw.textbbox((tx,header_top),"COELHONETANDO",font=name_font,anchor="lt")[3]
-    font=ImageFont.truetype(a.fonte,layout["body_font_px"])
-    cf=ImageFont.truetype(a.fonte,layout["credit_font_px"])
     value=" ".join(a.texto.split())
     prefixes=cfg["approved_alignment"]["prefixes"]
     prefix=next((v for v in prefixes if value.startswith(v)),None)
