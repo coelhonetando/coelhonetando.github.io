@@ -1,5 +1,12 @@
 (() => {
   "use strict";
+  // Shared native Instagram routing, including pages that do not load it explicitly.
+  if (!document.querySelector('script[src="/assets/instagram-links.js?v=2"]')) {
+    const script = document.createElement("script");
+    script.src = "/assets/instagram-links.js?v=2";
+    script.defer = true;
+    document.head.append(script);
+  }
   function setupDrawer(header) {
     const drawer = header.querySelector('.cn-mobile-menu');
     const trigger = drawer?.querySelector('summary');
