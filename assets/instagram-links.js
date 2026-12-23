@@ -59,5 +59,5 @@
     // iOS owns the universal-link decision; retain the official https URL
     // but never deliberately pop open a separate web tab.
     if(target==="_blank"){a.setAttribute("target","_self");setTimeout(()=>{if(a.getAttribute("target")==="_self")a.setAttribute("target",target);},0);}
-  });
+  }, true);
 })();
