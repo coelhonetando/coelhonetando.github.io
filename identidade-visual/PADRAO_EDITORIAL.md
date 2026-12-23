@@ -620,3 +620,15 @@ Quando houver foto real, pertinente e de uso autorizado, priorizar a fotografia 
 
 - Comece no **Google Imagens** com uma busca simples pelo assunto e pelo local. Compare de cara as primeiras fotos reais, nítidas e bem iluminadas que combinem com a arte. Não insista em um site que só retorna fotos fracas ou demora a abrir: passe logo para outra fonte.
 - Use o Google para descobrir a imagem, não como fonte do crédito. Abra a publicação original do fotógrafo, veículo responsável ou instituição; baixe o arquivo de melhor resolução e verifique local, autoria e permissão de uso. Não use miniatura, print do Google, banco de imagens nem cena gerada por IA. Confira o recorte no tamanho de celular. Antes de baixar, compare os resultados do Google Imagens com a referência enviada: procure o mesmo assunto, enquadramento e contraste que chamaram atenção. Priorize fotos bonitas no recorte final, com cores vivas, assunto reconhecível e detalhes legíveis no celular. Por exemplo, para ilustrar a chegada da noite, procure o próprio Brasil visto do espaço com a transição entre claro e escuro e as luzes urbanas, em vez de qualquer foto escura do planeta. Se for um composto de satélite ou uma ilustração, identifique como tal e não apresente como foto única do momento. Quando a publicação pedir duas fotos, procure duas que se complementem, sem gastar tempo tentando salvar uma imagem ruim.
+
+### Títulos naturais e composição alinhada (23/12/2026, revisão vigente)
+
+Para notícia quadrada, a chamada deve soar como uma notícia escrita por uma pessoa: simples, direta, jornalística e factual, com o fato e o local em destaque. Evite ordens ou apelos forçados (“olha para o céu”, “olhe”, “veja só”) e intimidade artificial; não force suspense nem exagero. O fato chama a atenção por si. Preserve a informação verificada, categoria em maiúsculas e emoji contextual alinhado à base da primeira linha. Não modifique a fonte aprovada: Chirp Regular ou alternativa autorizada Inter Regular, 46 px. Quebre o texto em linhas visualmente equilibradas e em pontos naturais da frase; até 3 linhas, um bloco, e com 4 ou mais linhas, blocos de 2 linhas com respiro adicional. Dentro de cada bloco, meça exatamente 20 px entre os pixels visíveis das linhas, incluindo acentos, descendentes e emoji; não use apenas altura fixa de linha. Preserve logo, margens, recortes, cabeçalho, respiros e modelos específicos. Confira a imagem final em tamanho de celular. A revisão vigente substitui orientações antigas conflitantes de redação e entrelinha somente nesse formato.
+
+Referência de redação e distribuição aprovada (superlua de 23/12/2026; exemplo histórico, não uma pauta atual):
+
+> URGENTE: Maior superlua desde 2019
+>
+> pode ser vista hoje em Coelho Neto (MA).
+>
+> Lua cheia às 22h28 (horário de Brasília).

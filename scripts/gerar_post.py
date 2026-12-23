@@ -2,7 +2,7 @@
 import argparse, json, copy, os, re
 from pathlib import Path
 from io import BytesIO
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageChops
 
 def salvar_png_sem_metadados(canvas, destino):
     """Exporta apenas os pixels RGB compostos; não altera os arquivos-fonte."""
@@ -37,33 +37,78 @@ def salvar_png_sem_metadados(canvas, destino):
     Path(destino).write_bytes(dados)
 
 
-def render_title(canvas, lines, font, color, x, top, emoji, line_height, emoji_text_gap):
-    """O emoji integra a primeira linha sem mudar o passo das linhas de base."""
-    indent = emoji.width + emoji_text_gap
+def ink_mask(line, font):
+    """Máscara recortada aos pixels efetivamente visíveis e posição da linha de base."""
+    l, t, r, b = font.getbbox(line, anchor="ls")
+    mask = Image.new("L", (r-l+4, b-t+4))
+    ImageDraw.Draw(mask).text((2-l, 2-t), line, font=font, fill=255, anchor="ls")
+    box = mask.getbbox()
+    if not box:
+        raise ValueError("Linha de chamada sem pixels visíveis.")
+    return mask.crop(box), t + box[1] - 2
+
+
+def render_title(canvas, lines, font, color, x, top, emoji, line_gap, emoji_text_gap, paragraph_gap):
+    """Mede os limites da tinta; o emoji fica alinhado à base da primeira linha."""
     bounds = []
-    baseline = None
+    indent = emoji.width + emoji_text_gap
     for i, line in enumerate(lines):
-        l, t, r, b = font.getbbox(line, anchor="ls")
-        glyphs = Image.new("L", (r-l+4, b-t+4))
-        ImageDraw.Draw(glyphs).text((2-l, 2-t), line, font=font, fill=255, anchor="ls")
-        box = glyphs.getbbox()
-        if not box:
-            raise ValueError("Linha de chamada sem pixels visíveis.")
-        ink_top = t + box[1] - 2
-        glyphs = glyphs.crop(box)
-        if baseline is None:
-            baseline = top - ink_top
-        y = baseline + i * line_height + ink_top
+        mask, ink_top = ink_mask(line, font)
         left = x + (indent if i == 0 else 0)
-        if left + glyphs.width > canvas.width:
+        if left + mask.width > canvas.width:
             raise ValueError("A chamada ultrapassa a borda da arte.")
-        canvas.paste(color, (left, y, left+glyphs.width, y+glyphs.height), glyphs)
+        row_top = top if not bounds else bounds[-1][1] + (
+            paragraph_gap if len(lines) >= 4 and i % 2 == 0 else line_gap)
+        # A base é y=0 em coordenadas da fonte; a primeira linha inclui o emoji.
+        local_top = min(ink_top, -emoji.height) if i == 0 else ink_top
+        baseline = row_top - local_top
+        y = baseline + ink_top
+        canvas.paste(color, (left, y, left+mask.width, y+mask.height), mask)
+        bottom = y + mask.height
         if i == 0:
-            canvas.paste(emoji, (x, y + (glyphs.height-emoji.height)//2), emoji)
-        if bounds and y <= bounds[-1][1]:
-            raise ValueError("Linhas da chamada sem respiro. Encurte o título ou revise a fonte.")
-        bounds.append((y, y+glyphs.height))
+            canvas.paste(emoji, (x, baseline - emoji.height), emoji)
+            bottom = max(bottom, baseline)
+        bounds.append((row_top, bottom))
     return bounds
+
+
+def balanced_wrap(value, font, width, first_indent=0):
+    """Menor número de linhas, com larguras próximas e sem separar locuções curtas."""
+    from functools import lru_cache
+    words = value.split()
+    last = len(words)
+    weak_end = {"a", "o", "as", "os", "de", "do", "da", "dos", "das",
+                "em", "no", "na", "nos", "nas", "por", "para", "com", "e", "que"}
+    @lru_cache(None)
+    def measure(i, j):
+        return ink_mask(" ".join(words[i:j]), font)[0].width
+
+    for count in range(1, last+1):
+        @lru_cache(None)
+        def best(i, row):
+            if row == count:
+                return (0, []) if i == last else None
+            result = None
+            indent = first_indent if row == 0 else 0
+            remaining = count - row - 1
+            for j in range(i+1, last-remaining+1):
+                used = measure(i, j) + indent
+                if used > width:
+                    continue
+                tail = best(j, row+1)
+                if tail is None:
+                    continue
+                orphan = j < last and words[j-1].lower() in weak_end
+                if j == 1 and words[0].endswith(":") and count > 1:
+                    continue
+                score = (width-used)**2 + tail[0] + (width**2 if orphan else 0)
+                if result is None or score < result[0]:
+                    result = (score, [" ".join(words[i:j])] + tail[1])
+            return result
+        result = best(0, 0)
+        if result:
+            return result[1]
+    raise ValueError("Palavra excede a largura disponível.")
 
 
 def main():
@@ -107,9 +152,27 @@ def main():
     canvas.paste(logo,(header_side,header_top))
 
     draw=ImageDraw.Draw(canvas)
-    draw.text((tx,header_top),"COELHONETANDO",font=name_font,fill=layout["text_color"],anchor="lt")
-    name_bottom=draw.textbbox((tx,header_top),"COELHONETANDO",font=name_font,anchor="lt")[3]
     font=ImageFont.truetype(a.fonte,layout["body_font_px"])
+    family, weight = font.getname()
+    if family.lower() not in {"chirp", "inter", "inter regular", "chirp regular"} or weight.lower() != "regular":
+        p.error("Fonte da chamada não aprovada: "+family+" "+weight)
+    handle_font=ImageFont.truetype(a.fonte,layout["handle_font_px"])
+    name_mask,_=ink_mask("COELHONETANDO",name_font)
+    handle_mask,_=ink_mask(layout["handle_text"],handle_font)
+    block_h=name_mask.height+8+handle_mask.height
+    name_y=header_top+(layout["logo_size_px"]-block_h)//2+3
+    canvas.paste(layout["text_color"],(tx,name_y,tx+name_mask.width,name_y+name_mask.height),name_mask)
+    handle_y=name_y+name_mask.height+8
+    canvas.paste(layout["text_color"],(tx,handle_y,tx+handle_mask.width,handle_y+handle_mask.height),handle_mask)
+    header_bottom=max(header_top+layout["logo_size_px"],handle_y+handle_mask.height)
+    # O PNG quadrado aprovado já contém o cabeçalho final: preserve seus pixels.
+    # A faixa aprovada não inclui a chamada nem o conteúdo fotográfico.
+    if original.size == (W,H):
+        header = original.crop((0,0,W,layout["approved_header_height_px"]))
+        logo_box=ImageChops.difference(header,Image.new("RGB",header.size,"white")).getbbox()
+        if logo_box and logo_box[1] in range(30,36):
+            canvas.paste(header,(0,0))
+            header_bottom=logo_box[3]
     cf=ImageFont.truetype(a.fonte,layout["credit_font_px"])
     value=" ".join(a.texto.split())
     prefixes=cfg["approved_alignment"]["prefixes"]
@@ -126,7 +189,7 @@ def main():
         p.error("Emoji não renderizado.")
     tile=tile.crop(bounds)
     _, cap_top, _, cap_bottom = font.getbbox("H", anchor="ls")
-    tile.thumbnail((layout["emoji_size_px"], cap_bottom-cap_top), Image.Resampling.LANCZOS)
+    tile.thumbnail((layout["body_font_px"]+3, layout["body_font_px"]+3), Image.Resampling.LANCZOS)
     tile=tile.crop(tile.getbbox())
     emoji_text_gap=layout.get("emoji_text_gap_px", 11)
     def wrap(value,font,width,first_indent=0):
@@ -147,14 +210,20 @@ def main():
         if line: rows.append(line)
         return rows
     indent=tile.width+emoji_text_gap
-    rows=wrap(rest,font,W-header_side-tx,indent)
-    y=name_bottom+layout["name_title_gap_px"]
-    bounds = render_title(canvas, rows, font, layout["text_color"], tx, y, tile, layout["line_height_px"], emoji_text_gap)
-    credit_rows=wrap(" ".join(a.credito.split()),cf,W-2*m)
-    credit_y=H-m-26*len(credit_rows)
+    title_x=layout["title_x_px"]
+    if "\n" in a.texto.strip():
+        rows = [row.strip() for row in a.texto.strip().splitlines() if row.strip()]
+        rows[0] = rows[0].split(" ",1)[1]
+        if any(ink_mask(row,font)[0].width+(indent if i==0 else 0)>W-title_x-header_side for i,row in enumerate(rows)):
+            p.error("Quebra manual excede a largura disponível.")
+    else:
+        rows=balanced_wrap(rest,font,W-title_x-header_side,indent)
+    single_gap = layout["single_line_gap_px"] if len(rows)==1 else None
+    y=header_bottom+(single_gap or layout["name_title_gap_px"])
+    bounds = render_title(canvas, rows, font, layout["text_color"], title_x, y, tile, layout["title_visible_line_gap_px"], emoji_text_gap, layout["title_paragraph_gap_px"])
     last_bottom = bounds[-1][1]
-    iy=max(header_top+layout["logo_size_px"], last_bottom)+layout["title_image_gap_px"]
-    h=credit_y-10-iy
+    iy=last_bottom+(single_gap or layout["title_image_gap_px"])
+    h=H-m-iy
     w=W-2*m
     if h<round(H*.50):
         p.error("Chamada longa demais: resuma sem reduzir a fonte.")
@@ -166,10 +235,13 @@ def main():
     for source,x,pw in panels:
         photo=ImageOps.exif_transpose(Image.open(source)).convert("RGB")
         canvas.paste(ImageOps.fit(photo,(pw,h),method=Image.Resampling.LANCZOS),(x,iy))
-    for i,line in enumerate(credit_rows):
-        draw.text((m,credit_y+i*26),line,font=cf,fill="#444444",anchor="lt")
     salvar_png_sem_metadados(canvas, a.saida)
-    Path(a.saida).with_suffix(".legenda.txt").write_text(a.legenda.strip()+"\n", encoding="utf-8")
+    legenda = a.legenda.strip()
+    credito = a.credito.strip()
+    if credito and credito.casefold() not in legenda.casefold():
+        corpo = legenda[:legenda.rfind(tags[0])].rstrip()
+        legenda = corpo+"\n\n"+credito+"\n\n"+" ".join(tags)
+    Path(a.saida).with_suffix(".legenda.txt").write_text(legenda+"\n", encoding="utf-8")
     print("Validação visual obrigatória: emoji, alinhamento, recortes e créditos.")
     if all(musical):
         print(json.dumps({"musica": a.musica, "artista": a.artista, "justificativa": a.justificativa_musical}, ensure_ascii=False))

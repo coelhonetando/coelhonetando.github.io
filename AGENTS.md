@@ -447,3 +447,15 @@ Seguir [identidade-visual/PADRAO-LUTO.md](identidade-visual/PADRAO-LUTO.md): ima
 
 - Na arte de 1080 × 1080, use Inter Regular **42 px** no título e mantenha o passo de **52 px** entre linhas de base. Use **27 px** de respiro vertical entre o nome COELHONETANDO e o título e entre o fim do cabeçalho e o início das fotos. Preserve a logo, o nome, o eixo esquerdo, as margens laterais e a divisão entre imagens.
 - Use **11 px** de vão horizontal entre os pixels visíveis do emoji e da primeira palavra (faixa de aprovação: **10–12 px**). Meça no PNG exportado e confira em tamanho de celular. O emoji não altera a entrelinha. Se o título não couber, encurte a chamada sem reduzir a fonte. Este padrão prevalece sobre as medidas históricas conflitantes e não altera o template de luto ou comunicado.
+
+### Títulos naturais e composição alinhada (23/12/2026, revisão vigente)
+
+Para notícia quadrada, a chamada deve soar como uma notícia escrita por uma pessoa: simples, direta, jornalística e factual, com o fato e o local em destaque. Evite ordens ou apelos forçados (“olha para o céu”, “olhe”, “veja só”) e intimidade artificial; não force suspense nem exagero. O fato chama a atenção por si. Preserve a informação verificada, categoria em maiúsculas e emoji contextual alinhado à base da primeira linha. Não modifique a fonte aprovada: Chirp Regular ou alternativa autorizada Inter Regular, 46 px. Quebre o texto em linhas visualmente equilibradas e em pontos naturais da frase; até 3 linhas, um bloco, e com 4 ou mais linhas, blocos de 2 linhas com respiro adicional. Dentro de cada bloco, meça exatamente 20 px entre os pixels visíveis das linhas, incluindo acentos, descendentes e emoji; não use apenas altura fixa de linha. Preserve logo, margens, recortes, cabeçalho, respiros e modelos específicos. Confira a imagem final em tamanho de celular. A revisão vigente substitui orientações antigas conflitantes de redação e entrelinha somente nesse formato.
+
+Referência de redação e distribuição aprovada (superlua de 23/12/2026; exemplo histórico, não uma pauta atual):
+
+> URGENTE: Maior superlua desde 2019
+>
+> pode ser vista hoje em Coelho Neto (MA).
+>
+> Lua cheia às 22h28 (horário de Brasília).
