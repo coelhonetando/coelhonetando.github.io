@@ -7,7 +7,18 @@
     script.defer = true;
     document.head.append(script);
   }
+  function setupGameLink(header) {
+    for (const group of header.querySelectorAll('.cn-nav-secoes')) {
+      if (group.querySelector('a[href="/jogo/"]')) continue;
+      const link = document.createElement('a');
+      link.href = '/jogo/';
+      link.textContent = 'Jogo';
+      if (location.pathname === '/jogo/') link.setAttribute('aria-current','page');
+      group.append(link);
+    }
+  }
   function setupDrawer(header) {
+    setupGameLink(header);
     const drawer = header.querySelector('.cn-mobile-menu');
     const trigger = drawer?.querySelector('summary');
     if (!trigger || drawer.dataset.cnDrawerReady) return;
