@@ -49,26 +49,67 @@ def ink_mask(line, font):
 
 
 def render_title(canvas, lines, font, color, x, top, emoji, line_gap, emoji_text_gap, paragraph_gap):
-    """Mede os limites da tinta; o emoji fica alinhado à base da primeira linha."""
+    """Renderiza a tinta e bloqueia diferenças de ritmo óptico antes de exportar.
+
+    Entrelinhas iguais por caixa de tinta não bastam: a distância entre as
+    bases visuais também deve ser igual. Acentos, descendentes e emoji não
+    podem provocar uma linha opticamente mais afastada das demais.
+    """
     bounds = []
+    letters = []
+    baselines = []
+    optical_gaps = []
     indent = emoji.width + emoji_text_gap
     for i, line in enumerate(lines):
         mask, ink_top = ink_mask(line, font)
         left = x + (indent if i == 0 else 0)
         if left + mask.width > canvas.width:
             raise ValueError("A chamada ultrapassa a borda da arte.")
-        row_top = top if not bounds else bounds[-1][1] + (
-            paragraph_gap if len(lines) >= 4 and i % 2 == 0 else line_gap)
-        # A base é y=0 em coordenadas da fonte; a primeira linha inclui o emoji.
-        local_top = min(ink_top, -emoji.height) if i == 0 else ink_top
-        baseline = row_top - local_top
-        y = baseline + ink_top
-        canvas.paste(color, (left, y, left+mask.width, y+mask.height), mask)
+        if i == 0:
+            baseline = top - min(ink_top, -emoji.height)
+            y = baseline + ink_top
+        else:
+            new_paragraph = len(lines) >= 4 and i % 2 == 0
+            gap = paragraph_gap if new_paragraph else line_gap
+            y = letters[-1][3] + gap
+            baseline = y - ink_top
+            if not new_paragraph:
+                optical_gaps.append(baseline - baselines[-1])
+        canvas.paste(color, (left, y, left + mask.width, y + mask.height), mask)
         bottom = y + mask.height
+        row_top = y
         if i == 0:
             canvas.paste(emoji, (x, baseline - emoji.height), emoji)
+            row_top = min(y, baseline - emoji.height)
             bottom = max(bottom, baseline)
         bounds.append((row_top, bottom))
+        letters.append((left, y, left + mask.width, y + mask.height))
+        baselines.append(baseline)
+
+    # Bloqueia a aparência irregular mesmo quando os vãos de tinta são iguais.
+    # A solução é reescrever/requebrar as linhas, não mexer no tamanho da fonte.
+    if optical_gaps and max(optical_gaps) - min(optical_gaps) > 2:
+        raise ValueError(
+            f"Entrelinhas visualmente irregulares (bases: {optical_gaps}px). "
+            "Reescreva as quebras para equilibrar acentos e descendentes, "
+            "preservando 20px de tinta e a fonte oficial."
+        )
+
+    # Conferência da tinta real no quadro, separadamente do emoji.
+    measured = []
+    for left, y0, right, y1 in letters:
+        roi = canvas.crop((left, y0, right, y1))
+        ink = ImageChops.difference(roi, Image.new("RGB", roi.size, "white")).getbbox()
+        if not ink:
+            raise ValueError("Linha sem tinta no quadro composto.")
+        measured.append((y0 + ink[1], y0 + ink[3]))
+    for i in range(1, len(measured)):
+        expected = paragraph_gap if len(lines) >= 4 and i % 2 == 0 else line_gap
+        actual = measured[i][0] - measured[i-1][1]
+        if abs(actual - expected) > 1:
+            raise ValueError(f"Entrelinha {i}: {actual}px; esperado {expected}px.")
+    print(f"Entrelinhas verificadas: bases {optical_gaps}px; tinta "
+          f"{[measured[i][0]-measured[i-1][1] for i in range(1,len(measured))]}px.")
     return bounds
 
 
@@ -169,7 +210,10 @@ def main():
     # A faixa aprovada não inclui a chamada nem o conteúdo fotográfico.
     if original.size == (W,H):
         header = original.crop((0,0,W,layout["approved_header_height_px"]))
-        logo_box=ImageChops.difference(header,Image.new("RGB",header.size,"white")).getbbox()
+        # A borda antialias pode conter pixels quase brancos fora da marca.
+        # Ignore apenas esses pixels na medição, preserve o cabeçalho integral.
+        visible = ImageChops.darker(ImageChops.darker(*header.split()[:2]), header.split()[2])
+        logo_box = visible.point(lambda p: 255 if p < 240 else 0).getbbox()
         if logo_box and logo_box[1] in range(30,36):
             canvas.paste(header,(0,0))
             header_bottom=logo_box[3]
@@ -236,6 +280,11 @@ def main():
         photo=ImageOps.exif_transpose(Image.open(source)).convert("RGB")
         canvas.paste(ImageOps.fit(photo,(pw,h),method=Image.Resampling.LANCZOS),(x,iy))
     salvar_png_sem_metadados(canvas, a.saida)
+    with Image.open(a.saida) as exported:
+        if exported.size != canvas.size or ImageChops.difference(
+                exported.convert("RGB"), canvas).getbbox():
+            Path(a.saida).unlink(missing_ok=True)
+            raise ValueError("Arquivo exportado difere dos pixels auditados.")
     legenda = a.legenda.strip()
     credito = a.credito.strip()
     if credito and credito.casefold() not in legenda.casefold():
