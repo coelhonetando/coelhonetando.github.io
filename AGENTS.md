@@ -459,3 +459,10 @@ Referência de redação e distribuição aprovada (superlua de 23/12/2026; exem
 > pode ser vista hoje em Coelho Neto (MA).
 >
 > Lua cheia às 22h28 (horário de Brasília).
+
+
+## Portão obrigatório de entrelinhas ópticas — 29/12/2026
+
+Para toda arte quadrada e toda capa/quadros de vídeo no molde jornalístico, inclusive revisões, execute a composição por `scripts/gerar_post.py` ou reutilize a função `render_title` desse script na montagem específica, sem criar um cálculo paralelo de espaçamento. O gerador deve impedir a exportação se as bases das linhas dentro dos blocos tiverem passos ópticos com diferença superior a 2 px, mesmo que os espaços entre os pixels visíveis estejam iguais. Renderize e meça as letras separadamente do emoji; mantenha 20 px entre a tinta de cada linha do mesmo bloco, com tolerância máxima de 1 px na conferência do arquivo. Acentos e descendentes podem fazer 20 px de espaço medido parecerem diferentes: reescreva a chamada e ajuste as quebras para que **ambos os critérios** passem, sem mudar a fonte, o tamanho, a logo, as imagens ou o molde. Para 4 ou mais linhas, conserve o respiro aprovado entre parágrafos completos. Compare o PNG exportado (1080 × 1080) e a versão de 360 × 360, observando inclusive o primeiro intervalo ao lado do emoji. Em vídeo, confira primeiro e último quadro. Não entregue se a validação automática ou a inspeção visual falhar. Esta revisão complementa a configuração vigente e substitui medidas históricas conflitantes de altura fixa de linha.
+
+Regressão real: a chamada de 29/12 sobre máquina de lavar tinha 20 px de tinta em ambos os intervalos, mas passos de base de 57 e 66 px; deve ser reprovada. A versão reescrita alcançou 66 e 66 px de base e 20 e 20 px de tinta; deve passar. Não confunda uma medição correta de caixa de tinta com igualdade óptica.
