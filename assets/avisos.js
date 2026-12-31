@@ -47,28 +47,88 @@
           return;
         }
         const subscription = OneSignal.User.PushSubscription;
+        let busy = false;
+        const isActive = () => Notification.permission === 'granted' &&
+          Boolean(subscription.optedIn && subscription.token && subscription.id);
         function render() {
-          const active = subscription.optedIn && Boolean(subscription.token);
+          if (busy) return;
+          const active = isActive();
           const denied = Notification.permission === 'denied';
           button.hidden = denied && !active;
           button.textContent = active ? 'Desativar notificações' : 'Ativar notificações';
           status.textContent = active ? 'Notificações ativadas neste navegador.' : denied ?
-            'As notificações estão bloqueadas. Para ativar, altere a permissão nas configurações do navegador.' :
+            'As notificações estão bloqueadas. Abra as configurações do Chrome ou do navegador, permita as notificações deste site e volte aqui.' :
             'As notificações estão desativadas neste navegador.';
+        }
+        function waitForState(predicate, milliseconds = 12000) {
+          return new Promise(resolve => {
+            const deadline = Date.now() + milliseconds;
+            function check() {
+              if (predicate()) return resolve(true);
+              if (Date.now() >= deadline) return resolve(false);
+              setTimeout(check, 250);
+            }
+            check();
+          });
+        }
+        async function withTimeout(operation, milliseconds = 30000) {
+          let timer;
+          try {
+            return await Promise.race([
+              operation(),
+              new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error('Tempo excedido')), milliseconds);
+              })
+            ]);
+          } finally {
+            clearTimeout(timer);
+          }
         }
         subscription.addEventListener('change', render);
         OneSignal.Notifications.addEventListener('permissionChange', render);
         button.addEventListener('click', async () => {
+          if (busy) return;
+          const disabling = isActive();
+          busy = true;
           button.disabled = true;
+          button.setAttribute('aria-busy', 'true');
+          button.textContent = disabling ? 'Desativando notificações…' : 'Ativando notificações…';
+          status.textContent = disabling ? 'Desativando os avisos…' :
+            'Aguarde. Se o navegador pedir permissão, toque em Permitir.';
+          let notice = '';
           try {
-            if (subscription.optedIn && subscription.token) await subscription.optOut();
-            else await subscription.optIn();
-            render();
+            if (disabling) {
+              await withTimeout(() => subscription.optOut());
+              if (!await waitForState(() => !subscription.optedIn)) {
+                notice = 'Não consegui confirmar a desativação. Tente novamente.';
+              }
+            } else {
+              if (Notification.permission === 'default') {
+                // Solicitar a permissão diretamente durante o clique do visitante.
+                await withTimeout(() => OneSignal.Notifications.requestPermission());
+              }
+              if (Notification.permission === 'granted') {
+                if (!isActive()) await withTimeout(() => subscription.optIn());
+                if (!await waitForState(isActive)) {
+                  notice = 'A permissão foi concedida, mas a ativação ainda não foi concluída. Tente novamente no Chrome.';
+                }
+              } else if (Notification.permission !== 'denied') {
+                notice = 'A permissão não foi concedida. Toque novamente em ativar e escolha Permitir.';
+              }
+            }
           } catch {
-            render();
-            if (Notification.permission !== 'denied') status.textContent = 'Não consegui alterar os avisos. Tente novamente.';
+            if (Notification.permission !== 'denied') {
+              notice = disabling ? 'Não consegui desativar os avisos. Tente novamente.' :
+                'Não consegui concluir a ativação. Abra o site no Chrome, confira a permissão e tente novamente.';
+            }
           } finally {
+            busy = false;
             button.disabled = false;
+            button.removeAttribute('aria-busy');
+            render();
+            if (notice && Notification.permission !== 'denied' && (disabling ? subscription.optedIn : !isActive())) {
+              status.textContent = notice;
+            }
           }
         });
         render();
