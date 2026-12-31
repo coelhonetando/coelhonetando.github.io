@@ -19,6 +19,14 @@
   }
   function setupDrawer(header) {
     setupGameLink(header);
+    for (const group of header.querySelectorAll('.cn-nav-links')) {
+      if (group.querySelector('a[href="/calendario/"]')) continue;
+      const link = document.createElement('a');
+      link.href = '/calendario/';
+      link.textContent = 'Calendário 2027';
+      if (location.pathname === '/calendario/') link.setAttribute('aria-current','page');
+      group.prepend(link);
+    }
     const drawer = header.querySelector('.cn-mobile-menu');
     const trigger = drawer?.querySelector('summary');
     if (!trigger || drawer.dataset.cnDrawerReady) return;
