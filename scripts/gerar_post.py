@@ -214,7 +214,7 @@ def main():
         # Ignore apenas esses pixels na medição, preserve o cabeçalho integral.
         visible = ImageChops.darker(ImageChops.darker(*header.split()[:2]), header.split()[2])
         logo_box = visible.point(lambda p: 255 if p < 240 else 0).getbbox()
-        if logo_box and logo_box[1] in range(30,36):
+        if logo_box and logo_box[0] == header_side and logo_box[1] == header_top:
             canvas.paste(header,(0,0))
             header_bottom=logo_box[3]
     cf=ImageFont.truetype(a.fonte,layout["credit_font_px"])
@@ -267,7 +267,7 @@ def main():
     bounds = render_title(canvas, rows, font, layout["text_color"], title_x, y, tile, layout["title_visible_line_gap_px"], emoji_text_gap, layout["title_paragraph_gap_px"])
     last_bottom = bounds[-1][1]
     iy=last_bottom+(single_gap or layout["title_image_gap_px"])
-    h=H-m-iy
+    h=H-layout.get("bottom_margin_px", m)-iy
     w=W-2*m
     if h<round(H*.50):
         p.error("Chamada longa demais: resuma sem reduzir a fonte.")
