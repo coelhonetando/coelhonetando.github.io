@@ -2,6 +2,16 @@
 
 Antes de tentar Raw, curl ou fetch_file de PNG, executar `files__materialize({items:[{file_id:"file_0000000031d8820ebfd24fecb0c9c879"}]})`. Usar o caminho retornado em artifacts[0].path, sem presumir nome local. Método novamente testado com sucesso em 10/12/2026: 2416434 bytes, PNG RGB 1254×1254, git hash-object 7e811f660b4ee2b18201607c12353c21d30bf651. Conferir SHA canônico atual e abrir PNG antes de montar. Se falhar, seguir contingências abaixo. Não chamar fetch_file textual para PNG, não usar Base64 e não encerrar após erro de DNS. Esta ordem prevalece sobre as anteriores.
 
+## Padrão quadrado vigente aprovado — 01/01/2027
+
+**Estas medidas substituem todas as medidas históricas conflitantes neste arquivo e no padrão editorial, exclusivamente para o molde jornalístico quadrado 1080 × 1080.** Consulte e use a configuração `templates/config.json` e o gerador `scripts/gerar_post.py`. Preserve os modelos próprios de luto, comunicados e demais formatos.
+
+- 12 px da borda esquerda ao primeiro pixel visível da logo original inteira. Logo, nome e @ deslocados juntos; bloco do nome e arroba centralizado verticalmente com a marca. Topo: 23 px.
+- Título em Chirp Regular ou Inter Regular autorizada, 46 px, **x=27 px** para o emoji e todas as linhas seguintes. Alinhar à esquerda e redistribuir as palavras em linhas naturais, equilibradas, sem vãos brancos excessivos à direita ou no cabeçalho e sem diminuir a fonte.
+- 10 px entre o cabeçalho e o título, 22 px de entrelinha visível e 16 px entre o título e a mídia, inclusive na chamada de uma linha. Meça pixels visíveis; o emoji integra a primeira linha. Preserve o respiro adicional entre parágrafos de duas linhas completas.
+- Fotos: **12 px nas duas laterais e 12 px no separador central** (1056 px de largura útil total); **10 px embaixo**. Não distorça o enquadramento nem corte detalhes essenciais.
+- Antes de entregar, conferir fonte, logo integral, largura, margens e espaçamentos automaticamente na arte exportada e visualmente a 360 × 360. Se houver desequilíbrio, corrigir e conferir novamente.
+
 ## Bloqueio de entrega: logotipo integral — 16/12/2026
 
 Para toda arte, capa, carrossel ou vídeo do Coelhonetando, inclusive revisões, confira o logotipo CN do template aprovado **antes de montar**: o recorte do arquivo de origem deve incluir os quatro lados da marca, toda a circunferência preta e o ponto branco, com margem de segurança. Não use uma caixa de extração fixa sem conferir a imagem original. Uma base reta ou um contorno achatado é sinal de corte, ainda que a logo inteira caiba na tela final.
