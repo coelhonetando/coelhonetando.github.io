@@ -3,7 +3,7 @@
   "height": 1080,
   "reference_required": true,
   "layout": null,
-  "notes": "Modelo jornalístico quadrado aprovado em 01/01/2027: 12 px laterais e divisor, 10 px inferior, logo 23 px topo, título x=27; vãos ópticos 10/22/16 px.",
+  "notes": "Modelo jornalístico quadrado aprovado em 01/01/2027: 12 px laterais e divisor, 10 px inferior, logo 23 px topo, título x=34; vãos ópticos 10/22/16 px.",
   "approved_alignment": {
     "header": "logo_left",
     "body": "aligned_with_profile_name",
@@ -60,7 +60,7 @@
     "title_visible_line_gap_px": 22,
     "header_top_margin_px": 23,
     "header_side_margin_px": 12,
-    "title_x_px": 27,
+    "title_x_px": 34,
     "title_paragraph_gap_px": 36,
     "single_line_gap_px": null,
     "handle_font_px": 32,
